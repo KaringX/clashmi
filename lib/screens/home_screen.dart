@@ -45,6 +45,23 @@ class HomeScreen extends LasyRenderingStatefulWidget {
   final String launchUrl;
   const HomeScreen({super.key, required this.launchUrl});
 
+  /// A clash:// or clashmi:// link that arrived before the home screen
+  /// existed (cold start from the link).
+  static String _pendingUrl = "";
+  static void Function(String url)? _receiver;
+
+  /// Hands a scheme link to the home screen, which handles it once the app
+  /// has finished starting. Handled earlier, while the app is still loading,
+  /// the link is lost: a link that starts the app did nothing.
+  static void deliverSchemeUrl(String url) {
+    final receiver = _receiver;
+    if (receiver != null) {
+      receiver(url);
+    } else {
+      _pendingUrl = url;
+    }
+  }
+
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -70,6 +87,11 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
       SchemeHandler.handle(context, url);
     };
     _initUrl = widget.launchUrl;
+    if (_initUrl.isEmpty && HomeScreen._pendingUrl.isNotEmpty) {
+      _initUrl = HomeScreen._pendingUrl;
+    }
+    HomeScreen._pendingUrl = "";
+    HomeScreen._receiver = onProtocolUrlReceived;
     _init();
   }
 
@@ -262,6 +284,9 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
 
   @override
   void dispose() {
+    if (HomeScreen._receiver == onProtocolUrlReceived) {
+      HomeScreen._receiver = null;
+    }
     protocolHandler.removeListener(this);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();

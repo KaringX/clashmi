@@ -15,7 +15,6 @@ import 'package:clashmi/app/utils/system_scheme_utils.dart';
 import 'package:clashmi/i18n/strings.g.dart';
 import 'package:clashmi/screens/home_screen.dart';
 import 'package:clashmi/screens/launch_failed_screen.dart';
-import 'package:clashmi/screens/scheme_handler.dart';
 import 'package:clashmi/screens/theme_data_dark.dart';
 import 'package:clashmi/screens/themes.dart';
 import 'package:clashmi/screens/widgets/routes.dart';
@@ -158,11 +157,21 @@ class MyAppState extends State<MyApp>
 
   @override
   Widget build(BuildContext context) {
-    String schemeArg = widget.args.firstWhere((element) {
-      final arg = element.trim();
-      return arg.startsWith(SystemSchemeUtils.getClashSchemeWith()) ||
-          arg.startsWith(SystemSchemeUtils.getClashMiSchemeWith());
-    }, orElse: () => '');
+    bool isSchemeUrl(String value) =>
+        value.startsWith(SystemSchemeUtils.getClashSchemeWith()) ||
+        value.startsWith(SystemSchemeUtils.getClashMiSchemeWith());
+    String schemeArg = widget.args.firstWhere(
+      (element) => isSchemeUrl(element.trim()),
+      orElse: () => '',
+    );
+    // Started from a link on iOS/Android: the engine passes it as the initial
+    // route. The navigator cannot build a route from it and silently falls
+    // back to home, so the home screen takes it as its launch URL instead.
+    final initialRoute =
+        WidgetsBinding.instance.platformDispatcher.defaultRouteName;
+    if (schemeArg.isEmpty && isSchemeUrl(initialRoute)) {
+      schemeArg = initialRoute;
+    }
 
     List<NavigatorObserver> observers = [];
 
@@ -189,7 +198,7 @@ class MyAppState extends State<MyApp>
               navigatorObservers: observers,
               // Deep links delivered by the engine arrive as route names; without
               // this fallback Flutter crashes in _onUnknownRoute. The placeholder
-              // dispatches clashmi:// URLs to SchemeHandler and is then removed.
+              // passes clashmi:// URLs to the home screen and is removed.
               onUnknownRoute: (settings) => PageRouteBuilder<void>(
                 settings: settings,
                 opaque: false,
@@ -199,16 +208,12 @@ class MyAppState extends State<MyApp>
                   final name = settings.name ?? '';
                   final route = ModalRoute.of(context);
                   Log.w('Unknown route: $name\n');
-                  WidgetsBinding.instance.addPostFrameCallback((_) async {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
                     final navigator = Navigator.maybeOf(context);
-                    if ((name.startsWith(
-                              SystemSchemeUtils.getClashSchemeWith(),
-                            ) ||
-                            name.startsWith(
-                              SystemSchemeUtils.getClashMiSchemeWith(),
-                            )) &&
-                        context.mounted) {
-                      await SchemeHandler.handle(context, name);
+                    // The home screen handles it once the app has started:
+                    // a link that starts the app comes here too early.
+                    if (isSchemeUrl(name)) {
+                      HomeScreen.deliverSchemeUrl(name);
                     }
                     if (navigator != null && route != null && route.isActive) {
                       navigator.removeRoute(route);
