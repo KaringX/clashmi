@@ -3,6 +3,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:clashmi/app/local_services/vpn_service.dart';
 import 'package:clashmi/app/modules/clash_setting_manager.dart';
 import 'package:clashmi/app/modules/remote_config.dart';
 import 'package:clashmi/app/modules/remote_config_manager.dart';
@@ -60,7 +61,7 @@ abstract final class AutoupdateUtils {
     }
 
     late ReturnResult<Tuple2<int, String>> response;
-    List<int> ports = [ClashSettingManager.getMixedPort()];
+    List<int?> ports = await VPNService.getPortsByPrefer(true);
     for (var port in ports) {
       response = await HttpUtils.httpGetRequest(
         url,
