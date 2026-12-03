@@ -128,14 +128,10 @@ class _QrcodeScanScreenState extends LasyRenderingState<QrcodeScanScreen> {
                   width: windowSize.width,
                   child: Column(
                     children: [
-                      Container(
-                        color: Colors.white,
+                      SizedBox(
                         width: windowSize.width,
-                        height: windowSize.height * 0.8,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-                          child: _buildQrView(context),
-                        ),
+                        height: windowSize.height * 0.7,
+                        child: _buildQrView(context),
                       ),
                     ],
                   ),
