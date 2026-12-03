@@ -282,7 +282,7 @@ class _ProfilesSettingsEditScreenState
         textFormFieldOptions: GroupItemTextFieldOptions(
           name: tcontext.meta.decryptPasswordAES,
           text: _profile.decryptPasswordAES,
-          textWidthPercent: 0.6,
+          textWidthPercent: 0.5,
           onChanged: (String value) {
             _profile.decryptPasswordAES = value;
           },
@@ -292,7 +292,7 @@ class _ProfilesSettingsEditScreenState
         textFormFieldOptions: GroupItemTextFieldOptions(
           name: tcontext.meta.decryptPasswordAGE,
           text: _profile.decryptPasswordAGE,
-          textWidthPercent: 0.6,
+          textWidthPercent: 0.5,
           onChanged: (String value) {
             _profile.decryptPasswordAGE = value;
           },

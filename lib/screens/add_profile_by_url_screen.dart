@@ -368,7 +368,7 @@ class _AddProfileByUrlScreenState
         textFormFieldOptions: GroupItemTextFieldOptions(
           name: tcontext.meta.decryptPasswordAES,
           text: _decryptPasswordAES,
-          textWidthPercent: 0.6,
+          textWidthPercent: 0.5,
           onChanged: (String value) {
             _decryptPasswordAES = value;
           },
@@ -378,7 +378,7 @@ class _AddProfileByUrlScreenState
         textFormFieldOptions: GroupItemTextFieldOptions(
           name: tcontext.meta.decryptPasswordAGE,
           text: _decryptPasswordAGE,
-          textWidthPercent: 0.6,
+          textWidthPercent: 0.5,
           onChanged: (String value) {
             _decryptPasswordAGE = value;
           },
