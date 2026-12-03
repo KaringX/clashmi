@@ -66,7 +66,6 @@ class _AddProfileByScanQrcodeScanScreenState
 
   @override
   Widget build(BuildContext context) {
-    //Size windowSize = MediaQuery.of(context).size;
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {

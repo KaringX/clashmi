@@ -63,7 +63,7 @@ class _RichtextViewScreenState extends LasyRenderingState<RichtextViewScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -82,8 +82,7 @@ class _RichtextViewScreenState extends LasyRenderingState<RichtextViewScreen> {
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  SizedBox(
-                    width: windowSize.width - 50 * 2,
+                  Flexible(
                     child: Text(
                       widget.title,
                       textAlign: TextAlign.center,

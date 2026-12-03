@@ -410,7 +410,6 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Size windowSize = MediaQuery.of(context).size;
     final tcontext = Translations.of(context);
 
     return Scaffold(
@@ -433,11 +432,7 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width:
-                          windowSize.width -
-                          50 * (widget.showGoBackGoForward ? 4 : 2) -
-                          50 * (widget.showOpenExternal ? 1 : 0),
+                    Flexible(
                       child: Text(
                         widget.title,
                         textAlign: TextAlign.center,

@@ -61,7 +61,6 @@ class _RuleTemplatesRuleAddOrEditScreenState
 
   @override
   Widget build(BuildContext context) {
-    Size windowSize = MediaQuery.of(context).size;
     final tcontext = Translations.of(context);
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
@@ -83,8 +82,7 @@ class _RuleTemplatesRuleAddOrEditScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 3,
+                    Flexible(
                       child: Text(
                         tcontext.meta.rule,
                         textAlign: TextAlign.center,

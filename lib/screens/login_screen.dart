@@ -109,7 +109,6 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
 
     return PopScope(
       canPop: !_logining,
@@ -141,8 +140,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                               ),
                             ),
-                      SizedBox(
-                        width: windowSize.width - 50 * 2,
+                      Flexible(
                         child: Text(
                           tcontext.loginScreen.login,
                           textAlign: TextAlign.center,
