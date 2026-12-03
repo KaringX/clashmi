@@ -285,7 +285,7 @@ class _BackupAndSyncIcloudScreenState
         localPath: filePath,
       );
 
-      FileUtils.deletePath(filePath);
+      await FileUtils.deletePath(filePath);
       if (!mounted) {
         return;
       }
