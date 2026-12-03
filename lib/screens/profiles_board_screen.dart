@@ -79,8 +79,7 @@ class _ProfilesBoardScreenState extends LasyRenderingState<ProfilesBoardScreen>
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  SizedBox(
-                    width: windowSize.width - 50 * 3,
+                  Flexible(
                     child: Text(
                       tcontext.meta.myProfiles,
                       textAlign: TextAlign.center,

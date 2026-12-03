@@ -100,7 +100,6 @@ class _AddProfileByScanQrcodeScanScreenState
 
   List<Widget> buildBar(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
     if (PlatformUtils.isMobile()) {
       return [
         InkWell(
@@ -111,8 +110,7 @@ class _AddProfileByScanQrcodeScanScreenState
             child: Icon(Icons.arrow_back_ios_outlined, size: 26),
           ),
         ),
-        SizedBox(
-          width: windowSize.width - 50 * 2 - (_scanFromFile ? 70 : 100),
+        Flexible(
           child: Text(
             tcontext.meta.qrcodeScan,
             textAlign: TextAlign.center,
@@ -217,8 +215,7 @@ class _AddProfileByScanQrcodeScanScreenState
           child: Icon(Icons.arrow_back_ios_outlined, size: 26),
         ),
       ),
-      SizedBox(
-        width: windowSize.width - 50 * 2,
+      Flexible(
         child: Text(
           tcontext.meta.qrcodeScan,
           textAlign: TextAlign.center,

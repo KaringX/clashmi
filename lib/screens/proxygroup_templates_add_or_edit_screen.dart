@@ -48,7 +48,6 @@ class _ProxyGroupTemplatesAddOrEditScreenState
 
   @override
   Widget build(BuildContext context) {
-    Size windowSize = MediaQuery.of(context).size;
     final tcontext = Translations.of(context);
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
@@ -70,8 +69,7 @@ class _ProxyGroupTemplatesAddOrEditScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Flexible(
                       child: Text(
                         tcontext.meta.proxyGroups,
                         textAlign: TextAlign.center,
