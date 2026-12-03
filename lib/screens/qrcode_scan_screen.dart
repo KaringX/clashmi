@@ -48,7 +48,7 @@ class _QrcodeScanScreenState extends LasyRenderingState<QrcodeScanScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-
+    Size windowSize = MediaQuery.of(context).size;
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) {
