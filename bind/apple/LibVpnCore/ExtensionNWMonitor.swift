@@ -10,16 +10,10 @@ public class ExtensionNWMonitor: NSObject{
     public func startDefaultInterfaceMonitor() throws {
         let monitor = NWPathMonitor()
         nwMonitor = monitor
-        let semaphore = DispatchSemaphore(value: 0)
         monitor.pathUpdateHandler = { path in
-            self.onUpdateDefaultInterface( path)
-            semaphore.signal()
-            monitor.pathUpdateHandler = { path in
-                self.onUpdateDefaultInterface(path)
-            }
+            self.onUpdateDefaultInterface(path)
         }
         monitor.start(queue: DispatchQueue.global())
-        semaphore.wait()
     }
 
     private func onUpdateDefaultInterface( _ path: Network.NWPath) {
