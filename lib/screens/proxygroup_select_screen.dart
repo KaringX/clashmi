@@ -181,12 +181,11 @@ class _ProxyGroupScreenScreenState
   }
 
   Widget _loadListView() {
-    Size windowSize = MediaQuery.of(context).size;
     return ListView.separated(
       itemCount: _searchedData.length,
       itemBuilder: (BuildContext context, int index) {
         ClashProxiesNode current = _searchedData[index];
-        return createWidget(current, index, windowSize);
+        return createWidget(current, index);
       },
       separatorBuilder: (BuildContext context, int index) {
         return const Divider(height: 1, thickness: 0.3);
@@ -194,7 +193,7 @@ class _ProxyGroupScreenScreenState
     );
   }
 
-  Widget createWidget(ClashProxiesNode current, int index, Size windowSize) {
+  Widget createWidget(ClashProxiesNode current, int index) {
     String subtitle = "";
     Color? color;
     if (current.delay != null && current.delay! > 0) {
@@ -227,80 +226,67 @@ class _ProxyGroupScreenScreenState
             padding: const EdgeInsets.symmetric(horizontal: 10),
             width: double.infinity,
             height: 66,
-            child: Row(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: 40,
-                              child: Text(
-                                (index + 1).toString(),
+                    SizedBox(
+                      width: 40,
+                      child: Text(
+                        (index + 1).toString(),
+                        style: TextStyle(
+                          fontSize: ThemeConfig.kFontSizeGroupItem,
+                        ),
+                      ),
+                    ),
+                    Flexible(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            current.name,
+                            style: TextStyle(
+                              fontSize: ThemeConfig.kFontSizeGroupItem,
+                              fontFamily: Platform.isWindows ? 'Emoji' : null,
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              Text(
+                                current.type,
                                 style: TextStyle(
                                   fontSize: ThemeConfig.kFontSizeGroupItem,
                                 ),
                               ),
-                            ),
-
-                            SizedBox(
-                              width: windowSize.width - 120,
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    current.name,
-                                    style: TextStyle(
-                                      fontSize: ThemeConfig.kFontSizeGroupItem,
-                                      fontFamily: Platform.isWindows
-                                          ? 'Emoji'
-                                          : null,
-                                    ),
-                                  ),
-                                  Row(
-                                    children: [
-                                      Text(
-                                        current.type,
-                                        style: TextStyle(
-                                          fontSize:
-                                              ThemeConfig.kFontSizeGroupItem,
-                                        ),
-                                      ),
-                                      Text(
-                                        subtitle,
-                                        style: TextStyle(
-                                          fontSize:
-                                              ThemeConfig.kFontSizeGroupItem,
-                                          color: color,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
+                              Text(
+                                subtitle,
+                                style: TextStyle(
+                                  fontSize: ThemeConfig.kFontSizeGroupItem,
+                                  color: color,
+                                ),
                               ),
-                            ),
-                            Checkbox(
-                              tristate: true,
-                              value: _checked.contains(current.name),
-                              onChanged: (bool? value) {
-                                bool value1 = _checked.contains(current.name);
-                                if (value1 != true) {
-                                  _checked.add(current.name);
-                                } else {
-                                  _checked.remove(current.name);
-                                }
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    Checkbox(
+                      tristate: true,
+                      value: _checked.contains(current.name),
+                      onChanged: (bool? value) {
+                        bool value1 = _checked.contains(current.name);
+                        if (value1 != true) {
+                          _checked.add(current.name);
+                        } else {
+                          _checked.remove(current.name);
+                        }
 
-                                setState(() {});
-                              },
-                            ),
-                          ],
-                        ),
-                      ],
+                        setState(() {});
+                      },
                     ),
                   ],
                 ),

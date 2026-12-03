@@ -91,7 +91,6 @@ class _RuleTemplatesScreenState
   }
 
   Widget _loadListView() {
-    Size windowSize = MediaQuery.of(context).size;
     final ruleTemplates = DiversionTemplateManager.getRuleTemplates();
 
     List<Widget> widgets = [];
@@ -99,7 +98,7 @@ class _RuleTemplatesScreenState
       widgets.add(
         SizedBox(
           key: Key(i.toString()),
-          child: createWidget(i, ruleTemplates[i], windowSize),
+          child: createWidget(i, ruleTemplates[i]),
         ),
       );
     }
@@ -116,9 +115,8 @@ class _RuleTemplatesScreenState
     );
   }
 
-  Widget createWidget(int index, RuleTemplate current, Size windowSize) {
+  Widget createWidget(int index, RuleTemplate current) {
     const double rightWidth = 30.0;
-    double centerWidth = windowSize.width - rightWidth - 20 - 20 * 2;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 2),
@@ -131,43 +129,35 @@ class _RuleTemplatesScreenState
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             width: double.infinity,
-            child: Row(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: centerWidth,
-                              child: Text(
-                                current.name,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: ThemeConfig.kFontSizeGroupItem,
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              width: rightWidth,
-                              height: ThemeConfig.kListItemHeight2 - 2,
-                              child: InkWell(
-                                onTap: () async {
-                                  onTapDelete(current.name);
-                                },
-                                child: const Icon(
-                                  Icons.remove_circle_outlined,
-                                  size: 26,
-                                  color: Colors.red,
-                                ),
-                              ),
-                            ),
-                          ],
+                    Flexible(
+                      child: Text(
+                        current.name,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: ThemeConfig.kFontSizeGroupItem,
                         ),
-                      ],
+                      ),
+                    ),
+                    SizedBox(
+                      width: rightWidth,
+                      height: ThemeConfig.kListItemHeight2 - 2,
+                      child: InkWell(
+                        onTap: () async {
+                          onTapDelete(current.name);
+                        },
+                        child: const Icon(
+                          Icons.remove_circle_outlined,
+                          size: 26,
+                          color: Colors.red,
+                        ),
+                      ),
                     ),
                   ],
                 ),
