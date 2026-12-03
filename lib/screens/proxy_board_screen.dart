@@ -79,73 +79,78 @@ class _ProxyBoardScreenState extends LasyRenderingState<ProxyBoardScreen>
                       ),
                     ),
                   ),
-                  Tooltip(
-                    message: tcontext.meta.sort,
-                    child: SizedBox(
-                      width: 50,
-                      height: 30,
-                      child: InkWell(
-                        child: Icon(
-                          Icons.sort,
-                          size: 26,
-                          color: SettingManager.getConfig().ui.delayTestSort
-                              ? Colors.green
-                              : null,
-                        ),
-                        onTap: () {
-                          SettingManager.getConfig().ui.delayTestSort =
-                              !SettingManager.getConfig().ui.delayTestSort;
-                          setState(() {});
-                        },
-                      ),
-                    ),
-                  ),
-                  _controller.delayTesting() != 0
-                      ? Row(
-                          children: [
-                            SizedBox(width: 12),
-                            Stack(
-                              children: [
-                                SizedBox(
-                                  height: 26,
-                                  width: 26,
-                                  child: RepaintBoundary(
-                                    child: CircularProgressIndicator(),
-                                  ),
-                                ),
-                                Positioned(
-                                  left: 0,
-                                  top: 6,
-                                  height: 20,
-                                  width: 26,
-                                  child: Text(
-                                    _controller.delayTesting().toString(),
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: _controller.delayTesting() > 999
-                                          ? 8
-                                          : 10,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                  Row(
+                    children: [
+                      Tooltip(
+                        message: tcontext.meta.sort,
+                        child: SizedBox(
+                          width: 50,
+                          height: 30,
+                          child: InkWell(
+                            child: Icon(
+                              Icons.sort,
+                              size: 26,
+                              color: SettingManager.getConfig().ui.delayTestSort
+                                  ? Colors.green
+                                  : null,
                             ),
-                            SizedBox(width: 12),
-                          ],
-                        )
-                      : Tooltip(
-                          message: tcontext.meta.latencyTest,
-                          child: SizedBox(
-                            width: 50,
-                            height: 30,
-                            child: InkWell(
-                              child: Icon(Icons.bolt_outlined, size: 26),
-                              onTap: () {
-                                onTapTestDelay();
-                              },
-                            ),
+                            onTap: () {
+                              SettingManager.getConfig().ui.delayTestSort =
+                                  !SettingManager.getConfig().ui.delayTestSort;
+                              setState(() {});
+                            },
                           ),
                         ),
+                      ),
+                      _controller.delayTesting() != 0
+                          ? Row(
+                              children: [
+                                SizedBox(width: 12),
+                                Stack(
+                                  children: [
+                                    SizedBox(
+                                      height: 26,
+                                      width: 26,
+                                      child: RepaintBoundary(
+                                        child: CircularProgressIndicator(),
+                                      ),
+                                    ),
+                                    Positioned(
+                                      left: 0,
+                                      top: 6,
+                                      height: 20,
+                                      width: 26,
+                                      child: Text(
+                                        _controller.delayTesting().toString(),
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontSize:
+                                              _controller.delayTesting() > 999
+                                              ? 8
+                                              : 10,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(width: 12),
+                              ],
+                            )
+                          : Tooltip(
+                              message: tcontext.meta.latencyTest,
+                              child: SizedBox(
+                                width: 50,
+                                height: 30,
+                                child: InkWell(
+                                  child: Icon(Icons.bolt_outlined, size: 26),
+                                  onTap: () {
+                                    onTapTestDelay();
+                                  },
+                                ),
+                              ),
+                            ),
+                    ],
+                  ),
                 ],
               ),
               const SizedBox(height: 10),

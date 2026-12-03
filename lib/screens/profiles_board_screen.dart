@@ -90,48 +90,52 @@ class _ProfilesBoardScreenState extends LasyRenderingState<ProfilesBoardScreen>
                       ),
                     ),
                   ),
-                  ProfileManager.updating.isNotEmpty
-                      ? const Row(
-                          children: [
-                            SizedBox(width: 12),
-                            SizedBox(
-                              width: 26,
-                              height: 26,
-                              child: RepaintBoundary(
-                                child: CircularProgressIndicator(),
+                  Row(
+                    children: [
+                      ProfileManager.updating.isNotEmpty
+                          ? const Row(
+                              children: [
+                                SizedBox(width: 12),
+                                SizedBox(
+                                  width: 26,
+                                  height: 26,
+                                  child: RepaintBoundary(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                ),
+                                SizedBox(width: 12),
+                              ],
+                            )
+                          : InkWell(
+                              onTap: () async {
+                                onTapUpdateAll();
+                              },
+                              child: Tooltip(
+                                message: tcontext.meta.update,
+                                child: const SizedBox(
+                                  width: 50,
+                                  height: 30,
+                                  child: Icon(
+                                    Icons.cloud_download_outlined,
+                                    size: 30,
+                                  ),
+                                ),
                               ),
                             ),
-                            SizedBox(width: 12),
-                          ],
-                        )
-                      : InkWell(
-                          onTap: () async {
-                            onTapUpdateAll();
-                          },
-                          child: Tooltip(
-                            message: tcontext.meta.update,
-                            child: const SizedBox(
-                              width: 50,
-                              height: 30,
-                              child: Icon(
-                                Icons.cloud_download_outlined,
-                                size: 30,
-                              ),
-                            ),
+                      InkWell(
+                        onTap: () async {
+                          onTapAdd();
+                        },
+                        child: Tooltip(
+                          message: tcontext.meta.add,
+                          child: const SizedBox(
+                            width: 50,
+                            height: 30,
+                            child: Icon(Icons.add, size: 30),
                           ),
                         ),
-                  InkWell(
-                    onTap: () async {
-                      onTapAdd();
-                    },
-                    child: Tooltip(
-                      message: tcontext.meta.add,
-                      child: const SizedBox(
-                        width: 50,
-                        height: 30,
-                        child: Icon(Icons.add, size: 30),
                       ),
-                    ),
+                    ],
                   ),
                 ],
               ),
