@@ -115,14 +115,16 @@ open class ExtensionProvider: NEPacketTunnelProvider {
                 try? await Task.sleep(nanoseconds: NSEC_PER_MSEC * 100)
                 exit(EXIT_FAILURE)
             }
-            throw NSError(domain: "VpnError:\(err),", code: 0)
+            let timeInterval = Date().timeIntervalSince1970
+            throw NSError(domain: "VpnError:\(timeInterval)-\(err),", code: 0)
         }
         catch let err {
             Task.detached {
                 try? await Task.sleep(nanoseconds: NSEC_PER_MSEC * 100)
                 exit(EXIT_FAILURE)
             }
-            throw err
+            let timeInterval = Date().timeIntervalSince1970
+            throw NSError(domain: "Error:\(timeInterval)-\(err),", code: 0)
         }
         handleVPNStatusChanged()
 
