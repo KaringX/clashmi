@@ -252,21 +252,15 @@ class _AddProfileByScanQrcodeScanScreenState
 
   Widget buildForMobile(BuildContext context) {
     Size windowSize = MediaQuery.of(context).size;
-    final size = windowSize.width < windowSize.height
-        ? windowSize.width
-        : windowSize.height;
     return SizedBox(
       width: windowSize.width,
       child: Column(
         children: [
-          Flexible(
-            child: SizedBox(
-              width: size * 0.7,
-              height: size * 0.7,
-              child: _buildQrView(context),
-            ),
+          SizedBox(
+            width: windowSize.width,
+            height: windowSize.height * 0.7,
+            child: _buildQrView(context),
           ),
-
           const SizedBox(height: 30),
           Text(_qrContent, maxLines: 5),
         ],
