@@ -96,8 +96,7 @@ class GroupScreenState extends LasyRenderingState<GroupScreen>
                               ),
                             ),
                           ),
-                    SizedBox(
-                      width: windowSize.width - 50 * 2,
+                    Flexible(
                       child: Text(
                         widget.title,
                         textAlign: TextAlign.center,
