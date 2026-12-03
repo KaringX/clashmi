@@ -98,6 +98,7 @@ open class ExtensionProvider: NEPacketTunnelProvider {
     private static let systemExtension = true
     private static let controlKind = "com.nebula.clashmi.clashmiWidget.ControlCenterToggle"
     public var config: VpnServiceConfig?
+    private let nwMonitor = ExtensionNWMonitor()
 
     override open func startTunnel(
         options: [String: NSObject]?
@@ -245,9 +246,11 @@ extension ExtensionProvider {
         if error != nil {
             throw VpnError.Error("LibclashStart failed: \(error!.localizedDescription)")
         }
+        try nwMonitor.startDefaultInterfaceMonitor()
     }
 
     fileprivate func stopService() async throws {
+        try nwMonitor.closeDefaultInterfaceMonitor()
         var error: NSError?
         LibclashStop(&error)
     }
