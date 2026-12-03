@@ -44,6 +44,7 @@ class DialogUtils {
     bool showCopy = false,
     bool showFAQ = false,
     bool withVersion = false,
+    String? title,
   }) async {
     if (!context.mounted) {
       return;
@@ -85,7 +86,7 @@ class DialogUtils {
       builder: (context) {
         return SimpleDialog(
           title: Text(
-            tcontext.meta.tips,
+            title ?? tcontext.meta.tips,
             style: const TextStyle(fontSize: ThemeConfig.kFontSizeListSubItem),
           ),
           children: [
