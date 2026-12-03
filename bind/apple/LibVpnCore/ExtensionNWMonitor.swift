@@ -32,10 +32,10 @@ public class ExtensionNWMonitor: NSObject{
         guard path.status != .unsatisfied,
               let defaultInterface = path.availableInterfaces.first
         else {
-            LibclashUpdateDefaultInterface("", interfaceIndex: -1, isExpensive: false, isConstrained: false)
+            LibclashUpdateDefaultInterface("", -1, false, false)
             return
         }
-        LibclashUpdateDefaultInterface(defaultInterface.name, interfaceIndex: Int32(defaultInterface.index), isExpensive: path.isExpensive, isConstrained: path.isConstrained)
+        LibclashUpdateDefaultInterface(defaultInterface.name, Int32(defaultInterface.index), path.isExpensive, path.isConstrained)
     }
 
     private func describeNetworkPath(_ path: Network.NWPath) -> String {
