@@ -174,7 +174,7 @@ class _MapStringAndStringAddScreenState
       context,
       current.item1,
       current.item2,
-      "",
+      widget.dialogTextHit2,
       null,
       null,
       (text) {
@@ -204,7 +204,7 @@ class _MapStringAndStringAddScreenState
     String? text = await DialogUtils.showTextInputDialog(
       context,
       tcontext.meta.add,
-      "",
+      widget.dialogTextHit1,
       "",
       null,
       null,
