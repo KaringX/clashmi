@@ -2765,8 +2765,8 @@ class GroupHelper {
                         builder: (context) => MapStringAndStringAddScreen(
                           title: "hosts",
                           data: hs,
-                          dialogTextHit1: "www.google.com",
-                          dialogTextHit2: "124.3.5.6",
+                          //dialogTextHit1: "www.google.com",
+                          //dialogTextHit2: "124.3.5.6",
                         ),
                       ),
                     );
