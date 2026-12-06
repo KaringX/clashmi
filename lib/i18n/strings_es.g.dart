@@ -44,6 +44,7 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$UserAgreementScreen$es UserAgreementScreen = _Translations$UserAgreementScreen$es._(_root);
 	@override late final _Translations$VersionUpdateScreen$es VersionUpdateScreen = _Translations$VersionUpdateScreen$es._(_root);
 	@override late final _Translations$NetCheckScreen$es NetCheckScreen = _Translations$NetCheckScreen$es._(_root);
+	@override late final _Translations$InAppWebViewScreen$es InAppWebViewScreen = _Translations$InAppWebViewScreen$es._(_root);
 	@override late final _Translations$loginScreen$es loginScreen = _Translations$loginScreen$es._(_root);
 	@override late final _Translations$main$es main = _Translations$main$es._(_root);
 	@override late final _Translations$meta$es meta = _Translations$meta$es._(_root);
@@ -132,6 +133,7 @@ class _Translations$VersionUpdateScreen$es implements Translations$VersionUpdate
 	@override String versionReady({required Object p}) => 'La nueva versión [${p}] está lista';
 	@override String get update => 'Reiniciar para Actualizar';
 	@override String get cancel => 'Ahora no';
+	@override String installFailed({required Object p, required Object code}) => 'Error al instalar ${p} (código de salida: ${code})';
 }
 
 // Path: NetCheckScreen
@@ -155,6 +157,18 @@ class _Translations$NetCheckScreen$es implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (vía Proxy, puerto: ${p})';
 	@override String get tunNotEnabled => 'TUN no está habilitado';
 	@override String get routeTableSection => '4. Tabla de Rutas';
+}
+
+// Path: InAppWebViewScreen
+class _Translations$InAppWebViewScreen$es implements Translations$InAppWebViewScreen$en {
+	_Translations$InAppWebViewScreen$es._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'La versión de Android es demasiado baja, mínimo requerido: >= 8.0';
+	@override String get linuxNotSupported => 'Linux no es compatible';
+	@override String get notInitialized => 'El WebView integrado no está inicializado';
 }
 
 // Path: loginScreen
@@ -183,6 +197,8 @@ class _Translations$loginScreen$es implements Translations$loginScreen$en {
 	@override String get unActivedProvider => 'La función de inicio de sesión no está activada';
 	@override String providerLoginSupportRequired({required Object p}) => 'Solicite el código/alias a su ${_root.loginScreen.provider}.\nPara la integración de ${_root.loginScreen.provider}, consulte: ${p}';
 	@override String get providerDisclaimer => 'Aviso legal: ${_root.loginScreen.provider} es un servicio de terceros y no está relacionado con esta aplicación';
+	@override String get linuxWebLoginNotSupported => 'Las plataformas Linux actualmente no admiten el inicio de sesión web';
+	@override String get createSessionFailed => 'Error al crear la sesión, compruebe el proveedor o la cuenta';
 }
 
 // Path: main
@@ -447,6 +463,18 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String profileUrlOrContent({required Object p}) => 'Enlace de Perfil ${p}';
 	@override String profileUrlOrContentHit({required Object p}) => '[Obligatorio]. Nota: Si su enlace no es un ${_root.meta.profileUrlOrContent(p: p)} (por ejemplo, V2Ray o Sing-box), use la herramienta de conversión en línea de Clash para convertirlo en un ${_root.meta.profileUrlOrContent(p: p)}';
 	@override String get profileUrlOrContentCannotEmpty => 'El enlace del perfil no puede estar vacío';
+	@override String cannotBeEmpty({required Object p}) => '${p} no puede estar vacío';
+	@override String alreadyExists({required Object p}) => '${p} ya existe';
+	@override String get unknownError => 'Error desconocido';
+	@override String get devMode => 'Modo desarrollador';
+	@override String get icon => 'Icono';
+	@override String get format => 'Formato';
+	@override String get behavior => 'Comportamiento';
+	@override String get unifiedDelay => 'Latencia Unificada';
+	@override String get pprofAddress => 'Dirección Pprof';
+	@override String get qrcodeControllerNotInitialized => 'El escáner de códigos QR no está inicializado';
+	@override String get lanSyncPortFailed => 'Error al obtener un puerto disponible para la sincronización LAN';
+	@override String loadFileFailed({required Object p, required Object error}) => 'Error al cargar ${p}: ${error}';
 }
 
 // Path: permission
@@ -592,6 +620,7 @@ extension on TranslationsEs {
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'La nueva versión [${p}] está lista',
 			'VersionUpdateScreen.update' => 'Reiniciar para Actualizar',
 			'VersionUpdateScreen.cancel' => 'Ahora no',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => 'Error al instalar ${p} (código de salida: ${code})',
 			'NetCheckScreen.enterDomain' => 'Por favor, introduzca un dominio',
 			'NetCheckScreen.checking' => 'Comprobando...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'Fallo en la consulta A: ${p}',
@@ -606,6 +635,9 @@ extension on TranslationsEs {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (vía Proxy, puerto: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN no está habilitado',
 			'NetCheckScreen.routeTableSection' => '4. Tabla de Rutas',
+			'InAppWebViewScreen.androidVersionTooLow' => 'La versión de Android es demasiado baja, mínimo requerido: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'Linux no es compatible',
+			'InAppWebViewScreen.notInitialized' => 'El WebView integrado no está inicializado',
 			'loginScreen.login' => 'Iniciar sesión',
 			'loginScreen.register' => 'Registrar cuenta',
 			'loginScreen.forgotPassword' => 'Olvidé mi contraseña',
@@ -625,6 +657,8 @@ extension on TranslationsEs {
 			'loginScreen.unActivedProvider' => 'La función de inicio de sesión no está activada',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Solicite el código/alias a su ${_root.loginScreen.provider}.\nPara la integración de ${_root.loginScreen.provider}, consulte: ${p}',
 			'loginScreen.providerDisclaimer' => 'Aviso legal: ${_root.loginScreen.provider} es un servicio de terceros y no está relacionado con esta aplicación',
+			'loginScreen.linuxWebLoginNotSupported' => 'Las plataformas Linux actualmente no admiten el inicio de sesión web',
+			'loginScreen.createSessionFailed' => 'Error al crear la sesión, compruebe el proveedor o la cuenta',
 			'main.tray.menuOpen' => 'Abrir',
 			'main.tray.menuExit' => 'Salir',
 			'meta.enable' => 'Habilitar',
@@ -872,6 +906,18 @@ extension on TranslationsEs {
 			'meta.profileUrlOrContent' => ({required Object p}) => 'Enlace de Perfil ${p}',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[Obligatorio]. Nota: Si su enlace no es un ${_root.meta.profileUrlOrContent(p: p)} (por ejemplo, V2Ray o Sing-box), use la herramienta de conversión en línea de Clash para convertirlo en un ${_root.meta.profileUrlOrContent(p: p)}',
 			'meta.profileUrlOrContentCannotEmpty' => 'El enlace del perfil no puede estar vacío',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p} no puede estar vacío',
+			'meta.alreadyExists' => ({required Object p}) => '${p} ya existe',
+			'meta.unknownError' => 'Error desconocido',
+			'meta.devMode' => 'Modo desarrollador',
+			'meta.icon' => 'Icono',
+			'meta.format' => 'Formato',
+			'meta.behavior' => 'Comportamiento',
+			'meta.unifiedDelay' => 'Latencia Unificada',
+			'meta.pprofAddress' => 'Dirección Pprof',
+			'meta.qrcodeControllerNotInitialized' => 'El escáner de códigos QR no está inicializado',
+			'meta.lanSyncPortFailed' => 'Error al obtener un puerto disponible para la sincronización LAN',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => 'Error al cargar ${p}: ${error}',
 			'permission.camera' => 'Cámara',
 			'permission.screen' => 'Grabación de Pantalla',
 			'permission.appQuery' => 'Obtener Lista de Aplicaciones',

@@ -44,6 +44,7 @@ class TranslationsJa with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$UserAgreementScreen$ja UserAgreementScreen = _Translations$UserAgreementScreen$ja._(_root);
 	@override late final _Translations$VersionUpdateScreen$ja VersionUpdateScreen = _Translations$VersionUpdateScreen$ja._(_root);
 	@override late final _Translations$NetCheckScreen$ja NetCheckScreen = _Translations$NetCheckScreen$ja._(_root);
+	@override late final _Translations$InAppWebViewScreen$ja InAppWebViewScreen = _Translations$InAppWebViewScreen$ja._(_root);
 	@override late final _Translations$loginScreen$ja loginScreen = _Translations$loginScreen$ja._(_root);
 	@override late final _Translations$main$ja main = _Translations$main$ja._(_root);
 	@override late final _Translations$meta$ja meta = _Translations$meta$ja._(_root);
@@ -132,6 +133,7 @@ class _Translations$VersionUpdateScreen$ja implements Translations$VersionUpdate
 	@override String versionReady({required Object p}) => '新しいバージョン [${p}] の準備ができました';
 	@override String get update => '再起動して更新';
 	@override String get cancel => '今はしない';
+	@override String installFailed({required Object p, required Object code}) => '${p} のインストールに失敗しました (終了コード: ${code})';
 }
 
 // Path: NetCheckScreen
@@ -155,6 +157,18 @@ class _Translations$NetCheckScreen$ja implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (プロキシ経由、ポート: ${p})';
 	@override String get tunNotEnabled => 'TUN が有効になっていません';
 	@override String get routeTableSection => '4. ルートテーブル';
+}
+
+// Path: InAppWebViewScreen
+class _Translations$InAppWebViewScreen$ja implements Translations$InAppWebViewScreen$en {
+	_Translations$InAppWebViewScreen$ja._(this._root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'Android バージョンが低すぎます。最低要件: >= 8.0';
+	@override String get linuxNotSupported => 'Linux プラットフォームはサポートされていません';
+	@override String get notInitialized => 'アプリ内 WebView が初期化されていません';
 }
 
 // Path: loginScreen
@@ -183,6 +197,8 @@ class _Translations$loginScreen$ja implements Translations$loginScreen$en {
 	@override String get unActivedProvider => 'ログイン機能は有効化されていません';
 	@override String providerLoginSupportRequired({required Object p}) => 'コード/別名は${_root.loginScreen.provider}にお問い合わせください。\n${_root.loginScreen.provider}連携については次をご参照ください: ${p}';
 	@override String get providerDisclaimer => '免責事項:${_root.loginScreen.provider}はサードパーティサービスであり、本アプリとは無関係です';
+	@override String get linuxWebLoginNotSupported => 'Linux プラットフォームでは現在 Web ログインをサポートしていません';
+	@override String get createSessionFailed => 'セッションの作成に失敗しました。プロバイダーまたはアカウントを確認してください';
 }
 
 // Path: main
@@ -447,6 +463,18 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String profileUrlOrContent({required Object p}) => '${p} プロファイルリンク';
 	@override String profileUrlOrContentHit({required Object p}) => '[必須]。注意: リンクが ${_root.meta.profileUrlOrContent(p: p)} ではない場合（V2Ray または Sing-box など）は、先に Clash オンライン変換ツールを使用して ${_root.meta.profileUrlOrContent(p: p)} に変換してください';
 	@override String get profileUrlOrContentCannotEmpty => 'プロファイルリンクを空にすることはできません';
+	@override String cannotBeEmpty({required Object p}) => '${p}を空にすることはできません';
+	@override String alreadyExists({required Object p}) => '${p}は既に存在します';
+	@override String get unknownError => '不明なエラー';
+	@override String get devMode => '開発者モード';
+	@override String get icon => 'アイコン';
+	@override String get format => '形式';
+	@override String get behavior => '動作';
+	@override String get unifiedDelay => '統一遅延';
+	@override String get pprofAddress => 'Pprof アドレス';
+	@override String get qrcodeControllerNotInitialized => 'QRコードスキャナーが初期化されていません';
+	@override String get lanSyncPortFailed => 'LAN同期の利用可能なポートの取得に失敗しました';
+	@override String loadFileFailed({required Object p, required Object error}) => '${p} の読み込みに失敗しました: ${error}';
 }
 
 // Path: permission
@@ -592,6 +620,7 @@ extension on TranslationsJa {
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => '新しいバージョン [${p}] の準備ができました',
 			'VersionUpdateScreen.update' => '再起動して更新',
 			'VersionUpdateScreen.cancel' => '今はしない',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => '${p} のインストールに失敗しました (終了コード: ${code})',
 			'NetCheckScreen.enterDomain' => 'ドメイン名を入力してください',
 			'NetCheckScreen.checking' => '確認中...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'Aレコード照会失敗: ${p}',
@@ -606,6 +635,9 @@ extension on TranslationsJa {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (プロキシ経由、ポート: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN が有効になっていません',
 			'NetCheckScreen.routeTableSection' => '4. ルートテーブル',
+			'InAppWebViewScreen.androidVersionTooLow' => 'Android バージョンが低すぎます。最低要件: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'Linux プラットフォームはサポートされていません',
+			'InAppWebViewScreen.notInitialized' => 'アプリ内 WebView が初期化されていません',
 			'loginScreen.login' => 'ログイン',
 			'loginScreen.register' => 'アカウント登録',
 			'loginScreen.forgotPassword' => 'パスワードを忘れた',
@@ -625,6 +657,8 @@ extension on TranslationsJa {
 			'loginScreen.unActivedProvider' => 'ログイン機能は有効化されていません',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'コード/別名は${_root.loginScreen.provider}にお問い合わせください。\n${_root.loginScreen.provider}連携については次をご参照ください: ${p}',
 			'loginScreen.providerDisclaimer' => '免責事項:${_root.loginScreen.provider}はサードパーティサービスであり、本アプリとは無関係です',
+			'loginScreen.linuxWebLoginNotSupported' => 'Linux プラットフォームでは現在 Web ログインをサポートしていません',
+			'loginScreen.createSessionFailed' => 'セッションの作成に失敗しました。プロバイダーまたはアカウントを確認してください',
 			'main.tray.menuOpen' => '開く',
 			'main.tray.menuExit' => '終了',
 			'meta.enable' => '有効',
@@ -872,6 +906,18 @@ extension on TranslationsJa {
 			'meta.profileUrlOrContent' => ({required Object p}) => '${p} プロファイルリンク',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[必須]。注意: リンクが ${_root.meta.profileUrlOrContent(p: p)} ではない場合（V2Ray または Sing-box など）は、先に Clash オンライン変換ツールを使用して ${_root.meta.profileUrlOrContent(p: p)} に変換してください',
 			'meta.profileUrlOrContentCannotEmpty' => 'プロファイルリンクを空にすることはできません',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p}を空にすることはできません',
+			'meta.alreadyExists' => ({required Object p}) => '${p}は既に存在します',
+			'meta.unknownError' => '不明なエラー',
+			'meta.devMode' => '開発者モード',
+			'meta.icon' => 'アイコン',
+			'meta.format' => '形式',
+			'meta.behavior' => '動作',
+			'meta.unifiedDelay' => '統一遅延',
+			'meta.pprofAddress' => 'Pprof アドレス',
+			'meta.qrcodeControllerNotInitialized' => 'QRコードスキャナーが初期化されていません',
+			'meta.lanSyncPortFailed' => 'LAN同期の利用可能なポートの取得に失敗しました',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => '${p} の読み込みに失敗しました: ${error}',
 			'permission.camera' => 'カメラ',
 			'permission.screen' => '画面録画',
 			'permission.appQuery' => 'アプリケーションリストを取得',

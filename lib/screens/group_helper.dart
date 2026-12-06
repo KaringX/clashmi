@@ -1715,7 +1715,7 @@ class GroupHelper {
         ],
         GroupItemOptions(
           textFormFieldOptions: GroupItemTextFieldOptions(
-            name: "Pprof Address",
+            name: tcontext.meta.pprofAddress,
             text: extensions.PprofAddr,
             hint: "127.0.0.1:4578",
             textWidthPercent: 0.5,
@@ -1743,7 +1743,7 @@ class GroupHelper {
       List<GroupItemOptions> options2 = [
         GroupItemOptions(
           stringPickerOptions: GroupItemStringPickerOptions(
-            name: "Unified Delay",
+            name: tcontext.meta.unifiedDelay,
             tips: "unified-delay",
             selected: unifiedDelaySelected,
             tupleStrings: unifiedDelayTuple,

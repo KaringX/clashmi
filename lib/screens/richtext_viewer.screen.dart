@@ -50,7 +50,10 @@ class _RichtextViewScreenState extends LasyRenderingState<RichtextViewScreen> {
         try {
           _content = await rootBundle.loadString(widget.file, cache: false);
         } catch (err) {
-          _content = "load ${widget.file} failed: ${err.toString()}";
+          _content = t.meta.loadFileFailed(
+            p: widget.file,
+            error: err.toString(),
+          );
         }
         if (!mounted) {
           return;

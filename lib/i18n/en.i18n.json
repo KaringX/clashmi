@@ -24,7 +24,8 @@
     "VersionUpdateScreen": {
         "versionReady": "The new version[$p] is ready",
         "update": "Restart To Update",
-        "cancel": "Not Now"
+        "cancel": "Not Now",
+        "installFailed": "Failed to install $p (exit code: $code)"
     },
     "NetCheckScreen": {
         "enterDomain": "Please enter a domain",
@@ -41,6 +42,11 @@
         "proxyHttpSection": "3. HTTP (via Proxy, port: $p)",
         "tunNotEnabled": "TUN is not enabled",
         "routeTableSection": "4. Route Table"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "Android version is too low, minimum required: >= 8.0",
+        "linuxNotSupported": "Linux is not supported",
+        "notInitialized": "In-app WebView is not initialized"
     },
     "loginScreen": {
         "login": "Login",
@@ -61,7 +67,9 @@
         "unsupportedProviderType": "Unsupported @:{loginScreen.provider} type",
         "unActivedProvider": "Login feature is not activated",
         "providerLoginSupportRequired": "Please request the provider code/alias from your @:{loginScreen.provider}.\nFor @:{loginScreen.provider} integration, please refer to: $p",
-        "providerDisclaimer": "Disclaimer: @:{loginScreen.provider} is a third-party service and is not affiliated with this app"
+        "providerDisclaimer": "Disclaimer: @:{loginScreen.provider} is a third-party service and is not affiliated with this app",
+        "linuxWebLoginNotSupported": "Linux platforms do not currently support web-based login",
+        "createSessionFailed": "Failed to create session, please check provider or account"
     },
     "main": {
         "tray": {
@@ -314,7 +322,19 @@
         "profileAddUrlOrContent": "Add Profile Link",
         "profileUrlOrContent": "$p Profile Link",
         "profileUrlOrContentHit": "[Required]. Note: If your link is not a @:{meta.profileUrlOrContent} (for example, V2Ray or Sing-box), use the Clash online conversion tool to convert it to a @:{meta.profileUrlOrContent}",
-        "profileUrlOrContentCannotEmpty": "Profile Link cannot be empty"
+        "profileUrlOrContentCannotEmpty": "Profile Link cannot be empty",
+        "cannotBeEmpty": "$p cannot be empty",
+        "alreadyExists": "$p already exists",
+        "unknownError": "Unknown error",
+        "devMode": "Dev Mode",
+        "icon": "Icon",
+        "format": "Format",
+        "behavior": "Behavior",
+        "unifiedDelay": "Unified Delay",
+        "pprofAddress": "Pprof Address",
+        "qrcodeControllerNotInitialized": "QR code scanner is not initialized",
+        "lanSyncPortFailed": "Failed to get an available port for LAN Sync",
+        "loadFileFailed": "Failed to load $p: $error"
     },
     "permission": {
         "camera": "Camera",

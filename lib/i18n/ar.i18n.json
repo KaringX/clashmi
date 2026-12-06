@@ -24,7 +24,8 @@
     "VersionUpdateScreen": {
         "versionReady": "الإصدار الجديد [$p] جاهز",
         "update": "أعد التشغيل للتحديث",
-        "cancel": "ليس الآن"
+        "cancel": "ليس الآن",
+        "installFailed": "فشل تثبيت $p (رمز الخروج: $code)"
     },
     "NetCheckScreen": {
         "enterDomain": "أدخل اسم النطاق",
@@ -41,6 +42,11 @@
         "proxyHttpSection": "3. HTTP (عبر الوكيل، المنفذ: $p)",
         "tunNotEnabled": "TUN غير مفعّل",
         "routeTableSection": "4. جدول التوجيه"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "إصدار Android منخفض جدًا، الحد الأدنى المطلوب: >= 8.0",
+        "linuxNotSupported": "نظام Linux غير مدعوم",
+        "notInitialized": "لم تتم تهيئة WebView داخل التطبيق"
     },
     "loginScreen": {
         "login": "دخول",
@@ -61,7 +67,9 @@
         "unsupportedProviderType": "نوع @:{loginScreen.provider} غير مدعوم",
         "unActivedProvider": "ميزة تسجيل الدخول غير مفعلة",
         "providerLoginSupportRequired": "يرجى طلب رمز/اسم مستعار المزوّد من @:{loginScreen.provider}.\nللاطلاع على تكامل @:{loginScreen.provider}، راجع: $p",
-        "providerDisclaimer": "إخلاء المسؤولية: @:{loginScreen.provider} هو خدمة تابعة لطرف ثالث ولا علاقة له بهذا التطبيق"
+        "providerDisclaimer": "إخلاء المسؤولية: @:{loginScreen.provider} هو خدمة تابعة لطرف ثالث ولا علاقة له بهذا التطبيق",
+        "linuxWebLoginNotSupported": "لا تدعم منصات Linux حاليًا تسجيل الدخول عبر الويب",
+        "createSessionFailed": "فشل إنشاء الجلسة، يرجى التحقق من مزود الخدمة أو الحساب"
     },
     "main": {
         "tray": {
@@ -314,7 +322,19 @@
         "profileAddUrlOrContent": "إضافة رابط ملف التعريف",
         "profileUrlOrContent": "رابط إعداد $p",
         "profileUrlOrContentHit": "[مطلوب]، ملاحظة: إذا لم يكن رابطك @:{meta.profileUrlOrContent} (مثل V2Ray أو Sing-box)، فاستخدم أداة التحويل عبر الإنترنت لـ Clash لتحويله إلى @:{meta.profileUrlOrContent}",
-        "profileUrlOrContentCannotEmpty": "لا يمكن أن يكون رابط الملف الشخصي فارغًا"
+        "profileUrlOrContentCannotEmpty": "لا يمكن أن يكون رابط الملف الشخصي فارغًا",
+        "cannotBeEmpty": "لا يمكن أن يكون $p فارغًا",
+        "alreadyExists": "$p موجود بالفعل",
+        "unknownError": "خطأ غير معروف",
+        "devMode": "وضع المطور",
+        "icon": "أيقونة",
+        "format": "التنسيق",
+        "behavior": "السلوك",
+        "unifiedDelay": "تأخير موحّد",
+        "pprofAddress": "عنوان Pprof",
+        "qrcodeControllerNotInitialized": "لم تتم تهيئة ماسح رمز الاستجابة السريعة",
+        "lanSyncPortFailed": "فشل الحصول على منفذ متاح لمزامنة الشبكة المحلية",
+        "loadFileFailed": "فشل تحميل $p: $error"
     },
     "permission": {
         "camera": "الكاميرا",

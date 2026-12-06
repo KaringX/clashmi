@@ -636,9 +636,10 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) {
         return;
       }*/
+      final tcontext = Translations.of(context);
       DialogUtils.showAlertDialog(
         context,
-        sessionLoginError.message ?? "unknown error",
+        sessionLoginError.message ?? tcontext.meta.unknownError,
         showCopy: true,
         showFAQ: true,
         withVersion: true,

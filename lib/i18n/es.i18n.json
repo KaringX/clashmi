@@ -24,7 +24,8 @@
     "VersionUpdateScreen": {
         "versionReady": "La nueva versión [$p] está lista",
         "update": "Reiniciar para Actualizar",
-        "cancel": "Ahora no"
+        "cancel": "Ahora no",
+        "installFailed": "Error al instalar $p (código de salida: $code)"
     },
     "NetCheckScreen": {
         "enterDomain": "Por favor, introduzca un dominio",
@@ -41,6 +42,11 @@
         "proxyHttpSection": "3. HTTP (vía Proxy, puerto: $p)",
         "tunNotEnabled": "TUN no está habilitado",
         "routeTableSection": "4. Tabla de Rutas"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "La versión de Android es demasiado baja, mínimo requerido: >= 8.0",
+        "linuxNotSupported": "Linux no es compatible",
+        "notInitialized": "El WebView integrado no está inicializado"
     },
     "loginScreen": {
         "login": "Iniciar sesión",
@@ -61,7 +67,9 @@
         "unsupportedProviderType": "Tipo de @:{loginScreen.provider} no compatible",
         "unActivedProvider": "La función de inicio de sesión no está activada",
         "providerLoginSupportRequired": "Solicite el código/alias a su @:{loginScreen.provider}.\nPara la integración de @:{loginScreen.provider}, consulte: $p",
-        "providerDisclaimer": "Aviso legal: @:{loginScreen.provider} es un servicio de terceros y no está relacionado con esta aplicación"
+        "providerDisclaimer": "Aviso legal: @:{loginScreen.provider} es un servicio de terceros y no está relacionado con esta aplicación",
+        "linuxWebLoginNotSupported": "Las plataformas Linux actualmente no admiten el inicio de sesión web",
+        "createSessionFailed": "Error al crear la sesión, compruebe el proveedor o la cuenta"
     },
     "main": {
         "tray": {
@@ -314,7 +322,19 @@
         "profileAddUrlOrContent": "Añadir Enlace de Perfil",
         "profileUrlOrContent": "Enlace de Perfil $p",
         "profileUrlOrContentHit": "[Obligatorio]. Nota: Si su enlace no es un @:{meta.profileUrlOrContent} (por ejemplo, V2Ray o Sing-box), use la herramienta de conversión en línea de Clash para convertirlo en un @:{meta.profileUrlOrContent}",
-        "profileUrlOrContentCannotEmpty": "El enlace del perfil no puede estar vacío"
+        "profileUrlOrContentCannotEmpty": "El enlace del perfil no puede estar vacío",
+        "cannotBeEmpty": "$p no puede estar vacío",
+        "alreadyExists": "$p ya existe",
+        "unknownError": "Error desconocido",
+        "devMode": "Modo desarrollador",
+        "icon": "Icono",
+        "format": "Formato",
+        "behavior": "Comportamiento",
+        "unifiedDelay": "Latencia Unificada",
+        "pprofAddress": "Dirección Pprof",
+        "qrcodeControllerNotInitialized": "El escáner de códigos QR no está inicializado",
+        "lanSyncPortFailed": "Error al obtener un puerto disponible para la sincronización LAN",
+        "loadFileFailed": "Error al cargar $p: $error"
     },
     "permission": {
         "camera": "Cámara",

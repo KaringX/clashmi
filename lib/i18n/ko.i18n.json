@@ -24,7 +24,8 @@
     "VersionUpdateScreen": {
         "versionReady": "새 버전 [$p]이 준비되었습니다",
         "update": "업데이트를 위해 재시작",
-        "cancel": "나중에"
+        "cancel": "나중에",
+        "installFailed": "$p 설치에 실패했습니다 (종료 코드: $code)"
     },
     "NetCheckScreen": {
         "enterDomain": "도메인 이름을 입력하세요",
@@ -41,6 +42,11 @@
         "proxyHttpSection": "3. HTTP (프록시 경유, 포트: $p)",
         "tunNotEnabled": "TUN이 활성화되지 않았습니다",
         "routeTableSection": "4. 라우팅 테이블"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "Android 버전이 너무 낮습니다. 최소 요구 사항: >= 8.0",
+        "linuxNotSupported": "Linux 플랫폼은 지원되지 않습니다",
+        "notInitialized": "앱 내 WebView가 초기화되지 않았습니다"
     },
     "loginScreen": {
         "login": "로그인",
@@ -61,7 +67,9 @@
         "unsupportedProviderType": "지원되지 않는 @:{loginScreen.provider} 유형",
         "unActivedProvider": "로그인 기능이 활성화되어 있지 않습니다",
         "providerLoginSupportRequired": "공급자 코드/별칭은 @:{loginScreen.provider}에 문의해 주세요.\n@:{loginScreen.provider} 연동은 다음을 참고하세요: $p",
-        "providerDisclaimer": "면책 조항: @:{loginScreen.provider}는 제3자 서비스이며, 본 앱과는 무관합니다"
+        "providerDisclaimer": "면책 조항: @:{loginScreen.provider}는 제3자 서비스이며, 본 앱과는 무관합니다",
+        "linuxWebLoginNotSupported": "Linux 플랫폼에서는 현재 웹 로그인을 지원하지 않습니다",
+        "createSessionFailed": "세션 생성에 실패했습니다. 서비스 제공자 또는 계정을 확인하세요"
     },
     "main": {
         "tray": {
@@ -314,7 +322,19 @@
         "profileAddUrlOrContent": "프로필 링크 추가",
         "profileUrlOrContent": "$p 프로필 링크",
         "profileUrlOrContentHit": "[필수], 주의: 링크가 @:{meta.profileUrlOrContent}가 아닌 경우(V2Ray 또는 Sing-box 등) 먼저 Clash 온라인 변환 도구를 사용하여 @:{meta.profileUrlOrContent}로 변환하세요",
-        "profileUrlOrContentCannotEmpty": "프로필 링크는 비워둘 수 없습니다"
+        "profileUrlOrContentCannotEmpty": "프로필 링크는 비워둘 수 없습니다",
+        "cannotBeEmpty": "$p은(는) 비워둘 수 없습니다",
+        "alreadyExists": "$p이(가) 이미 존재합니다",
+        "unknownError": "알 수 없는 오류",
+        "devMode": "개발자 모드",
+        "icon": "아이콘",
+        "format": "형식",
+        "behavior": "동작",
+        "unifiedDelay": "통합 지연",
+        "pprofAddress": "Pprof 주소",
+        "qrcodeControllerNotInitialized": "QR 코드 스캐너가 초기화되지 않았습니다",
+        "lanSyncPortFailed": "LAN 동기화에 사용할 수 있는 포트를 가져오지 못했습니다",
+        "loadFileFailed": "$p 로드에 실패했습니다: $error"
     },
     "permission": {
         "camera": "카메라",

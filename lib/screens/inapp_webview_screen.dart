@@ -77,13 +77,10 @@ class InAppWebViewScreen extends StatefulWidget {
       String version = await FlutterVpnService.getSystemVersion();
       int? v = int.tryParse(version);
       if (v != null && v < 26) {
-        return Tuple2(
-          false,
-          "Android version too Low, Minimum required: >= 8.0",
-        );
+        return Tuple2(false, t.InAppWebViewScreen.androidVersionTooLow);
       }
     } else if (Platform.isLinux) {
-      return Tuple2(false, "Linux is not supported");
+      return Tuple2(false, t.InAppWebViewScreen.linuxNotSupported);
     }
     return Tuple2(true, "");
   }
@@ -94,7 +91,7 @@ class InAppWebViewScreen extends StatefulWidget {
       return supported.item2;
     }
 
-    return "inappwebview is not initialized!";
+    return t.InAppWebViewScreen.notInitialized;
   }
 
   static Future<void> setProxy(String ip, int port) async {

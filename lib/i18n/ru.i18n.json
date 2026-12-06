@@ -24,7 +24,8 @@
     "VersionUpdateScreen": {
         "versionReady": "Новая версия [$p] доступна",
         "update": "Перезапустить",
-        "cancel": "Не сейчас"
+        "cancel": "Не сейчас",
+        "installFailed": "Не удалось установить $p (код выхода: $code)"
     },
     "NetCheckScreen": {
         "enterDomain": "Введите доменное имя",
@@ -41,6 +42,11 @@
         "proxyHttpSection": "3. HTTP (через прокси, порт: $p)",
         "tunNotEnabled": "TUN не включён",
         "routeTableSection": "4. Таблица маршрутов"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "Версия Android слишком низкая, минимальные требования: >= 8.0",
+        "linuxNotSupported": "Платформа Linux не поддерживается",
+        "notInitialized": "Встроенный WebView не инициализирован"
     },
     "loginScreen": {
         "login": "Вход",
@@ -61,7 +67,9 @@
         "unsupportedProviderType": "Неподдерживаемый тип провайдера",
         "unActivedProvider": "Функция входа не активирована",
         "providerLoginSupportRequired": "Запросите код/алиас у вашего провайдера.\nИнструкцию по интеграции провайдера смотрите: $p",
-        "providerDisclaimer": "Отказ от ответственности: @:{loginScreen.provider} — это сторонний сервис и не связан с этим приложением"
+        "providerDisclaimer": "Отказ от ответственности: @:{loginScreen.provider} — это сторонний сервис и не связан с этим приложением",
+        "linuxWebLoginNotSupported": "Платформы Linux в настоящее время не поддерживают вход через веб-страницу",
+        "createSessionFailed": "Не удалось создать сессию, проверьте провайдера или аккаунт"
     },
     "main": {
         "tray": {
@@ -314,7 +322,19 @@
         "profileAddUrlOrContent": "Добавление подписки",
         "profileUrlOrContent": "Ссылка на профиль $p",
         "profileUrlOrContentHit": "[Обязательно]. Внимание: если ваша ссылка не является ссылкой на профиль $p (например, V2Ray или Sing-box), сначала воспользуйтесь онлайн-конвертером Clash, чтобы преобразовать её в ссылку на профиль $p",
-        "profileUrlOrContentCannotEmpty": "Ссылка на подписку не может быть пустой"
+        "profileUrlOrContentCannotEmpty": "Ссылка на подписку не может быть пустой",
+        "cannotBeEmpty": "Поле «$p» не может быть пустым",
+        "alreadyExists": "$p уже существует",
+        "unknownError": "Неизвестная ошибка",
+        "devMode": "Режим разработчика",
+        "icon": "Значок",
+        "format": "Формат",
+        "behavior": "Поведение",
+        "unifiedDelay": "Единая задержка",
+        "pprofAddress": "Адрес Pprof",
+        "qrcodeControllerNotInitialized": "Сканер QR-кодов не инициализирован",
+        "lanSyncPortFailed": "Не удалось получить доступный порт для синхронизации по локальной сети",
+        "loadFileFailed": "Не удалось загрузить $p: $error"
     },
     "permission": {
         "camera": "Камера",

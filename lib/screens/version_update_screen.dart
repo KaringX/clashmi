@@ -157,9 +157,13 @@ class _VersionUpdateScreenState
             setState(() {});
             return;
           }
+          final tcontext = Translations.of(context);
           DialogUtils.showAlertDialog(
             context,
-            "install $installer failed, exitCode: ${result.exitCode}",
+            tcontext.VersionUpdateScreen.installFailed(
+              p: installer,
+              code: result.exitCode,
+            ),
             showCopy: true,
             showFAQ: true,
             withVersion: true,

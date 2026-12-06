@@ -44,6 +44,7 @@ class TranslationsFa with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$UserAgreementScreen$fa UserAgreementScreen = _Translations$UserAgreementScreen$fa._(_root);
 	@override late final _Translations$VersionUpdateScreen$fa VersionUpdateScreen = _Translations$VersionUpdateScreen$fa._(_root);
 	@override late final _Translations$NetCheckScreen$fa NetCheckScreen = _Translations$NetCheckScreen$fa._(_root);
+	@override late final _Translations$InAppWebViewScreen$fa InAppWebViewScreen = _Translations$InAppWebViewScreen$fa._(_root);
 	@override late final _Translations$loginScreen$fa loginScreen = _Translations$loginScreen$fa._(_root);
 	@override late final _Translations$main$fa main = _Translations$main$fa._(_root);
 	@override late final _Translations$meta$fa meta = _Translations$meta$fa._(_root);
@@ -132,6 +133,7 @@ class _Translations$VersionUpdateScreen$fa implements Translations$VersionUpdate
 	@override String versionReady({required Object p}) => 'نسخه جدید [${p}] آماده است';
 	@override String get update => 'راه‌اندازی مجدد برای به‌روزرسانی';
 	@override String get cancel => 'الان‌ نه';
+	@override String installFailed({required Object p, required Object code}) => 'نصب ${p} ناموفق بود (کد خروج: ${code})';
 }
 
 // Path: NetCheckScreen
@@ -155,6 +157,18 @@ class _Translations$NetCheckScreen$fa implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (از طریق پروکسی، پورت: ${p})';
 	@override String get tunNotEnabled => 'TUN فعال نیست';
 	@override String get routeTableSection => '4. جدول مسیریابی';
+}
+
+// Path: InAppWebViewScreen
+class _Translations$InAppWebViewScreen$fa implements Translations$InAppWebViewScreen$en {
+	_Translations$InAppWebViewScreen$fa._(this._root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'نسخه Android خیلی پایین است، حداقل نسخه مورد نیاز: >= 8.0';
+	@override String get linuxNotSupported => 'پلتفرم Linux پشتیبانی نمی‌شود';
+	@override String get notInitialized => 'WebView درون‌برنامه‌ای مقداردهی اولیه نشده است';
 }
 
 // Path: loginScreen
@@ -183,6 +197,8 @@ class _Translations$loginScreen$fa implements Translations$loginScreen$en {
 	@override String get unActivedProvider => 'قابلیت ورود فعال نشده است';
 	@override String providerLoginSupportRequired({required Object p}) => 'لطفاً کد/نام مستعار ارائه‌دهنده را از ${_root.loginScreen.provider} دریافت کنید.\nبرای راهنمای اتصال ${_root.loginScreen.provider} به این لینک مراجعه کنید: ${p}';
 	@override String get providerDisclaimer => 'سلب مسئولیت: ${_root.loginScreen.provider} یک سرویس شخص ثالث است و ارتباطی با این برنامه ندارد';
+	@override String get linuxWebLoginNotSupported => 'پلتفرم‌های Linux در حال حاضر از ورود از طریق وب پشتیبانی نمی‌کنند';
+	@override String get createSessionFailed => 'ایجاد نشست ناموفق بود، لطفاً ارائه‌دهنده یا حساب را بررسی کنید';
 }
 
 // Path: main
@@ -447,6 +463,18 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String profileUrlOrContent({required Object p}) => 'پیوند پیکربندی ${p}';
 	@override String profileUrlOrContentHit({required Object p}) => '[الزامی]، توجه: اگر پیوند شما ${_root.meta.profileUrlOrContent(p: p)} نیست (برای نمونه V2Ray یا Sing-box)، ابتدا از ابزار تبدیل آنلاین Clash استفاده کنید تا آن را به ${_root.meta.profileUrlOrContent(p: p)} تبدیل کنید';
 	@override String get profileUrlOrContentCannotEmpty => 'لینک پروفایل نمی‌تواند خالی باشد';
+	@override String cannotBeEmpty({required Object p}) => '${p} نمی‌تواند خالی باشد';
+	@override String alreadyExists({required Object p}) => '${p} از قبل وجود دارد';
+	@override String get unknownError => 'خطای ناشناخته';
+	@override String get devMode => 'حالت توسعه‌دهنده';
+	@override String get icon => 'آیکون';
+	@override String get format => 'قالب';
+	@override String get behavior => 'رفتار';
+	@override String get unifiedDelay => 'تأخیر یکپارچه';
+	@override String get pprofAddress => 'آدرس Pprof';
+	@override String get qrcodeControllerNotInitialized => 'اسکنر کد QR مقداردهی اولیه نشده است';
+	@override String get lanSyncPortFailed => 'دریافت پورت در دسترس برای همگام‌سازی شبکه محلی ناموفق بود';
+	@override String loadFileFailed({required Object p, required Object error}) => 'بارگذاری ${p} ناموفق بود: ${error}';
 }
 
 // Path: permission
@@ -592,6 +620,7 @@ extension on TranslationsFa {
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'نسخه جدید [${p}] آماده است',
 			'VersionUpdateScreen.update' => 'راه‌اندازی مجدد برای به‌روزرسانی',
 			'VersionUpdateScreen.cancel' => 'الان‌ نه',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => 'نصب ${p} ناموفق بود (کد خروج: ${code})',
 			'NetCheckScreen.enterDomain' => 'لطفاً نام دامنه را وارد کنید',
 			'NetCheckScreen.checking' => 'در حال بررسی...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'خطا در پرس‌وجوی A: ${p}',
@@ -606,6 +635,9 @@ extension on TranslationsFa {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (از طریق پروکسی، پورت: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN فعال نیست',
 			'NetCheckScreen.routeTableSection' => '4. جدول مسیریابی',
+			'InAppWebViewScreen.androidVersionTooLow' => 'نسخه Android خیلی پایین است، حداقل نسخه مورد نیاز: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'پلتفرم Linux پشتیبانی نمی‌شود',
+			'InAppWebViewScreen.notInitialized' => 'WebView درون‌برنامه‌ای مقداردهی اولیه نشده است',
 			'loginScreen.login' => 'ورود',
 			'loginScreen.register' => 'ایجاد حساب',
 			'loginScreen.forgotPassword' => 'فراموشی رمز عبور',
@@ -625,6 +657,8 @@ extension on TranslationsFa {
 			'loginScreen.unActivedProvider' => 'قابلیت ورود فعال نشده است',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'لطفاً کد/نام مستعار ارائه‌دهنده را از ${_root.loginScreen.provider} دریافت کنید.\nبرای راهنمای اتصال ${_root.loginScreen.provider} به این لینک مراجعه کنید: ${p}',
 			'loginScreen.providerDisclaimer' => 'سلب مسئولیت: ${_root.loginScreen.provider} یک سرویس شخص ثالث است و ارتباطی با این برنامه ندارد',
+			'loginScreen.linuxWebLoginNotSupported' => 'پلتفرم‌های Linux در حال حاضر از ورود از طریق وب پشتیبانی نمی‌کنند',
+			'loginScreen.createSessionFailed' => 'ایجاد نشست ناموفق بود، لطفاً ارائه‌دهنده یا حساب را بررسی کنید',
 			'main.tray.menuOpen' => 'باز کردن',
 			'main.tray.menuExit' => 'خروج',
 			'meta.enable' => 'فعال‌سازی',
@@ -872,6 +906,18 @@ extension on TranslationsFa {
 			'meta.profileUrlOrContent' => ({required Object p}) => 'پیوند پیکربندی ${p}',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[الزامی]، توجه: اگر پیوند شما ${_root.meta.profileUrlOrContent(p: p)} نیست (برای نمونه V2Ray یا Sing-box)، ابتدا از ابزار تبدیل آنلاین Clash استفاده کنید تا آن را به ${_root.meta.profileUrlOrContent(p: p)} تبدیل کنید',
 			'meta.profileUrlOrContentCannotEmpty' => 'لینک پروفایل نمی‌تواند خالی باشد',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p} نمی‌تواند خالی باشد',
+			'meta.alreadyExists' => ({required Object p}) => '${p} از قبل وجود دارد',
+			'meta.unknownError' => 'خطای ناشناخته',
+			'meta.devMode' => 'حالت توسعه‌دهنده',
+			'meta.icon' => 'آیکون',
+			'meta.format' => 'قالب',
+			'meta.behavior' => 'رفتار',
+			'meta.unifiedDelay' => 'تأخیر یکپارچه',
+			'meta.pprofAddress' => 'آدرس Pprof',
+			'meta.qrcodeControllerNotInitialized' => 'اسکنر کد QR مقداردهی اولیه نشده است',
+			'meta.lanSyncPortFailed' => 'دریافت پورت در دسترس برای همگام‌سازی شبکه محلی ناموفق بود',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => 'بارگذاری ${p} ناموفق بود: ${error}',
 			'permission.camera' => 'دوربین',
 			'permission.screen' => 'ضبط صفحه',
 			'permission.appQuery' => 'دریافت لیست برنامه‌ها',

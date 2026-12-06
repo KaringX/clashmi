@@ -44,6 +44,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$UserAgreementScreen$ar UserAgreementScreen = _Translations$UserAgreementScreen$ar._(_root);
 	@override late final _Translations$VersionUpdateScreen$ar VersionUpdateScreen = _Translations$VersionUpdateScreen$ar._(_root);
 	@override late final _Translations$NetCheckScreen$ar NetCheckScreen = _Translations$NetCheckScreen$ar._(_root);
+	@override late final _Translations$InAppWebViewScreen$ar InAppWebViewScreen = _Translations$InAppWebViewScreen$ar._(_root);
 	@override late final _Translations$loginScreen$ar loginScreen = _Translations$loginScreen$ar._(_root);
 	@override late final _Translations$main$ar main = _Translations$main$ar._(_root);
 	@override late final _Translations$meta$ar meta = _Translations$meta$ar._(_root);
@@ -132,6 +133,7 @@ class _Translations$VersionUpdateScreen$ar implements Translations$VersionUpdate
 	@override String versionReady({required Object p}) => 'الإصدار الجديد [${p}] جاهز';
 	@override String get update => 'أعد التشغيل للتحديث';
 	@override String get cancel => 'ليس الآن';
+	@override String installFailed({required Object p, required Object code}) => 'فشل تثبيت ${p} (رمز الخروج: ${code})';
 }
 
 // Path: NetCheckScreen
@@ -155,6 +157,18 @@ class _Translations$NetCheckScreen$ar implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (عبر الوكيل، المنفذ: ${p})';
 	@override String get tunNotEnabled => 'TUN غير مفعّل';
 	@override String get routeTableSection => '4. جدول التوجيه';
+}
+
+// Path: InAppWebViewScreen
+class _Translations$InAppWebViewScreen$ar implements Translations$InAppWebViewScreen$en {
+	_Translations$InAppWebViewScreen$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'إصدار Android منخفض جدًا، الحد الأدنى المطلوب: >= 8.0';
+	@override String get linuxNotSupported => 'نظام Linux غير مدعوم';
+	@override String get notInitialized => 'لم تتم تهيئة WebView داخل التطبيق';
 }
 
 // Path: loginScreen
@@ -183,6 +197,8 @@ class _Translations$loginScreen$ar implements Translations$loginScreen$en {
 	@override String get unActivedProvider => 'ميزة تسجيل الدخول غير مفعلة';
 	@override String providerLoginSupportRequired({required Object p}) => 'يرجى طلب رمز/اسم مستعار المزوّد من ${_root.loginScreen.provider}.\nللاطلاع على تكامل ${_root.loginScreen.provider}، راجع: ${p}';
 	@override String get providerDisclaimer => 'إخلاء المسؤولية: ${_root.loginScreen.provider} هو خدمة تابعة لطرف ثالث ولا علاقة له بهذا التطبيق';
+	@override String get linuxWebLoginNotSupported => 'لا تدعم منصات Linux حاليًا تسجيل الدخول عبر الويب';
+	@override String get createSessionFailed => 'فشل إنشاء الجلسة، يرجى التحقق من مزود الخدمة أو الحساب';
 }
 
 // Path: main
@@ -447,6 +463,18 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String profileUrlOrContent({required Object p}) => 'رابط إعداد ${p}';
 	@override String profileUrlOrContentHit({required Object p}) => '[مطلوب]، ملاحظة: إذا لم يكن رابطك ${_root.meta.profileUrlOrContent(p: p)} (مثل V2Ray أو Sing-box)، فاستخدم أداة التحويل عبر الإنترنت لـ Clash لتحويله إلى ${_root.meta.profileUrlOrContent(p: p)}';
 	@override String get profileUrlOrContentCannotEmpty => 'لا يمكن أن يكون رابط الملف الشخصي فارغًا';
+	@override String cannotBeEmpty({required Object p}) => 'لا يمكن أن يكون ${p} فارغًا';
+	@override String alreadyExists({required Object p}) => '${p} موجود بالفعل';
+	@override String get unknownError => 'خطأ غير معروف';
+	@override String get devMode => 'وضع المطور';
+	@override String get icon => 'أيقونة';
+	@override String get format => 'التنسيق';
+	@override String get behavior => 'السلوك';
+	@override String get unifiedDelay => 'تأخير موحّد';
+	@override String get pprofAddress => 'عنوان Pprof';
+	@override String get qrcodeControllerNotInitialized => 'لم تتم تهيئة ماسح رمز الاستجابة السريعة';
+	@override String get lanSyncPortFailed => 'فشل الحصول على منفذ متاح لمزامنة الشبكة المحلية';
+	@override String loadFileFailed({required Object p, required Object error}) => 'فشل تحميل ${p}: ${error}';
 }
 
 // Path: permission
@@ -592,6 +620,7 @@ extension on TranslationsAr {
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'الإصدار الجديد [${p}] جاهز',
 			'VersionUpdateScreen.update' => 'أعد التشغيل للتحديث',
 			'VersionUpdateScreen.cancel' => 'ليس الآن',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => 'فشل تثبيت ${p} (رمز الخروج: ${code})',
 			'NetCheckScreen.enterDomain' => 'أدخل اسم النطاق',
 			'NetCheckScreen.checking' => 'جارٍ الفحص...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'فشل استعلام A: ${p}',
@@ -606,6 +635,9 @@ extension on TranslationsAr {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (عبر الوكيل، المنفذ: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN غير مفعّل',
 			'NetCheckScreen.routeTableSection' => '4. جدول التوجيه',
+			'InAppWebViewScreen.androidVersionTooLow' => 'إصدار Android منخفض جدًا، الحد الأدنى المطلوب: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'نظام Linux غير مدعوم',
+			'InAppWebViewScreen.notInitialized' => 'لم تتم تهيئة WebView داخل التطبيق',
 			'loginScreen.login' => 'دخول',
 			'loginScreen.register' => 'إنشاء حساب',
 			'loginScreen.forgotPassword' => 'هل نسيت كلمة المرور',
@@ -625,6 +657,8 @@ extension on TranslationsAr {
 			'loginScreen.unActivedProvider' => 'ميزة تسجيل الدخول غير مفعلة',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'يرجى طلب رمز/اسم مستعار المزوّد من ${_root.loginScreen.provider}.\nللاطلاع على تكامل ${_root.loginScreen.provider}، راجع: ${p}',
 			'loginScreen.providerDisclaimer' => 'إخلاء المسؤولية: ${_root.loginScreen.provider} هو خدمة تابعة لطرف ثالث ولا علاقة له بهذا التطبيق',
+			'loginScreen.linuxWebLoginNotSupported' => 'لا تدعم منصات Linux حاليًا تسجيل الدخول عبر الويب',
+			'loginScreen.createSessionFailed' => 'فشل إنشاء الجلسة، يرجى التحقق من مزود الخدمة أو الحساب',
 			'main.tray.menuOpen' => 'فتح',
 			'main.tray.menuExit' => 'خروج',
 			'meta.enable' => 'تفعيل',
@@ -872,6 +906,18 @@ extension on TranslationsAr {
 			'meta.profileUrlOrContent' => ({required Object p}) => 'رابط إعداد ${p}',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[مطلوب]، ملاحظة: إذا لم يكن رابطك ${_root.meta.profileUrlOrContent(p: p)} (مثل V2Ray أو Sing-box)، فاستخدم أداة التحويل عبر الإنترنت لـ Clash لتحويله إلى ${_root.meta.profileUrlOrContent(p: p)}',
 			'meta.profileUrlOrContentCannotEmpty' => 'لا يمكن أن يكون رابط الملف الشخصي فارغًا',
+			'meta.cannotBeEmpty' => ({required Object p}) => 'لا يمكن أن يكون ${p} فارغًا',
+			'meta.alreadyExists' => ({required Object p}) => '${p} موجود بالفعل',
+			'meta.unknownError' => 'خطأ غير معروف',
+			'meta.devMode' => 'وضع المطور',
+			'meta.icon' => 'أيقونة',
+			'meta.format' => 'التنسيق',
+			'meta.behavior' => 'السلوك',
+			'meta.unifiedDelay' => 'تأخير موحّد',
+			'meta.pprofAddress' => 'عنوان Pprof',
+			'meta.qrcodeControllerNotInitialized' => 'لم تتم تهيئة ماسح رمز الاستجابة السريعة',
+			'meta.lanSyncPortFailed' => 'فشل الحصول على منفذ متاح لمزامنة الشبكة المحلية',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => 'فشل تحميل ${p}: ${error}',
 			'permission.camera' => 'الكاميرا',
 			'permission.screen' => 'تسجيل الشاشة',
 			'permission.appQuery' => 'الحصول على قائمة التطبيقات',

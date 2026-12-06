@@ -24,7 +24,8 @@
     "VersionUpdateScreen": {
         "versionReady": "新版本[$p]已就绪",
         "update": "重启更新",
-        "cancel": "暂不更新"
+        "cancel": "暂不更新",
+        "installFailed": "安装 $p 失败 (退出码: $code)"
     },
     "NetCheckScreen": {
         "enterDomain": "请输入域名",
@@ -41,6 +42,11 @@
         "proxyHttpSection": "3. HTTP (经由代理,端口:$p)",
         "tunNotEnabled": "TUN 未开启",
         "routeTableSection": "4. 路由表"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "Android 版本过低，最低要求: >= 8.0",
+        "linuxNotSupported": "暂不支持 Linux 平台",
+        "notInitialized": "内置浏览器尚未初始化"
     },
     "loginScreen": {
         "login": "登录",
@@ -61,7 +67,9 @@
         "unsupportedProviderType": "不支持的@:{loginScreen.provider}类型",
         "unActivedProvider": "登录功能未激活",
         "providerLoginSupportRequired": "编码/别名请找@:{loginScreen.provider}索要\n@:{loginScreen.provider}接入请参考:$p",
-        "providerDisclaimer": "免责声明:@:{loginScreen.provider}为第三方服务,与本App无关"
+        "providerDisclaimer": "免责声明:@:{loginScreen.provider}为第三方服务,与本App无关",
+        "linuxWebLoginNotSupported": "Linux 平台暂不支持网页登录",
+        "createSessionFailed": "创建会话失败，请检查服务商或账号"
     },
     "main": {
         "tray": {
@@ -314,7 +322,19 @@
         "profileAddUrlOrContent": "添加配置链接",
         "profileUrlOrContent": "$p配置链接",
         "profileUrlOrContentHit": "[必填], 注意:如果你的链接不是[@:{meta.profileUrlOrContent}](比如V2Ray或Sing-box),请先使用[Clash在线转换工具]将其转换为[@:{meta.profileUrlOrContent}]",
-        "profileUrlOrContentCannotEmpty": "配置链接不能为空"
+        "profileUrlOrContentCannotEmpty": "配置链接不能为空",
+        "cannotBeEmpty": "$p不能为空",
+        "alreadyExists": "$p已存在",
+        "unknownError": "未知错误",
+        "devMode": "开发者模式",
+        "icon": "图标",
+        "format": "格式",
+        "behavior": "行为",
+        "unifiedDelay": "统一延迟",
+        "pprofAddress": "Pprof 地址",
+        "qrcodeControllerNotInitialized": "二维码扫描器尚未初始化",
+        "lanSyncPortFailed": "获取局域网同步可用端口失败",
+        "loadFileFailed": "加载 $p 失败: $error"
     },
     "permission": {
         "camera": "摄像头",

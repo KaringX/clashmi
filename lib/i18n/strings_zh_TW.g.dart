@@ -44,6 +44,7 @@ class TranslationsZhTw with BaseTranslations<AppLocale, Translations> implements
 	@override late final Translations$UserAgreementScreen$zh_TW UserAgreementScreen = Translations$UserAgreementScreen$zh_TW.internal(_root);
 	@override late final Translations$VersionUpdateScreen$zh_TW VersionUpdateScreen = Translations$VersionUpdateScreen$zh_TW.internal(_root);
 	@override late final Translations$NetCheckScreen$zh_TW NetCheckScreen = Translations$NetCheckScreen$zh_TW.internal(_root);
+	@override late final Translations$InAppWebViewScreen$zh_TW InAppWebViewScreen = Translations$InAppWebViewScreen$zh_TW.internal(_root);
 	@override late final Translations$loginScreen$zh_TW loginScreen = Translations$loginScreen$zh_TW.internal(_root);
 	@override late final Translations$main$zh_TW main = Translations$main$zh_TW.internal(_root);
 	@override late final Translations$meta$zh_TW meta = Translations$meta$zh_TW.internal(_root);
@@ -132,6 +133,7 @@ class Translations$VersionUpdateScreen$zh_TW implements Translations$VersionUpda
 	@override String versionReady({required Object p}) => '新版本[${p}]已就緒';
 	@override String get update => '重啟更新';
 	@override String get cancel => '暫不更新';
+	@override String installFailed({required Object p, required Object code}) => '安裝 ${p} 失敗 (結束代碼: ${code})';
 }
 
 // Path: NetCheckScreen
@@ -155,6 +157,18 @@ class Translations$NetCheckScreen$zh_TW implements Translations$NetCheckScreen$e
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (經由代理,連接埠:${p})';
 	@override String get tunNotEnabled => 'TUN 未啟用';
 	@override String get routeTableSection => '4. 路由表';
+}
+
+// Path: InAppWebViewScreen
+class Translations$InAppWebViewScreen$zh_TW implements Translations$InAppWebViewScreen$en {
+	Translations$InAppWebViewScreen$zh_TW.internal(this._root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'Android 版本過低，最低要求: >= 8.0';
+	@override String get linuxNotSupported => '暫不支援 Linux 平台';
+	@override String get notInitialized => '內建瀏覽器尚未初始化';
 }
 
 // Path: loginScreen
@@ -183,6 +197,8 @@ class Translations$loginScreen$zh_TW implements Translations$loginScreen$en {
 	@override String get unActivedProvider => '登入功能未啟用';
 	@override String providerLoginSupportRequired({required Object p}) => '編碼/別名請向${_root.loginScreen.provider}索取\n${_root.loginScreen.provider}接入請參考:${p}';
 	@override String get providerDisclaimer => '免責聲明:${_root.loginScreen.provider}為第三方服務,與本App無關';
+	@override String get linuxWebLoginNotSupported => 'Linux 平台暫不支援網頁登入';
+	@override String get createSessionFailed => '建立工作階段失敗，請檢查服務商或帳號';
 }
 
 // Path: main
@@ -447,6 +463,18 @@ class Translations$meta$zh_TW implements Translations$meta$en {
 	@override String profileUrlOrContent({required Object p}) => '${p}設定連結';
 	@override String profileUrlOrContentHit({required Object p}) => '[必填]，注意: 如果你的連結不是 ${_root.meta.profileUrlOrContent(p: p)}（例如 V2Ray 或 Sing-box），請先使用 Clash 線上轉換工具將其轉換為 ${_root.meta.profileUrlOrContent(p: p)}';
 	@override String get profileUrlOrContentCannotEmpty => '設定連結不能為空';
+	@override String cannotBeEmpty({required Object p}) => '${p}不能為空';
+	@override String alreadyExists({required Object p}) => '${p}已存在';
+	@override String get unknownError => '未知錯誤';
+	@override String get devMode => '開發者模式';
+	@override String get icon => '圖示';
+	@override String get format => '格式';
+	@override String get behavior => '行為';
+	@override String get unifiedDelay => '統一延遲';
+	@override String get pprofAddress => 'Pprof 位址';
+	@override String get qrcodeControllerNotInitialized => 'QR Code 掃描器尚未初始化';
+	@override String get lanSyncPortFailed => '取得區域網路同步可用連接埠失敗';
+	@override String loadFileFailed({required Object p, required Object error}) => '載入 ${p} 失敗: ${error}';
 }
 
 // Path: permission
@@ -592,6 +620,7 @@ extension on TranslationsZhTw {
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => '新版本[${p}]已就緒',
 			'VersionUpdateScreen.update' => '重啟更新',
 			'VersionUpdateScreen.cancel' => '暫不更新',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => '安裝 ${p} 失敗 (結束代碼: ${code})',
 			'NetCheckScreen.enterDomain' => '請輸入網域名稱',
 			'NetCheckScreen.checking' => '檢測中...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'A 查詢失敗: ${p}',
@@ -606,6 +635,9 @@ extension on TranslationsZhTw {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (經由代理,連接埠:${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN 未啟用',
 			'NetCheckScreen.routeTableSection' => '4. 路由表',
+			'InAppWebViewScreen.androidVersionTooLow' => 'Android 版本過低，最低要求: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => '暫不支援 Linux 平台',
+			'InAppWebViewScreen.notInitialized' => '內建瀏覽器尚未初始化',
 			'loginScreen.login' => '登入',
 			'loginScreen.register' => '註冊帳號',
 			'loginScreen.forgotPassword' => '忘記密碼',
@@ -625,6 +657,8 @@ extension on TranslationsZhTw {
 			'loginScreen.unActivedProvider' => '登入功能未啟用',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => '編碼/別名請向${_root.loginScreen.provider}索取\n${_root.loginScreen.provider}接入請參考:${p}',
 			'loginScreen.providerDisclaimer' => '免責聲明:${_root.loginScreen.provider}為第三方服務,與本App無關',
+			'loginScreen.linuxWebLoginNotSupported' => 'Linux 平台暫不支援網頁登入',
+			'loginScreen.createSessionFailed' => '建立工作階段失敗，請檢查服務商或帳號',
 			'main.tray.menuOpen' => '開啟',
 			'main.tray.menuExit' => '退出',
 			'meta.enable' => '啟用',
@@ -872,6 +906,18 @@ extension on TranslationsZhTw {
 			'meta.profileUrlOrContent' => ({required Object p}) => '${p}設定連結',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[必填]，注意: 如果你的連結不是 ${_root.meta.profileUrlOrContent(p: p)}（例如 V2Ray 或 Sing-box），請先使用 Clash 線上轉換工具將其轉換為 ${_root.meta.profileUrlOrContent(p: p)}',
 			'meta.profileUrlOrContentCannotEmpty' => '設定連結不能為空',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p}不能為空',
+			'meta.alreadyExists' => ({required Object p}) => '${p}已存在',
+			'meta.unknownError' => '未知錯誤',
+			'meta.devMode' => '開發者模式',
+			'meta.icon' => '圖示',
+			'meta.format' => '格式',
+			'meta.behavior' => '行為',
+			'meta.unifiedDelay' => '統一延遲',
+			'meta.pprofAddress' => 'Pprof 位址',
+			'meta.qrcodeControllerNotInitialized' => 'QR Code 掃描器尚未初始化',
+			'meta.lanSyncPortFailed' => '取得區域網路同步可用連接埠失敗',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => '載入 ${p} 失敗: ${error}',
 			'permission.camera' => '相機',
 			'permission.screen' => '螢幕錄製',
 			'permission.appQuery' => '取得應用列表',

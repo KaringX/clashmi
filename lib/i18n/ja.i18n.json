@@ -24,7 +24,8 @@
     "VersionUpdateScreen": {
         "versionReady": "新しいバージョン [$p] の準備ができました",
         "update": "再起動して更新",
-        "cancel": "今はしない"
+        "cancel": "今はしない",
+        "installFailed": "$p のインストールに失敗しました (終了コード: $code)"
     },
     "NetCheckScreen": {
         "enterDomain": "ドメイン名を入力してください",
@@ -41,6 +42,11 @@
         "proxyHttpSection": "3. HTTP (プロキシ経由、ポート: $p)",
         "tunNotEnabled": "TUN が有効になっていません",
         "routeTableSection": "4. ルートテーブル"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "Android バージョンが低すぎます。最低要件: >= 8.0",
+        "linuxNotSupported": "Linux プラットフォームはサポートされていません",
+        "notInitialized": "アプリ内 WebView が初期化されていません"
     },
     "loginScreen": {
         "login": "ログイン",
@@ -61,7 +67,9 @@
         "unsupportedProviderType": "サポートされていない@:{loginScreen.provider}タイプ",
         "unActivedProvider": "ログイン機能は有効化されていません",
         "providerLoginSupportRequired": "コード/別名は@:{loginScreen.provider}にお問い合わせください。\n@:{loginScreen.provider}連携については次をご参照ください: $p",
-        "providerDisclaimer": "免責事項:@:{loginScreen.provider}はサードパーティサービスであり、本アプリとは無関係です"
+        "providerDisclaimer": "免責事項:@:{loginScreen.provider}はサードパーティサービスであり、本アプリとは無関係です",
+        "linuxWebLoginNotSupported": "Linux プラットフォームでは現在 Web ログインをサポートしていません",
+        "createSessionFailed": "セッションの作成に失敗しました。プロバイダーまたはアカウントを確認してください"
     },
     "main": {
         "tray": {
@@ -314,7 +322,19 @@
         "profileAddUrlOrContent": "プロファイルリンクを追加",
         "profileUrlOrContent": "$p プロファイルリンク",
         "profileUrlOrContentHit": "[必須]。注意: リンクが @:{meta.profileUrlOrContent} ではない場合（V2Ray または Sing-box など）は、先に Clash オンライン変換ツールを使用して @:{meta.profileUrlOrContent} に変換してください",
-        "profileUrlOrContentCannotEmpty": "プロファイルリンクを空にすることはできません"
+        "profileUrlOrContentCannotEmpty": "プロファイルリンクを空にすることはできません",
+        "cannotBeEmpty": "$pを空にすることはできません",
+        "alreadyExists": "$pは既に存在します",
+        "unknownError": "不明なエラー",
+        "devMode": "開発者モード",
+        "icon": "アイコン",
+        "format": "形式",
+        "behavior": "動作",
+        "unifiedDelay": "統一遅延",
+        "pprofAddress": "Pprof アドレス",
+        "qrcodeControllerNotInitialized": "QRコードスキャナーが初期化されていません",
+        "lanSyncPortFailed": "LAN同期の利用可能なポートの取得に失敗しました",
+        "loadFileFailed": "$p の読み込みに失敗しました: $error"
     },
     "permission": {
         "camera": "カメラ",

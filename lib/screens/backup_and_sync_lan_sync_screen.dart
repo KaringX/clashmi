@@ -96,9 +96,10 @@ class _BackupAndSyncLanSyncScreenState
         if (!mounted) {
           return;
         }
+        final tcontext = Translations.of(context);
         DialogUtils.showAlertDialog(
           context,
-          "BackupAndSyncLanSyncScreen.getAvaliablePort failed",
+          tcontext.meta.lanSyncPortFailed,
           showCopy: true,
           showFAQ: true,
           withVersion: true,

@@ -24,7 +24,8 @@
     "VersionUpdateScreen": {
         "versionReady": "نسخه جدید [$p] آماده است",
         "update": "راه‌اندازی مجدد برای به‌روزرسانی",
-        "cancel": "الان‌ نه"
+        "cancel": "الان‌ نه",
+        "installFailed": "نصب $p ناموفق بود (کد خروج: $code)"
     },
     "NetCheckScreen": {
         "enterDomain": "لطفاً نام دامنه را وارد کنید",
@@ -41,6 +42,11 @@
         "proxyHttpSection": "3. HTTP (از طریق پروکسی، پورت: $p)",
         "tunNotEnabled": "TUN فعال نیست",
         "routeTableSection": "4. جدول مسیریابی"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "نسخه Android خیلی پایین است، حداقل نسخه مورد نیاز: >= 8.0",
+        "linuxNotSupported": "پلتفرم Linux پشتیبانی نمی‌شود",
+        "notInitialized": "WebView درون‌برنامه‌ای مقداردهی اولیه نشده است"
     },
     "loginScreen": {
         "login": "ورود",
@@ -61,7 +67,9 @@
         "unsupportedProviderType": "نوع @:{loginScreen.provider} پشتیبانی نمی شود",
         "unActivedProvider": "قابلیت ورود فعال نشده است",
         "providerLoginSupportRequired": "لطفاً کد/نام مستعار ارائه‌دهنده را از @:{loginScreen.provider} دریافت کنید.\nبرای راهنمای اتصال @:{loginScreen.provider} به این لینک مراجعه کنید: $p",
-        "providerDisclaimer": "سلب مسئولیت: @:{loginScreen.provider} یک سرویس شخص ثالث است و ارتباطی با این برنامه ندارد"
+        "providerDisclaimer": "سلب مسئولیت: @:{loginScreen.provider} یک سرویس شخص ثالث است و ارتباطی با این برنامه ندارد",
+        "linuxWebLoginNotSupported": "پلتفرم‌های Linux در حال حاضر از ورود از طریق وب پشتیبانی نمی‌کنند",
+        "createSessionFailed": "ایجاد نشست ناموفق بود، لطفاً ارائه‌دهنده یا حساب را بررسی کنید"
     },
     "main": {
         "tray": {
@@ -314,7 +322,19 @@
         "profileAddUrlOrContent": "افزودن لینک پروفایل",
         "profileUrlOrContent": "پیوند پیکربندی $p",
         "profileUrlOrContentHit": "[الزامی]، توجه: اگر پیوند شما @:{meta.profileUrlOrContent} نیست (برای نمونه V2Ray یا Sing-box)، ابتدا از ابزار تبدیل آنلاین Clash استفاده کنید تا آن را به @:{meta.profileUrlOrContent} تبدیل کنید",
-        "profileUrlOrContentCannotEmpty": "لینک پروفایل نمی‌تواند خالی باشد"
+        "profileUrlOrContentCannotEmpty": "لینک پروفایل نمی‌تواند خالی باشد",
+        "cannotBeEmpty": "$p نمی‌تواند خالی باشد",
+        "alreadyExists": "$p از قبل وجود دارد",
+        "unknownError": "خطای ناشناخته",
+        "devMode": "حالت توسعه‌دهنده",
+        "icon": "آیکون",
+        "format": "قالب",
+        "behavior": "رفتار",
+        "unifiedDelay": "تأخیر یکپارچه",
+        "pprofAddress": "آدرس Pprof",
+        "qrcodeControllerNotInitialized": "اسکنر کد QR مقداردهی اولیه نشده است",
+        "lanSyncPortFailed": "دریافت پورت در دسترس برای همگام‌سازی شبکه محلی ناموفق بود",
+        "loadFileFailed": "بارگذاری $p ناموفق بود: $error"
     },
     "permission": {
         "camera": "دوربین",

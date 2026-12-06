@@ -47,6 +47,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$UserAgreementScreen$en UserAgreementScreen = Translations$UserAgreementScreen$en._(_root);
 	late final Translations$VersionUpdateScreen$en VersionUpdateScreen = Translations$VersionUpdateScreen$en._(_root);
 	late final Translations$NetCheckScreen$en NetCheckScreen = Translations$NetCheckScreen$en._(_root);
+	late final Translations$InAppWebViewScreen$en InAppWebViewScreen = Translations$InAppWebViewScreen$en._(_root);
 	late final Translations$loginScreen$en loginScreen = Translations$loginScreen$en._(_root);
 	late final Translations$main$en main = Translations$main$en._(_root);
 	late final Translations$meta$en meta = Translations$meta$en._(_root);
@@ -180,6 +181,9 @@ class Translations$VersionUpdateScreen$en {
 
 	/// en: 'Not Now'
 	String get cancel => 'Not Now';
+
+	/// en: 'Failed to install $p (exit code: $code)'
+	String installFailed({required Object p, required Object code}) => 'Failed to install ${p} (exit code: ${code})';
 }
 
 // Path: NetCheckScreen
@@ -231,6 +235,24 @@ class Translations$NetCheckScreen$en {
 
 	/// en: '4. Route Table'
 	String get routeTableSection => '4. Route Table';
+}
+
+// Path: InAppWebViewScreen
+class Translations$InAppWebViewScreen$en {
+	Translations$InAppWebViewScreen$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Android version is too low, minimum required: >= 8.0'
+	String get androidVersionTooLow => 'Android version is too low, minimum required: >= 8.0';
+
+	/// en: 'Linux is not supported'
+	String get linuxNotSupported => 'Linux is not supported';
+
+	/// en: 'In-app WebView is not initialized'
+	String get notInitialized => 'In-app WebView is not initialized';
 }
 
 // Path: loginScreen
@@ -297,6 +319,12 @@ class Translations$loginScreen$en {
 
 	/// en: 'Disclaimer: Provider is a third-party service and is not affiliated with this app'
 	String get providerDisclaimer => 'Disclaimer: ${_root.loginScreen.provider} is a third-party service and is not affiliated with this app';
+
+	/// en: 'Linux platforms do not currently support web-based login'
+	String get linuxWebLoginNotSupported => 'Linux platforms do not currently support web-based login';
+
+	/// en: 'Failed to create session, please check provider or account'
+	String get createSessionFailed => 'Failed to create session, please check provider or account';
 }
 
 // Path: main
@@ -1051,6 +1079,42 @@ class Translations$meta$en {
 
 	/// en: 'Profile Link cannot be empty'
 	String get profileUrlOrContentCannotEmpty => 'Profile Link cannot be empty';
+
+	/// en: '$p cannot be empty'
+	String cannotBeEmpty({required Object p}) => '${p} cannot be empty';
+
+	/// en: '$p already exists'
+	String alreadyExists({required Object p}) => '${p} already exists';
+
+	/// en: 'Unknown error'
+	String get unknownError => 'Unknown error';
+
+	/// en: 'Dev Mode'
+	String get devMode => 'Dev Mode';
+
+	/// en: 'Icon'
+	String get icon => 'Icon';
+
+	/// en: 'Format'
+	String get format => 'Format';
+
+	/// en: 'Behavior'
+	String get behavior => 'Behavior';
+
+	/// en: 'Unified Delay'
+	String get unifiedDelay => 'Unified Delay';
+
+	/// en: 'Pprof Address'
+	String get pprofAddress => 'Pprof Address';
+
+	/// en: 'QR code scanner is not initialized'
+	String get qrcodeControllerNotInitialized => 'QR code scanner is not initialized';
+
+	/// en: 'Failed to get an available port for LAN Sync'
+	String get lanSyncPortFailed => 'Failed to get an available port for LAN Sync';
+
+	/// en: 'Failed to load $p: $error'
+	String loadFileFailed({required Object p, required Object error}) => 'Failed to load ${p}: ${error}';
 }
 
 // Path: permission
@@ -1288,6 +1352,7 @@ extension on Translations {
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'The new version[${p}] is ready',
 			'VersionUpdateScreen.update' => 'Restart To Update',
 			'VersionUpdateScreen.cancel' => 'Not Now',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => 'Failed to install ${p} (exit code: ${code})',
 			'NetCheckScreen.enterDomain' => 'Please enter a domain',
 			'NetCheckScreen.checking' => 'Checking...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'A query failed: ${p}',
@@ -1302,6 +1367,9 @@ extension on Translations {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (via Proxy, port: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN is not enabled',
 			'NetCheckScreen.routeTableSection' => '4. Route Table',
+			'InAppWebViewScreen.androidVersionTooLow' => 'Android version is too low, minimum required: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'Linux is not supported',
+			'InAppWebViewScreen.notInitialized' => 'In-app WebView is not initialized',
 			'loginScreen.login' => 'Login',
 			'loginScreen.register' => 'Register Account',
 			'loginScreen.forgotPassword' => 'Forgot Password',
@@ -1321,6 +1389,8 @@ extension on Translations {
 			'loginScreen.unActivedProvider' => 'Login feature is not activated',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Please request the provider code/alias from your ${_root.loginScreen.provider}.\nFor ${_root.loginScreen.provider} integration, please refer to: ${p}',
 			'loginScreen.providerDisclaimer' => 'Disclaimer: ${_root.loginScreen.provider} is a third-party service and is not affiliated with this app',
+			'loginScreen.linuxWebLoginNotSupported' => 'Linux platforms do not currently support web-based login',
+			'loginScreen.createSessionFailed' => 'Failed to create session, please check provider or account',
 			'main.tray.menuOpen' => 'Open',
 			'main.tray.menuExit' => 'Exit',
 			'meta.enable' => 'Enable',
@@ -1568,6 +1638,18 @@ extension on Translations {
 			'meta.profileUrlOrContent' => ({required Object p}) => '${p} Profile Link',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[Required]. Note: If your link is not a ${_root.meta.profileUrlOrContent(p: p)} (for example, V2Ray or Sing-box), use the Clash online conversion tool to convert it to a ${_root.meta.profileUrlOrContent(p: p)}',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profile Link cannot be empty',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p} cannot be empty',
+			'meta.alreadyExists' => ({required Object p}) => '${p} already exists',
+			'meta.unknownError' => 'Unknown error',
+			'meta.devMode' => 'Dev Mode',
+			'meta.icon' => 'Icon',
+			'meta.format' => 'Format',
+			'meta.behavior' => 'Behavior',
+			'meta.unifiedDelay' => 'Unified Delay',
+			'meta.pprofAddress' => 'Pprof Address',
+			'meta.qrcodeControllerNotInitialized' => 'QR code scanner is not initialized',
+			'meta.lanSyncPortFailed' => 'Failed to get an available port for LAN Sync',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => 'Failed to load ${p}: ${error}',
 			'permission.camera' => 'Camera',
 			'permission.screen' => 'Screen Recording',
 			'permission.appQuery' => 'Get Application List',
