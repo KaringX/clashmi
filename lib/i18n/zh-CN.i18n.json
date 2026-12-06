@@ -21,6 +21,11 @@
         "privacyFirst": "您的隐私很重要",
         "agreeAndContinue": "接受并继续"
     },
+    "VersionUpdateScreen": {
+        "versionReady": "新版本[$p]已就绪",
+        "update": "重启更新",
+        "cancel": "暂不更新"
+    },
     "NetCheckScreen": {
         "enterDomain": "请输入域名",
         "checking": "检测中...",
@@ -36,11 +41,6 @@
         "proxyHttpSection": "3. HTTP (经由代理,端口:$p)",
         "tunNotEnabled": "TUN 未开启",
         "routeTableSection": "4. 路由表"
-    },
-    "VersionUpdateScreen": {
-        "versionReady": "新版本[$p]已就绪",
-        "update": "重启更新",
-        "cancel": "暂不更新"
     },
     "loginScreen": {
         "login": "登录",
@@ -61,7 +61,7 @@
         "unsupportedProviderType": "不支持的@:{loginScreen.provider}类型",
         "unActivedProvider": "登录功能未激活",
         "providerLoginSupportRequired": "编码/别名请找@:{loginScreen.provider}索要\n@:{loginScreen.provider}接入请参考:$p",
-        "providerDisclaimer": "免责声明:@:{loginScreen.provider}为三方服务,与本App无关"
+        "providerDisclaimer": "免责声明:@:{loginScreen.provider}为第三方服务,与本App无关"
     },
     "main": {
         "tray": {
@@ -126,9 +126,9 @@
         "retry": "是否重试?",
         "update": "更新",
         "updateInterval": "更新时间间隔",
+        "updateFailed": "更新失败:$p",
         "updateInterval5mTips": "最小:5m",
         "updateIntervalPreferByProfile": "优先使用服务商(机场)设置",
-        "updateFailed": "更新失败:$p",
         "none": "无",
         "reset": "重置",
         "authentication": "授权",
@@ -181,7 +181,7 @@
         "tls": "TLS",
         "geo": "GEO",
         "geoDownloadByProxy": "使用代理下载Geo RuleSet",
-        "geoRulesetTips": "Geosite/Geoip 会被转换成 对应的RuleSet",
+        "geoRulesetTips": "Geosite/Geoip 会被转换成对应的 RuleSet",
         "asnNotSupportInIosTips": "由于iOS系统内存限制,IP-ASN及SRC-IP-ASN规则在iOS上将被忽略",
         "sniffer": "嗅探",
         "userAgent": "UserAgent",
@@ -242,14 +242,14 @@
         "boardOnlineUrl": "在线面板URL",
         "boardLocalPort": "本地面板端口",
         "alwayOnVPN": "始终开启连接",
-        "disableFontScaler": "禁用字体缩放",
+        "disableFontScaler": "禁用字体缩放(重启生效)",
         "autoOrientation": "跟随屏幕旋转",
         "restartTakesEffect": "重启生效",
         "reconnectTakesEffect": "重新连接后生效",
         "runtimeProfile": "运行时配置",
         "willCompleteAfterRebootInstall": "请重启设备,以便完成系统扩展安装",
         "willCompleteAfterRebootUninstall": "请重启设备,以便完成系统扩展卸载",
-        "requestNeedsUserApproval": "1. 请在[系统设置]-[隐私与安全性]里[允许] Clash Mi安装系统扩展\n2. :[系统设置]-[通用]-[登录项与扩展-网络扩展]启用[clashmiServiceSE]\n完成后重新连接",
+        "requestNeedsUserApproval": "1. 请在[系统设置]-[隐私与安全性]里[允许] Clash Mi安装系统扩展\n2. 在[系统设置]-[通用]-[登录项与扩展]-[网络扩展]启用[clashmiServiceSE]\n完成后重新连接",
         "FullDiskAccessPermissionRequired": "请在[系统设置]-[隐私与安全性]-[完全磁盘访问权限]里开启clashmiServiceSE权限后,重新连接",
         "proxy": "代理",
         "homeScreen": "主屏",
@@ -286,7 +286,7 @@
         "settingApp": "应用设置",
         "coreOverwrite": "核心覆写",
         "iCloud": "iCloud",
-        "webdav": "Webdav",
+        "webdav": "WebDAV",
         "lanSync": "局域网同步",
         "lanSyncNotQuitTips": "同步完成前请勿退出此界面",
         "deviceNoSpace": "磁盘空间不足",
@@ -385,7 +385,7 @@
         "zh-TW": "繁體中文",
         "ja": "日本語",
         "ko": "한국어",
-        "ar": "عربي",
+        "ar": "العربية",
         "ru": "Русский",
         "fa": "فارسی",
         "es": "Español"

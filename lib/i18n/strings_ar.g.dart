@@ -42,8 +42,8 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$LaunchFailedScreen$ar LaunchFailedScreen = _Translations$LaunchFailedScreen$ar._(_root);
 	@override late final _Translations$PerAppAndroidScreen$ar PerAppAndroidScreen = _Translations$PerAppAndroidScreen$ar._(_root);
 	@override late final _Translations$UserAgreementScreen$ar UserAgreementScreen = _Translations$UserAgreementScreen$ar._(_root);
-	@override late final _Translations$NetCheckScreen$ar NetCheckScreen = _Translations$NetCheckScreen$ar._(_root);
 	@override late final _Translations$VersionUpdateScreen$ar VersionUpdateScreen = _Translations$VersionUpdateScreen$ar._(_root);
+	@override late final _Translations$NetCheckScreen$ar NetCheckScreen = _Translations$NetCheckScreen$ar._(_root);
 	@override late final _Translations$loginScreen$ar loginScreen = _Translations$loginScreen$ar._(_root);
 	@override late final _Translations$main$ar main = _Translations$main$ar._(_root);
 	@override late final _Translations$meta$ar meta = _Translations$meta$ar._(_root);
@@ -55,7 +55,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$profilePatchMode$ar profilePatchMode = _Translations$profilePatchMode$ar._(_root);
 	@override late final _Translations$overwriteMode$ar overwriteMode = _Translations$overwriteMode$ar._(_root);
 	@override String get protocolSniff => 'الكشف عن البروتوكول';
-	@override String get protocolSniffOverrideDestination => 'يغطي اسم المجال المكتشف عنوان هدف الاتصال';
+	@override String get protocolSniffOverrideDestination => 'يتجاوز اسم النطاق المكتشف عنوان هدف الاتصال';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'الرجاء استخدام [${p}]';
 	@override String targetConnectFailed({required Object p}) => 'فشل الاتصال بـ [${p}]، يرجى التأكد من وجود الجهاز في نفس الشبكة المحلية (LAN)';
 	@override String get edgeRuntimeNotInstalled => 'لم يتم تثبيت وقت تشغيل Edge WebView2 على الجهاز الحالي ولا يمكن عرض الصفحة، يرجى تنزيل وتثبيت وقت تشغيل Edge WebView2 (x64)، وإعادة تشغيل التطبيق والمحاولة مرة أخرى.';
@@ -65,7 +65,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 		'zh-TW': '繁體中文',
 		'ja': '日本語',
 		'ko': '한국어',
-		'ar': 'عربي',
+		'ar': 'العربية',
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
@@ -79,8 +79,8 @@ class _Translations$BackupAndSyncWebdavScreen$ar implements Translations$BackupA
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get webdavServerUrl => 'عنوان URL الخادم';
-	@override String get webdavRequired => 'لايمكن ان يكون فارغا';
+	@override String get webdavServerUrl => 'عنوان URL للخادم';
+	@override String get webdavRequired => 'لا يمكن أن يكون فارغًا';
 	@override String get webdavLoginFailed => 'فشل تسجيل الدخول:';
 	@override String get webdavListFailed => 'فشل في الحصول على قائمة الملفات:';
 }
@@ -106,9 +106,9 @@ class _Translations$PerAppAndroidScreen$ar implements Translations$PerAppAndroid
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'لكل وكيل تطبيق';
+	@override String get title => 'وكيل لكل تطبيق';
 	@override String get whiteListMode => 'وضع القائمة البيضاء';
-	@override String get whiteListModeTip => 'عند التمكين: فقط التطبيقات التي تم فحصها هي وكلاء ؛عندما لا يتم تمكينها: فقط التطبيقات التي لم يتم فحصها هي وكلاء';
+	@override String get whiteListModeTip => 'عند التفعيل: تمر فقط التطبيقات المحددة عبر الوكيل؛ وعند التعطيل: تمر فقط التطبيقات غير المحددة عبر الوكيل';
 }
 
 // Path: UserAgreementScreen
@@ -120,6 +120,18 @@ class _Translations$UserAgreementScreen$ar implements Translations$UserAgreement
 	// Translations
 	@override String get privacyFirst => 'خصوصيتك تأتي أولا';
 	@override String get agreeAndContinue => 'قبول ومتابعة';
+}
+
+// Path: VersionUpdateScreen
+class _Translations$VersionUpdateScreen$ar implements Translations$VersionUpdateScreen$en {
+	_Translations$VersionUpdateScreen$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String versionReady({required Object p}) => 'الإصدار الجديد [${p}] جاهز';
+	@override String get update => 'أعد التشغيل للتحديث';
+	@override String get cancel => 'ليس الآن';
 }
 
 // Path: NetCheckScreen
@@ -143,18 +155,6 @@ class _Translations$NetCheckScreen$ar implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (عبر الوكيل، المنفذ: ${p})';
 	@override String get tunNotEnabled => 'TUN غير مفعّل';
 	@override String get routeTableSection => '4. جدول التوجيه';
-}
-
-// Path: VersionUpdateScreen
-class _Translations$VersionUpdateScreen$ar implements Translations$VersionUpdateScreen$en {
-	_Translations$VersionUpdateScreen$ar._(this._root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String versionReady({required Object p}) => 'الإصدار الجديد [${p}] جاهز';
-	@override String get update => 'أعد التشغيل للتحديث';
-	@override String get cancel => 'ليس الآن';
 }
 
 // Path: loginScreen
@@ -182,7 +182,7 @@ class _Translations$loginScreen$ar implements Translations$loginScreen$en {
 	@override String get unsupportedProviderType => 'نوع ${_root.loginScreen.provider} غير مدعوم';
 	@override String get unActivedProvider => 'ميزة تسجيل الدخول غير مفعلة';
 	@override String providerLoginSupportRequired({required Object p}) => 'يرجى طلب رمز/اسم مستعار المزوّد من ${_root.loginScreen.provider}.\nللاطلاع على تكامل ${_root.loginScreen.provider}، راجع: ${p}';
-	@override String get providerDisclaimer => 'إخلاء المسؤولية: ${_root.loginScreen.provider} هي خدمة تابعة لطرف ثالث ولا علاقة لها بهذا التطبيق';
+	@override String get providerDisclaimer => 'إخلاء المسؤولية: ${_root.loginScreen.provider} هو خدمة تابعة لطرف ثالث ولا علاقة له بهذا التطبيق';
 }
 
 // Path: main
@@ -202,74 +202,74 @@ class _Translations$meta$ar implements Translations$meta$en {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get enable => 'يُمكَِن';
-	@override String get disable => 'إبطال';
-	@override String get open => 'يفتح';
-	@override String get close => 'إنهاء';
-	@override String get quit => 'يترك';
-	@override String get add => 'اضف إليه';
-	@override String get addSuccess => 'اضيف بنجاح';
-	@override String addFailed({required Object p}) => 'إضافة فشل:${p}';
-	@override String get remove => 'يمسح';
-	@override String get removeConfirm => 'هل انت متأكد من الحذف؟';
-	@override String get edit => 'يحرر';
-	@override String get view => 'يفحص';
+	@override String get enable => 'تفعيل';
+	@override String get disable => 'تعطيل';
+	@override String get open => 'فتح';
+	@override String get close => 'إغلاق';
+	@override String get quit => 'خروج';
+	@override String get add => 'إضافة';
+	@override String get addSuccess => 'تمت الإضافة بنجاح';
+	@override String addFailed({required Object p}) => 'فشلت الإضافة: ${p}';
+	@override String get remove => 'حذف';
+	@override String get removeConfirm => 'هل أنت متأكد من الحذف؟';
+	@override String get edit => 'تعديل';
+	@override String get view => 'عرض';
 	@override String get remark => 'ملاحظة';
-	@override String get byDefault => 'تقصير';
-	@override String get editRemark => 'ملاحظات التعديل';
+	@override String get byDefault => 'افتراضي';
+	@override String get editRemark => 'تعديل الملاحظة';
 	@override String get more => 'أكثر';
 	@override String get tips => 'معلومات';
 	@override String get selectAll => 'تحديد الكل';
-	@override String get copy => 'ينسخ';
+	@override String get copy => 'نسخ';
 	@override String get paste => 'لصق';
-	@override String get cut => 'يقطع';
-	@override String get save => 'يحفظ';
-	@override String get ok => 'نعم';
-	@override String get cancel => 'يلغي';
-	@override String get faq => 'أسئلة مكررة';
-	@override String get doc => 'وثيقة';
+	@override String get cut => 'قص';
+	@override String get save => 'حفظ';
+	@override String get ok => 'موافق';
+	@override String get cancel => 'إلغاء';
+	@override String get faq => 'الأسئلة الشائعة';
+	@override String get doc => 'المستندات';
 	@override String get htmlTools => 'مجموعة أدوات HTML';
-	@override String get download => 'تحميل';
-	@override String get loading => 'تحميل...';
+	@override String get download => 'تنزيل';
+	@override String get loading => 'جارٍ التحميل...';
 	@override String get days => 'أيام';
 	@override String get hours => 'ساعات';
 	@override String get minutes => 'دقائق';
-	@override String get seconds => 'ثانية';
+	@override String get seconds => 'ثوانٍ';
 	@override String get milliseconds => 'ميلي ثانية';
 	@override String get protocol => 'بروتوكول';
-	@override String get search => 'يبحث';
+	@override String get search => 'بحث';
 	@override String get custom => 'مخصص';
-	@override String get connect => 'يتصل';
+	@override String get connect => 'اتصال';
 	@override String get disconnect => 'قطع الاتصال';
 	@override String get connected => 'متصل';
-	@override String get disconnected => 'انقطع الاتصال';
-	@override String get connecting => 'توصيل';
-	@override String get connectTimeout => 'ربط مهلة';
-	@override String get timeout => 'نفذ الوقت';
+	@override String get disconnected => 'غير متصل';
+	@override String get connecting => 'جارٍ الاتصال';
+	@override String get connectTimeout => 'انتهت مهلة الاتصال';
+	@override String get timeout => 'انتهاء المهلة';
 	@override String get timeoutDuration => 'مدة مهلة الانتظار';
-	@override String get latency => 'تأخير';
-	@override String get latencyTest => 'كشف التأخير';
+	@override String get latency => 'زمن الوصول';
+	@override String get latencyTest => 'اختبار زمن الوصول';
 	@override String get networkCheck => 'فحص الشبكة';
 	@override String get language => 'لغة';
 	@override String get next => 'التالي';
-	@override String get done => 'منتهي';
-	@override String get apply => 'يتقدم';
-	@override String get refresh => 'ينعش';
-	@override String get retry => 'إعادة المحاولة?';
-	@override String get update => 'تجديد';
+	@override String get done => 'تم';
+	@override String get apply => 'تطبيق';
+	@override String get refresh => 'تحديث';
+	@override String get retry => 'إعادة المحاولة؟';
+	@override String get update => 'تحديث';
 	@override String get updateInterval => 'الفاصل الزمني للتحديث';
-	@override String get updateInterval5mTips => 'الحد الأدنى: 5 م';
+	@override String updateFailed({required Object p}) => 'فشل التحديث: ${p}';
+	@override String get updateInterval5mTips => 'الحد الأدنى: 5 دقائق';
 	@override String get updateIntervalPreferByProfile => 'إعطاء الأولوية لإعدادات المزود';
-	@override String updateFailed({required Object p}) => 'فشل التحديث:${p}';
-	@override String get none => 'لا أحد';
+	@override String get none => 'لا شيء';
 	@override String get reset => 'إعادة ضبط';
-	@override String get authentication => 'التفويض';
-	@override String get submit => 'يُقدِّم';
+	@override String get authentication => 'المصادقة';
+	@override String get submit => 'إرسال';
 	@override String get user => 'مستخدم';
 	@override String get account => 'حساب';
 	@override String get password => 'كلمة المرور';
-	@override String get decryptPasswordAES => 'فك تشفير كلمة المرور AES';
-	@override String get decryptPasswordAGE => 'فك تشفير كلمة المرور AGE';
+	@override String get decryptPasswordAES => 'كلمة مرور فك التشفير AES';
+	@override String get decryptPasswordAGE => 'كلمة مرور فك التشفير AGE';
 	@override String get required => 'مطلوب';
 	@override String get go => 'متابعة';
 	@override String get sudoPassword => 'كلمة مرور sudo (مطلوبة لوضع TUN)';
@@ -281,24 +281,24 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get urlTooLong => 'عنوان URL طويل جدًا (>8182)';
 	@override String get copyUrl => 'نسخ الرابط';
 	@override String get openUrl => 'فتح الرابط';
-	@override String get shareUrl => 'شارك الرابط';
+	@override String get shareUrl => 'مشاركة الرابط';
 	@override String get coreSettingTips => 'ملاحظة: بعد تعديل التكوين، تحتاج إلى إعادة الاتصال حتى يسري مفعوله';
 	@override String get overwrite => 'تجاوز';
 	@override String get overwriteMethod => 'طريقة التجاوز';
 	@override String get overwriteCustom => 'تجاوزات مخصصة';
 	@override String get overwriteAppend => 'تجاوز إضافي';
 	@override String get overwriteTips => 'التكوين الأصلي <- تجاوز مخصص <- تجاوز التطبيق';
-	@override String get noOverwrite => 'لا تكتب فوق';
+	@override String get noOverwrite => 'عدم التجاوز';
 	@override String get overwriteSettings => 'تجاوز الإعدادات';
-	@override String get diversionTemplates => 'نموذج الفرز';
+	@override String get diversionTemplates => 'قالب التوجيه';
 	@override String get ruleProviders => 'موفر القواعد';
 	@override String get ruleTemplates => 'نموذج القاعدة';
 	@override String get proxyGroupsTemplates => 'نموذج مجموعة الوكلاء';
 	@override String get proxyGroups => 'مجموعة الوكلاء';
 	@override String get proxyNodeList => 'قائمة عقد الوكيل';
 	@override String proxyNodeFailure({required Object p}) => 'انتهت صلاحية عقد الوكيل التالية وتمت إزالتها تلقائيًا: ${p}';
-	@override String get externalController => 'الرقابة الخارجية';
-	@override String get secret => 'Secret';
+	@override String get externalController => 'وحدة التحكم الخارجية';
+	@override String get secret => 'المفتاح السري';
 	@override String get tcpConcurrent => 'مصافحة TCP المتزامنة';
 	@override String get globalClientFingerprint => 'بصمة TLS العالمية';
 	@override String get allowLanAccess => 'الوصول إلى جهاز LAN';
@@ -307,7 +307,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get findProcessMode => 'وضع مطابقة العملية';
 	@override String get tcpkeepAliveInterval => 'فترة الحفاظ على اتصال TCP';
 	@override String get delayTestUrl => 'عنوان URL لاختبار زمن الوصول';
-	@override String get delayTestTimeout => 'تأخير مهلة الاختبار (مللي ثانية)';
+	@override String get delayTestTimeout => 'مهلة اختبار زمن الوصول (مللي ثانية)';
 	@override String get tun => 'TUN';
 	@override String get ntp => 'NTP';
 	@override String get tls => 'TLS';
@@ -315,19 +315,19 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get geoDownloadByProxy => 'تنزيل Geo RuleSet باستخدام وكيل';
 	@override String get geoRulesetTips => 'سيتم تحويل Geosite/Geoip إلى مجموعة القواعد المقابلة';
 	@override String get asnNotSupportInIosTips => 'بسبب قيود ذاكرة نظام iOS، سيتم تجاهل قواعد IP-ASN وSRC-IP-ASN على نظام iOS.';
-	@override String get sniffer => 'شم';
+	@override String get sniffer => 'فاحص البروتوكول';
 	@override String get userAgent => 'UserAgent';
-	@override String get launchAtStartup => 'إطلاق عند بدء التشغيل';
+	@override String get launchAtStartup => 'التشغيل عند بدء النظام';
 	@override String get launchAtStartupRunAsAdmin => 'يرجى إعادة تشغيل Clash Mi كمسؤول';
 	@override String get needRunAsAdmin => 'تتطلب هذه الميزة أذونات مسؤول النظام، يرجى إعادة تشغيل التطبيق كمسؤول';
 	@override String get portableMode => 'الوضع المحمول';
 	@override String get portableModeDisableTips => 'إذا كنت بحاجة إلى الخروج من الوضع المحمول، فيرجى الخروج من [clashmi] وحذف المجلد [portable] يدويًا في نفس الدليل مثل [clashmi.exe]';
 	@override String get systemProxy => 'وكيل النظام';
-	@override String get autoConnectAfterLaunch => 'اتصال السيارات بعد الإطلاق';
+	@override String get autoConnectAfterLaunch => 'الاتصال التلقائي بعد التشغيل';
 	@override String get autoConnectAtBoot => 'الاتصال التلقائي بعد بدء تشغيل النظام';
 	@override String get autoConnectAtBootTips => 'يجب دعم النظام؛ وقد تتطلب بعض الأنظمة أيضًا تمكين [البدء التلقائي].';
 	@override String get hideAfterLaunch => 'إخفاء النافذة بعد بدء التشغيل';
-	@override String get autoSetSystemProxy => 'وكيل نظام تعيين تلقائي عند الاتصال';
+	@override String get autoSetSystemProxy => 'تعيين وكيل النظام تلقائيًا عند الاتصال';
 	@override String get bypassSystemProxy => 'أسماء النطاقات المسموح لها بتجاوز وكيل النظام';
 	@override String get excludeFromRecent => 'إخفاء من المهام الأخيرة';
 	@override String get wakeLock => 'قفل الاستيقاظ';
@@ -340,11 +340,11 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get rule => 'قاعدة';
 	@override String get global => 'عالمي';
 	@override String get direct => 'مباشر';
-	@override String get block => 'حاجز';
+	@override String get block => 'حظر';
 	@override String get qrcode => 'رمز الاستجابة السريعة';
 	@override String get qrcodeTooLong => 'النص طويل جدًا لعرضه';
-	@override String get qrcodeShare => 'شارك رمز الاستجابة السريعة';
-	@override String get textToQrcode => 'رسالة نصية إلى رمز الاستجابة السريعة';
+	@override String get qrcodeShare => 'مشاركة رمز الاستجابة السريعة';
+	@override String get textToQrcode => 'تحويل النص إلى رمز الاستجابة السريعة';
 	@override String get qrcodeScan => 'مسح رمز الاستجابة السريعة';
 	@override String get qrcodeScanResult => 'نتيجة المسح';
 	@override String get qrcodeScanFromImage => 'مسح من الصورة';
@@ -352,76 +352,76 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get qrcodeScanResultEmpty => 'نتيجة الفحص فارغة';
 	@override String get screenshot => 'لقطة شاشة';
 	@override String get backupAndSync => 'النسخ الاحتياطي والمزامنة';
-	@override String get importSuccess => 'استيراد نجاح ';
-	@override String get rewriteConfirm => 'سيقوم هذا الملف بكتابة التكوين المحلي الحالي.هل تريد الاستمرار؟';
+	@override String get importSuccess => 'تم الاستيراد بنجاح';
+	@override String get rewriteConfirm => 'سيؤدي هذا الملف إلى استبدال التكوين المحلي الحالي. هل تريد المتابعة؟';
 	@override String get importAndExport => 'استيراد وتصدير';
-	@override String get import => 'يستورد';
+	@override String get import => 'استيراد';
 	@override String get importFromUrl => 'الاستيراد من عنوان URL';
-	@override String get export => 'يصدّر';
-	@override String get send => 'يرسل';
-	@override String get receive => 'تولي';
+	@override String get export => 'تصدير';
+	@override String get send => 'إرسال';
+	@override String get receive => 'استلام';
 	@override String get sendConfirm => 'تأكيد الإرسال؟';
 	@override String get continueConnectConfirm => 'هل تريد متابعة الاتصال؟';
-	@override String get termOfUse => 'شرط الخدمة';
+	@override String get termOfUse => 'شروط الخدمة';
 	@override String get privacyPolicy => 'سياسة الخصوصية';
 	@override String get log => 'سجل';
 	@override String get coreLog => 'سجل النواة';
-	@override String get core => 'جوهر';
-	@override String get help => 'يساعد';
+	@override String get core => 'النواة';
+	@override String get help => 'مساعدة';
 	@override String get tutorial => 'درس تعليمي';
 	@override String get board => 'لوحة';
 	@override String get boardOnline => 'استخدام اللوحة عبر الإنترنت';
 	@override String get boardOnlineUrl => 'عنوان URL للوحة عبر الإنترنت';
 	@override String get boardLocalPort => 'منفذ اللوحة المحلية';
-	@override String get alwayOnVPN => 'اتصال مفتوح دائمًا';
-	@override String get disableFontScaler => 'تعطيل تحجيم الخط(يسري مفعوله بعد إعادة التشغيل)';
-	@override String get autoOrientation => 'Rotate with the screen';
-	@override String get restartTakesEffect => 'Restart takes effect';
+	@override String get alwayOnVPN => 'اتصال دائم';
+	@override String get disableFontScaler => 'تعطيل تحجيم الخط (يسري مفعوله بعد إعادة التشغيل)';
+	@override String get autoOrientation => 'التدوير مع الشاشة';
+	@override String get restartTakesEffect => 'يسري مفعوله بعد إعادة التشغيل';
 	@override String get reconnectTakesEffect => 'سيتم تطبيقه بعد إعادة الاتصال.';
 	@override String get runtimeProfile => 'تكوين وقت التشغيل';
-	@override String get willCompleteAfterRebootInstall => 'يرجى إعادة تشغيل جهازك لإكمال تثبيت توسيع النظام';
+	@override String get willCompleteAfterRebootInstall => 'يرجى إعادة تشغيل جهازك لإكمال تثبيت ملحق النظام';
 	@override String get willCompleteAfterRebootUninstall => 'يرجى إعادة تشغيل جهازك لإكمال إلغاء تثبيت ملحق النظام';
-	@override String get requestNeedsUserApproval => '١. يُرجى السماح لـ Clash Mi بتثبيت ملحقات النظام من [إعدادات النظام] - [الخصوصية والأمان]. ٢. : [إعدادات النظام] - [عام] - [عناصر تسجيل الدخول والملحقات - ملحقات الشبكة] فعّل [clashmiServiceSE]. أعد الاتصال بعد الانتهاء.';
+	@override String get requestNeedsUserApproval => '1. يُرجى [السماح] لـ Clash Mi بتثبيت ملحقات النظام في [إعدادات النظام]-[الخصوصية والأمان]\n2. في [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[ملحقات الشبكة] فعّل [clashmiServiceSE]\nأعد الاتصال بعد الانتهاء';
 	@override String get FullDiskAccessPermissionRequired => 'يرجى تمكين إذن clashmiServiceSE في [إعدادات النظام]-[الخصوصية والأمان]-[الوصول الكامل للقرص] وإعادة الاتصال.';
-	@override String get proxy => 'التمثيل';
+	@override String get proxy => 'وكيل';
 	@override String get homeScreen => 'الشاشة الرئيسية';
 	@override String get theme => 'سمة';
 	@override String get widgetsAlpha => 'شفافية الأدوات';
-	@override String get widgetsEmpty => 'لا يوجد أداة متاحة';
+	@override String get widgetsEmpty => 'لا توجد أدوات متاحة';
 	@override String get backgroundImage => 'صورة الخلفية';
-	@override String get path => 'طريق';
+	@override String get path => 'مسار';
 	@override String get local => 'محلي';
 	@override String get remote => 'بعيد';
 	@override String get tvMode => 'وضع التلفزيون';
 	@override String get autoUpdate => 'التحديثات التلقائية';
-	@override String get updateChannel => 'تحديث القنوات تلقائيا';
+	@override String get updateChannel => 'قناة التحديث التلقائي';
 	@override String get onlineCustomerService => 'خدمة العملاء عبر الإنترنت';
 	@override String get subscriptionChannel => 'قناة الاشتراك';
 	@override String hasNewVersion({required Object p}) => 'تحديث الإصدار ${p}';
 	@override String get autoDownloadPkg => 'تنزيل حزم التحديث تلقائيًا';
 	@override String get devOptions => 'خيارات للمطور';
-	@override String get about => 'عن';
+	@override String get about => 'حول';
 	@override String get name => 'اسم';
 	@override String get version => 'إصدار';
-	@override String get notice => 'يلاحظ';
+	@override String get notice => 'إشعار';
 	@override String get sort => 'إعادة ترتيب';
-	@override String get recommended => 'يوصي';
+	@override String get recommended => 'موصى به';
 	@override String innerError({required Object p}) => 'خطأ داخلي: ${p}';
-	@override String get share => 'يشارك';
+	@override String get share => 'مشاركة';
 	@override String get importFromClipboard => 'استيراد من الحافظة';
 	@override String get exportToClipboard => 'تصدير إلى الحافظة';
 	@override String get server => 'الخادم';
-	@override String get port => 'ميناء';
-	@override String get donate => 'يتبرع';
+	@override String get port => 'منفذ';
+	@override String get donate => 'تبرع';
 	@override String get setting => 'إعدادات';
-	@override String get settingCore => 'الإعدادات الأساسية';
+	@override String get settingCore => 'إعدادات النواة';
 	@override String get settingApp => 'إعدادات التطبيق';
 	@override String get coreOverwrite => 'تجاوز النواة';
 	@override String get iCloud => 'iCloud';
-	@override String get webdav => 'Webdav';
-	@override String get lanSync => 'LAN SYNC';
+	@override String get webdav => 'WebDAV';
+	@override String get lanSync => 'مزامنة الشبكة المحلية';
 	@override String get lanSyncNotQuitTips => 'لا تخرج من هذه الواجهة قبل اكتمال التزامن';
-	@override String get deviceNoSpace => 'مساحة غير كافيه في القرص';
+	@override String get deviceNoSpace => 'مساحة القرص غير كافية';
 	@override String get hideSystemApp => 'إخفاء تطبيقات النظام';
 	@override String get hideAppIcon => 'إخفاء أيقونة التطبيق';
 	@override String get openDir => 'فتح دليل الملف';
@@ -429,12 +429,12 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get fileChoose => 'حدد الملف';
 	@override String get filePathCannotEmpty => 'لا يمكن أن يكون مسار الملف فارغًا';
 	@override String fileNotExist({required Object p}) => 'الملف غير موجود: ${p}';
-	@override String fileTypeInvalid({required Object p}) => 'نوع الملف غير صالح:${p}';
+	@override String fileTypeInvalid({required Object p}) => 'نوع الملف غير صالح: ${p}';
 	@override String get uwpExemption => 'إعفاء عزل شبكة UWP';
 	@override String get getProfile => 'احصل على التكوين';
 	@override String get buyProfile => 'شراء ملف تعريف';
 	@override String get addProfile => 'إضافة ملف تعريف';
-	@override String get myProfiles => 'مظهر';
+	@override String get myProfiles => 'ملفات التعريف الخاصة بي';
 	@override String get profileEdit => 'تحرير الملف الشخصي';
 	@override String get profileNeedActive => 'يرجى أولاً تعيين هذا الملف كملف التعريف الحالي، ثم بدء الاتصال/إعادة الاتصال';
 	@override String get profileDownloadBackupChannel => 'تمكين قناة التنزيل الاحتياطية';
@@ -442,7 +442,7 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get profileEditReloadAfterProfileUpdate => 'إعادة التحميل بعد تحديث الملف الشخصي';
 	@override String get profileRulesAppendApplePush => 'إضافة قواعد إشعارات Apple Push';
 	@override String get profileRulesAppendProxyTips => 'سيتم تعيين القواعد تلقائيًا إلى أول وكيل في [proxy-groups] من التكوين الأصلي يكون نوعه [url-test] أو [select]';
-	@override String get profileImport => 'استيراد ملف الملف الشخصي';
+	@override String get profileImport => 'استيراد ملف التعريف';
 	@override String get profileAddUrlOrContent => 'إضافة رابط ملف التعريف';
 	@override String profileUrlOrContent({required Object p}) => 'رابط إعداد ${p}';
 	@override String profileUrlOrContentHit({required Object p}) => '[مطلوب]، ملاحظة: إذا لم يكن رابطك ${_root.meta.profileUrlOrContent(p: p)} (مثل V2Ray أو Sing-box)، فاستخدم أداة التحويل عبر الإنترنت لـ Clash لتحويله إلى ${_root.meta.profileUrlOrContent(p: p)}';
@@ -493,7 +493,7 @@ class _Translations$tun$ar implements Translations$tun$en {
 	@override String get icmpForward => 'توجيه رسائل ICMP';
 	@override String get allowBypass => 'السماح للتطبيقات بتجاوز VPN';
 	@override String get appendHttpProxy => 'إلحاق وكيل HTTP إلى VPN';
-	@override String get bypassHttpProxyDomain => 'المجالات المسموح لها بتجاوز وكيل HTTP';
+	@override String get bypassHttpProxyDomain => 'النطاقات المسموح لها بتجاوز وكيل HTTP';
 }
 
 // Path: dns
@@ -503,23 +503,23 @@ class _Translations$dns$ar implements Translations$dns$en {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get listen => 'كلمة الاستماع';
+	@override String get listen => 'عنوان الاستماع';
 	@override String get fakeIp => 'fake-ip';
-	@override String get fallback => 'Fallback';
+	@override String get fallback => 'احتياطي';
 	@override String get preferH3 => 'أولوية DoH H3';
-	@override String get useHosts => 'استخدام المضيفين';
-	@override String get useSystemHosts => 'استخدام مضيفات النظام';
+	@override String get useHosts => 'استخدام ملف Hosts';
+	@override String get useSystemHosts => 'استخدام ملف Hosts للنظام';
 	@override String get enhancedMode => 'الوضع المحسّن';
 	@override String get fakeIPFilterMode => 'وضع التصفية ${_root.dns.fakeIp}';
-	@override String get fakeIPFilter => '${_root.dns.fakeIp} التصفية';
+	@override String get fakeIPFilter => 'تصفية ${_root.dns.fakeIp}';
 	@override String get respectRules => 'اتبع القواعد';
 	@override String get nameServer => 'خادم DNS';
-	@override String get defaultNameServer => '${_root.meta.byDefault} ${_root.dns.nameServer}';
-	@override String get proxyNameServer => '${_root.meta.proxy} ${_root.dns.nameServer}';
-	@override String get directNameServer => '${_root.meta.direct} ${_root.dns.nameServer}';
-	@override String get fallbackNameServer => '${_root.dns.fallback} ${_root.dns.nameServer}';
-	@override String get fallbackGeoIp => '${_root.dns.fallback} GeoIp';
-	@override String get fallbackGeoIpCode => '${_root.dns.fallback} GeoIpCode';
+	@override String get defaultNameServer => '${_root.dns.nameServer} ${_root.meta.byDefault}';
+	@override String get proxyNameServer => '${_root.dns.nameServer} (${_root.meta.proxy})';
+	@override String get directNameServer => '${_root.dns.nameServer} ${_root.meta.direct}';
+	@override String get fallbackNameServer => '${_root.dns.nameServer} ${_root.dns.fallback}';
+	@override String get fallbackGeoIp => 'GeoIp ${_root.dns.fallback}';
+	@override String get fallbackGeoIpCode => 'رمز GeoIp ${_root.dns.fallback}';
 }
 
 // Path: sniffer
@@ -529,7 +529,7 @@ class _Translations$sniffer$ar implements Translations$sniffer$en {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get overrideDest => 'غطاء';
+	@override String get overrideDest => 'تجاوز';
 }
 
 // Path: profilePatchMode
@@ -540,8 +540,8 @@ class _Translations$profilePatchMode$ar implements Translations$profilePatchMode
 
 	// Translations
 	@override String get currentSelected => 'المحدد الحالي';
-	@override String get overwrite => 'التجاوز المدمج';
-	@override String get noOverwrite => 'مُدمج - غير قابل للكتابة فوقه';
+	@override String get overwrite => 'تجاوز مدمج';
+	@override String get noOverwrite => 'مدمج - دون تجاوز';
 }
 
 // Path: overwriteMode
@@ -552,7 +552,7 @@ class _Translations$overwriteMode$ar implements Translations$overwriteMode$en {
 
 	// Translations
 	@override String get overwrite => 'تجاوز';
-	@override String get noOverwrite => 'لا تكتب فوق';
+	@override String get noOverwrite => 'عدم التجاوز';
 	@override String get overwriteAppendToHead => 'تجاوز - إدراج في البداية';
 }
 
@@ -563,8 +563,8 @@ class _Translations$main$tray$ar implements Translations$main$tray$en {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get menuOpen => 'يفتح';
-	@override String get menuExit => 'مخرج';
+	@override String get menuOpen => 'فتح';
+	@override String get menuExit => 'خروج';
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -575,8 +575,8 @@ class _Translations$main$tray$ar implements Translations$main$tray$en {
 extension on TranslationsAr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'BackupAndSyncWebdavScreen.webdavServerUrl' => 'عنوان URL الخادم',
-			'BackupAndSyncWebdavScreen.webdavRequired' => 'لايمكن ان يكون فارغا',
+			'BackupAndSyncWebdavScreen.webdavServerUrl' => 'عنوان URL للخادم',
+			'BackupAndSyncWebdavScreen.webdavRequired' => 'لا يمكن أن يكون فارغًا',
 			'BackupAndSyncWebdavScreen.webdavLoginFailed' => 'فشل تسجيل الدخول:',
 			'BackupAndSyncWebdavScreen.webdavListFailed' => 'فشل في الحصول على قائمة الملفات:',
 			'LaunchFailedScreen.invalidProcess' => 'فشل التطبيق في البدء [اسم عملية غير صالح] ، يرجى إعادة تثبيت التطبيق إلى دليل منفصل',
@@ -584,11 +584,14 @@ extension on TranslationsAr {
 			'LaunchFailedScreen.invalidVersion' => 'فشل التطبيق في بدء [إصدار غير صالح] ، يرجى إعادة تثبيت التطبيق',
 			'LaunchFailedScreen.systemVersionLow' => 'فشل بدء تشغيل التطبيق [إصدار النظام منخفض جدًا]',
 			'LaunchFailedScreen.invalidInstallPath' => 'مسار التثبيت غير صالح ، يرجى إعادة تثبيته إلى مسار صالح',
-			'PerAppAndroidScreen.title' => 'لكل وكيل تطبيق',
+			'PerAppAndroidScreen.title' => 'وكيل لكل تطبيق',
 			'PerAppAndroidScreen.whiteListMode' => 'وضع القائمة البيضاء',
-			'PerAppAndroidScreen.whiteListModeTip' => 'عند التمكين: فقط التطبيقات التي تم فحصها هي وكلاء ؛عندما لا يتم تمكينها: فقط التطبيقات التي لم يتم فحصها هي وكلاء',
+			'PerAppAndroidScreen.whiteListModeTip' => 'عند التفعيل: تمر فقط التطبيقات المحددة عبر الوكيل؛ وعند التعطيل: تمر فقط التطبيقات غير المحددة عبر الوكيل',
 			'UserAgreementScreen.privacyFirst' => 'خصوصيتك تأتي أولا',
 			'UserAgreementScreen.agreeAndContinue' => 'قبول ومتابعة',
+			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'الإصدار الجديد [${p}] جاهز',
+			'VersionUpdateScreen.update' => 'أعد التشغيل للتحديث',
+			'VersionUpdateScreen.cancel' => 'ليس الآن',
 			'NetCheckScreen.enterDomain' => 'أدخل اسم النطاق',
 			'NetCheckScreen.checking' => 'جارٍ الفحص...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'فشل استعلام A: ${p}',
@@ -603,9 +606,6 @@ extension on TranslationsAr {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (عبر الوكيل، المنفذ: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN غير مفعّل',
 			'NetCheckScreen.routeTableSection' => '4. جدول التوجيه',
-			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'الإصدار الجديد [${p}] جاهز',
-			'VersionUpdateScreen.update' => 'أعد التشغيل للتحديث',
-			'VersionUpdateScreen.cancel' => 'ليس الآن',
 			'loginScreen.login' => 'دخول',
 			'loginScreen.register' => 'إنشاء حساب',
 			'loginScreen.forgotPassword' => 'هل نسيت كلمة المرور',
@@ -624,77 +624,77 @@ extension on TranslationsAr {
 			'loginScreen.unsupportedProviderType' => 'نوع ${_root.loginScreen.provider} غير مدعوم',
 			'loginScreen.unActivedProvider' => 'ميزة تسجيل الدخول غير مفعلة',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'يرجى طلب رمز/اسم مستعار المزوّد من ${_root.loginScreen.provider}.\nللاطلاع على تكامل ${_root.loginScreen.provider}، راجع: ${p}',
-			'loginScreen.providerDisclaimer' => 'إخلاء المسؤولية: ${_root.loginScreen.provider} هي خدمة تابعة لطرف ثالث ولا علاقة لها بهذا التطبيق',
-			'main.tray.menuOpen' => 'يفتح',
-			'main.tray.menuExit' => 'مخرج',
-			'meta.enable' => 'يُمكَِن',
-			'meta.disable' => 'إبطال',
-			'meta.open' => 'يفتح',
-			'meta.close' => 'إنهاء',
-			'meta.quit' => 'يترك',
-			'meta.add' => 'اضف إليه',
-			'meta.addSuccess' => 'اضيف بنجاح',
-			'meta.addFailed' => ({required Object p}) => 'إضافة فشل:${p}',
-			'meta.remove' => 'يمسح',
-			'meta.removeConfirm' => 'هل انت متأكد من الحذف؟',
-			'meta.edit' => 'يحرر',
-			'meta.view' => 'يفحص',
+			'loginScreen.providerDisclaimer' => 'إخلاء المسؤولية: ${_root.loginScreen.provider} هو خدمة تابعة لطرف ثالث ولا علاقة له بهذا التطبيق',
+			'main.tray.menuOpen' => 'فتح',
+			'main.tray.menuExit' => 'خروج',
+			'meta.enable' => 'تفعيل',
+			'meta.disable' => 'تعطيل',
+			'meta.open' => 'فتح',
+			'meta.close' => 'إغلاق',
+			'meta.quit' => 'خروج',
+			'meta.add' => 'إضافة',
+			'meta.addSuccess' => 'تمت الإضافة بنجاح',
+			'meta.addFailed' => ({required Object p}) => 'فشلت الإضافة: ${p}',
+			'meta.remove' => 'حذف',
+			'meta.removeConfirm' => 'هل أنت متأكد من الحذف؟',
+			'meta.edit' => 'تعديل',
+			'meta.view' => 'عرض',
 			'meta.remark' => 'ملاحظة',
-			'meta.byDefault' => 'تقصير',
-			'meta.editRemark' => 'ملاحظات التعديل',
+			'meta.byDefault' => 'افتراضي',
+			'meta.editRemark' => 'تعديل الملاحظة',
 			'meta.more' => 'أكثر',
 			'meta.tips' => 'معلومات',
 			'meta.selectAll' => 'تحديد الكل',
-			'meta.copy' => 'ينسخ',
+			'meta.copy' => 'نسخ',
 			'meta.paste' => 'لصق',
-			'meta.cut' => 'يقطع',
-			'meta.save' => 'يحفظ',
-			'meta.ok' => 'نعم',
-			'meta.cancel' => 'يلغي',
-			'meta.faq' => 'أسئلة مكررة',
-			'meta.doc' => 'وثيقة',
+			'meta.cut' => 'قص',
+			'meta.save' => 'حفظ',
+			'meta.ok' => 'موافق',
+			'meta.cancel' => 'إلغاء',
+			'meta.faq' => 'الأسئلة الشائعة',
+			'meta.doc' => 'المستندات',
 			'meta.htmlTools' => 'مجموعة أدوات HTML',
-			'meta.download' => 'تحميل',
-			'meta.loading' => 'تحميل...',
+			'meta.download' => 'تنزيل',
+			'meta.loading' => 'جارٍ التحميل...',
 			'meta.days' => 'أيام',
 			'meta.hours' => 'ساعات',
 			'meta.minutes' => 'دقائق',
-			'meta.seconds' => 'ثانية',
+			'meta.seconds' => 'ثوانٍ',
 			'meta.milliseconds' => 'ميلي ثانية',
 			'meta.protocol' => 'بروتوكول',
-			'meta.search' => 'يبحث',
+			'meta.search' => 'بحث',
 			'meta.custom' => 'مخصص',
-			'meta.connect' => 'يتصل',
+			'meta.connect' => 'اتصال',
 			'meta.disconnect' => 'قطع الاتصال',
 			'meta.connected' => 'متصل',
-			'meta.disconnected' => 'انقطع الاتصال',
-			'meta.connecting' => 'توصيل',
-			'meta.connectTimeout' => 'ربط مهلة',
-			'meta.timeout' => 'نفذ الوقت',
+			'meta.disconnected' => 'غير متصل',
+			'meta.connecting' => 'جارٍ الاتصال',
+			'meta.connectTimeout' => 'انتهت مهلة الاتصال',
+			'meta.timeout' => 'انتهاء المهلة',
 			'meta.timeoutDuration' => 'مدة مهلة الانتظار',
-			'meta.latency' => 'تأخير',
-			'meta.latencyTest' => 'كشف التأخير',
+			'meta.latency' => 'زمن الوصول',
+			'meta.latencyTest' => 'اختبار زمن الوصول',
 			'meta.networkCheck' => 'فحص الشبكة',
 			'meta.language' => 'لغة',
 			'meta.next' => 'التالي',
-			'meta.done' => 'منتهي',
-			'meta.apply' => 'يتقدم',
-			'meta.refresh' => 'ينعش',
-			'meta.retry' => 'إعادة المحاولة?',
-			'meta.update' => 'تجديد',
+			'meta.done' => 'تم',
+			'meta.apply' => 'تطبيق',
+			'meta.refresh' => 'تحديث',
+			'meta.retry' => 'إعادة المحاولة؟',
+			'meta.update' => 'تحديث',
 			'meta.updateInterval' => 'الفاصل الزمني للتحديث',
-			'meta.updateInterval5mTips' => 'الحد الأدنى: 5 م',
+			'meta.updateFailed' => ({required Object p}) => 'فشل التحديث: ${p}',
+			'meta.updateInterval5mTips' => 'الحد الأدنى: 5 دقائق',
 			'meta.updateIntervalPreferByProfile' => 'إعطاء الأولوية لإعدادات المزود',
-			'meta.updateFailed' => ({required Object p}) => 'فشل التحديث:${p}',
-			'meta.none' => 'لا أحد',
+			'meta.none' => 'لا شيء',
 			'meta.reset' => 'إعادة ضبط',
-			'meta.authentication' => 'التفويض',
-			'meta.submit' => 'يُقدِّم',
+			'meta.authentication' => 'المصادقة',
+			'meta.submit' => 'إرسال',
 			'meta.user' => 'مستخدم',
 			'meta.account' => 'حساب',
 			'meta.password' => 'كلمة المرور',
-			'meta.decryptPasswordAES' => 'فك تشفير كلمة المرور AES',
-			'meta.decryptPasswordAGE' => 'فك تشفير كلمة المرور AGE',
+			'meta.decryptPasswordAES' => 'كلمة مرور فك التشفير AES',
+			'meta.decryptPasswordAGE' => 'كلمة مرور فك التشفير AGE',
 			'meta.required' => 'مطلوب',
 			'meta.go' => 'متابعة',
 			'meta.sudoPassword' => 'كلمة مرور sudo (مطلوبة لوضع TUN)',
@@ -706,24 +706,24 @@ extension on TranslationsAr {
 			'meta.urlTooLong' => 'عنوان URL طويل جدًا (>8182)',
 			'meta.copyUrl' => 'نسخ الرابط',
 			'meta.openUrl' => 'فتح الرابط',
-			'meta.shareUrl' => 'شارك الرابط',
+			'meta.shareUrl' => 'مشاركة الرابط',
 			'meta.coreSettingTips' => 'ملاحظة: بعد تعديل التكوين، تحتاج إلى إعادة الاتصال حتى يسري مفعوله',
 			'meta.overwrite' => 'تجاوز',
 			'meta.overwriteMethod' => 'طريقة التجاوز',
 			'meta.overwriteCustom' => 'تجاوزات مخصصة',
 			'meta.overwriteAppend' => 'تجاوز إضافي',
 			'meta.overwriteTips' => 'التكوين الأصلي <- تجاوز مخصص <- تجاوز التطبيق',
-			'meta.noOverwrite' => 'لا تكتب فوق',
+			'meta.noOverwrite' => 'عدم التجاوز',
 			'meta.overwriteSettings' => 'تجاوز الإعدادات',
-			'meta.diversionTemplates' => 'نموذج الفرز',
+			'meta.diversionTemplates' => 'قالب التوجيه',
 			'meta.ruleProviders' => 'موفر القواعد',
 			'meta.ruleTemplates' => 'نموذج القاعدة',
 			'meta.proxyGroupsTemplates' => 'نموذج مجموعة الوكلاء',
 			'meta.proxyGroups' => 'مجموعة الوكلاء',
 			'meta.proxyNodeList' => 'قائمة عقد الوكيل',
 			'meta.proxyNodeFailure' => ({required Object p}) => 'انتهت صلاحية عقد الوكيل التالية وتمت إزالتها تلقائيًا: ${p}',
-			'meta.externalController' => 'الرقابة الخارجية',
-			'meta.secret' => 'Secret',
+			'meta.externalController' => 'وحدة التحكم الخارجية',
+			'meta.secret' => 'المفتاح السري',
 			'meta.tcpConcurrent' => 'مصافحة TCP المتزامنة',
 			'meta.globalClientFingerprint' => 'بصمة TLS العالمية',
 			'meta.allowLanAccess' => 'الوصول إلى جهاز LAN',
@@ -732,7 +732,7 @@ extension on TranslationsAr {
 			'meta.findProcessMode' => 'وضع مطابقة العملية',
 			'meta.tcpkeepAliveInterval' => 'فترة الحفاظ على اتصال TCP',
 			'meta.delayTestUrl' => 'عنوان URL لاختبار زمن الوصول',
-			'meta.delayTestTimeout' => 'تأخير مهلة الاختبار (مللي ثانية)',
+			'meta.delayTestTimeout' => 'مهلة اختبار زمن الوصول (مللي ثانية)',
 			'meta.tun' => 'TUN',
 			'meta.ntp' => 'NTP',
 			'meta.tls' => 'TLS',
@@ -740,19 +740,19 @@ extension on TranslationsAr {
 			'meta.geoDownloadByProxy' => 'تنزيل Geo RuleSet باستخدام وكيل',
 			'meta.geoRulesetTips' => 'سيتم تحويل Geosite/Geoip إلى مجموعة القواعد المقابلة',
 			'meta.asnNotSupportInIosTips' => 'بسبب قيود ذاكرة نظام iOS، سيتم تجاهل قواعد IP-ASN وSRC-IP-ASN على نظام iOS.',
-			'meta.sniffer' => 'شم',
+			'meta.sniffer' => 'فاحص البروتوكول',
 			'meta.userAgent' => 'UserAgent',
-			'meta.launchAtStartup' => 'إطلاق عند بدء التشغيل',
+			'meta.launchAtStartup' => 'التشغيل عند بدء النظام',
 			'meta.launchAtStartupRunAsAdmin' => 'يرجى إعادة تشغيل Clash Mi كمسؤول',
 			'meta.needRunAsAdmin' => 'تتطلب هذه الميزة أذونات مسؤول النظام، يرجى إعادة تشغيل التطبيق كمسؤول',
 			'meta.portableMode' => 'الوضع المحمول',
 			'meta.portableModeDisableTips' => 'إذا كنت بحاجة إلى الخروج من الوضع المحمول، فيرجى الخروج من [clashmi] وحذف المجلد [portable] يدويًا في نفس الدليل مثل [clashmi.exe]',
 			'meta.systemProxy' => 'وكيل النظام',
-			'meta.autoConnectAfterLaunch' => 'اتصال السيارات بعد الإطلاق',
+			'meta.autoConnectAfterLaunch' => 'الاتصال التلقائي بعد التشغيل',
 			'meta.autoConnectAtBoot' => 'الاتصال التلقائي بعد بدء تشغيل النظام',
 			'meta.autoConnectAtBootTips' => 'يجب دعم النظام؛ وقد تتطلب بعض الأنظمة أيضًا تمكين [البدء التلقائي].',
 			'meta.hideAfterLaunch' => 'إخفاء النافذة بعد بدء التشغيل',
-			'meta.autoSetSystemProxy' => 'وكيل نظام تعيين تلقائي عند الاتصال',
+			'meta.autoSetSystemProxy' => 'تعيين وكيل النظام تلقائيًا عند الاتصال',
 			'meta.bypassSystemProxy' => 'أسماء النطاقات المسموح لها بتجاوز وكيل النظام',
 			'meta.excludeFromRecent' => 'إخفاء من المهام الأخيرة',
 			'meta.wakeLock' => 'قفل الاستيقاظ',
@@ -765,11 +765,11 @@ extension on TranslationsAr {
 			'meta.rule' => 'قاعدة',
 			'meta.global' => 'عالمي',
 			'meta.direct' => 'مباشر',
-			'meta.block' => 'حاجز',
+			'meta.block' => 'حظر',
 			'meta.qrcode' => 'رمز الاستجابة السريعة',
 			'meta.qrcodeTooLong' => 'النص طويل جدًا لعرضه',
-			'meta.qrcodeShare' => 'شارك رمز الاستجابة السريعة',
-			'meta.textToQrcode' => 'رسالة نصية إلى رمز الاستجابة السريعة',
+			'meta.qrcodeShare' => 'مشاركة رمز الاستجابة السريعة',
+			'meta.textToQrcode' => 'تحويل النص إلى رمز الاستجابة السريعة',
 			'meta.qrcodeScan' => 'مسح رمز الاستجابة السريعة',
 			'meta.qrcodeScanResult' => 'نتيجة المسح',
 			'meta.qrcodeScanFromImage' => 'مسح من الصورة',
@@ -777,76 +777,76 @@ extension on TranslationsAr {
 			'meta.qrcodeScanResultEmpty' => 'نتيجة الفحص فارغة',
 			'meta.screenshot' => 'لقطة شاشة',
 			'meta.backupAndSync' => 'النسخ الاحتياطي والمزامنة',
-			'meta.importSuccess' => 'استيراد نجاح ',
-			'meta.rewriteConfirm' => 'سيقوم هذا الملف بكتابة التكوين المحلي الحالي.هل تريد الاستمرار؟',
+			'meta.importSuccess' => 'تم الاستيراد بنجاح',
+			'meta.rewriteConfirm' => 'سيؤدي هذا الملف إلى استبدال التكوين المحلي الحالي. هل تريد المتابعة؟',
 			'meta.importAndExport' => 'استيراد وتصدير',
-			'meta.import' => 'يستورد',
+			'meta.import' => 'استيراد',
 			'meta.importFromUrl' => 'الاستيراد من عنوان URL',
-			'meta.export' => 'يصدّر',
-			'meta.send' => 'يرسل',
-			'meta.receive' => 'تولي',
+			'meta.export' => 'تصدير',
+			'meta.send' => 'إرسال',
+			'meta.receive' => 'استلام',
 			'meta.sendConfirm' => 'تأكيد الإرسال؟',
 			'meta.continueConnectConfirm' => 'هل تريد متابعة الاتصال؟',
-			'meta.termOfUse' => 'شرط الخدمة',
+			'meta.termOfUse' => 'شروط الخدمة',
 			'meta.privacyPolicy' => 'سياسة الخصوصية',
 			'meta.log' => 'سجل',
 			'meta.coreLog' => 'سجل النواة',
-			'meta.core' => 'جوهر',
-			'meta.help' => 'يساعد',
+			'meta.core' => 'النواة',
+			'meta.help' => 'مساعدة',
 			'meta.tutorial' => 'درس تعليمي',
 			'meta.board' => 'لوحة',
 			'meta.boardOnline' => 'استخدام اللوحة عبر الإنترنت',
 			'meta.boardOnlineUrl' => 'عنوان URL للوحة عبر الإنترنت',
 			'meta.boardLocalPort' => 'منفذ اللوحة المحلية',
-			'meta.alwayOnVPN' => 'اتصال مفتوح دائمًا',
-			'meta.disableFontScaler' => 'تعطيل تحجيم الخط(يسري مفعوله بعد إعادة التشغيل)',
-			'meta.autoOrientation' => 'Rotate with the screen',
-			'meta.restartTakesEffect' => 'Restart takes effect',
+			'meta.alwayOnVPN' => 'اتصال دائم',
+			'meta.disableFontScaler' => 'تعطيل تحجيم الخط (يسري مفعوله بعد إعادة التشغيل)',
+			'meta.autoOrientation' => 'التدوير مع الشاشة',
+			'meta.restartTakesEffect' => 'يسري مفعوله بعد إعادة التشغيل',
 			'meta.reconnectTakesEffect' => 'سيتم تطبيقه بعد إعادة الاتصال.',
 			'meta.runtimeProfile' => 'تكوين وقت التشغيل',
-			'meta.willCompleteAfterRebootInstall' => 'يرجى إعادة تشغيل جهازك لإكمال تثبيت توسيع النظام',
+			'meta.willCompleteAfterRebootInstall' => 'يرجى إعادة تشغيل جهازك لإكمال تثبيت ملحق النظام',
 			'meta.willCompleteAfterRebootUninstall' => 'يرجى إعادة تشغيل جهازك لإكمال إلغاء تثبيت ملحق النظام',
-			'meta.requestNeedsUserApproval' => '١. يُرجى السماح لـ Clash Mi بتثبيت ملحقات النظام من [إعدادات النظام] - [الخصوصية والأمان]. ٢. : [إعدادات النظام] - [عام] - [عناصر تسجيل الدخول والملحقات - ملحقات الشبكة] فعّل [clashmiServiceSE]. أعد الاتصال بعد الانتهاء.',
+			'meta.requestNeedsUserApproval' => '1. يُرجى [السماح] لـ Clash Mi بتثبيت ملحقات النظام في [إعدادات النظام]-[الخصوصية والأمان]\n2. في [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[ملحقات الشبكة] فعّل [clashmiServiceSE]\nأعد الاتصال بعد الانتهاء',
 			'meta.FullDiskAccessPermissionRequired' => 'يرجى تمكين إذن clashmiServiceSE في [إعدادات النظام]-[الخصوصية والأمان]-[الوصول الكامل للقرص] وإعادة الاتصال.',
-			'meta.proxy' => 'التمثيل',
+			'meta.proxy' => 'وكيل',
 			'meta.homeScreen' => 'الشاشة الرئيسية',
 			'meta.theme' => 'سمة',
 			'meta.widgetsAlpha' => 'شفافية الأدوات',
-			'meta.widgetsEmpty' => 'لا يوجد أداة متاحة',
+			'meta.widgetsEmpty' => 'لا توجد أدوات متاحة',
 			'meta.backgroundImage' => 'صورة الخلفية',
-			'meta.path' => 'طريق',
+			'meta.path' => 'مسار',
 			'meta.local' => 'محلي',
 			'meta.remote' => 'بعيد',
 			'meta.tvMode' => 'وضع التلفزيون',
 			'meta.autoUpdate' => 'التحديثات التلقائية',
-			'meta.updateChannel' => 'تحديث القنوات تلقائيا',
+			'meta.updateChannel' => 'قناة التحديث التلقائي',
 			'meta.onlineCustomerService' => 'خدمة العملاء عبر الإنترنت',
 			'meta.subscriptionChannel' => 'قناة الاشتراك',
 			'meta.hasNewVersion' => ({required Object p}) => 'تحديث الإصدار ${p}',
 			'meta.autoDownloadPkg' => 'تنزيل حزم التحديث تلقائيًا',
 			'meta.devOptions' => 'خيارات للمطور',
-			'meta.about' => 'عن',
+			'meta.about' => 'حول',
 			'meta.name' => 'اسم',
 			'meta.version' => 'إصدار',
-			'meta.notice' => 'يلاحظ',
+			'meta.notice' => 'إشعار',
 			'meta.sort' => 'إعادة ترتيب',
-			'meta.recommended' => 'يوصي',
+			'meta.recommended' => 'موصى به',
 			'meta.innerError' => ({required Object p}) => 'خطأ داخلي: ${p}',
-			'meta.share' => 'يشارك',
+			'meta.share' => 'مشاركة',
 			'meta.importFromClipboard' => 'استيراد من الحافظة',
 			'meta.exportToClipboard' => 'تصدير إلى الحافظة',
 			'meta.server' => 'الخادم',
-			'meta.port' => 'ميناء',
-			'meta.donate' => 'يتبرع',
+			'meta.port' => 'منفذ',
+			'meta.donate' => 'تبرع',
 			'meta.setting' => 'إعدادات',
-			'meta.settingCore' => 'الإعدادات الأساسية',
+			'meta.settingCore' => 'إعدادات النواة',
 			'meta.settingApp' => 'إعدادات التطبيق',
 			'meta.coreOverwrite' => 'تجاوز النواة',
 			'meta.iCloud' => 'iCloud',
-			'meta.webdav' => 'Webdav',
-			'meta.lanSync' => 'LAN SYNC',
+			'meta.webdav' => 'WebDAV',
+			'meta.lanSync' => 'مزامنة الشبكة المحلية',
 			'meta.lanSyncNotQuitTips' => 'لا تخرج من هذه الواجهة قبل اكتمال التزامن',
-			'meta.deviceNoSpace' => 'مساحة غير كافيه في القرص',
+			'meta.deviceNoSpace' => 'مساحة القرص غير كافية',
 			'meta.hideSystemApp' => 'إخفاء تطبيقات النظام',
 			'meta.hideAppIcon' => 'إخفاء أيقونة التطبيق',
 			'meta.openDir' => 'فتح دليل الملف',
@@ -854,12 +854,12 @@ extension on TranslationsAr {
 			'meta.fileChoose' => 'حدد الملف',
 			'meta.filePathCannotEmpty' => 'لا يمكن أن يكون مسار الملف فارغًا',
 			'meta.fileNotExist' => ({required Object p}) => 'الملف غير موجود: ${p}',
-			'meta.fileTypeInvalid' => ({required Object p}) => 'نوع الملف غير صالح:${p}',
+			'meta.fileTypeInvalid' => ({required Object p}) => 'نوع الملف غير صالح: ${p}',
 			'meta.uwpExemption' => 'إعفاء عزل شبكة UWP',
 			'meta.getProfile' => 'احصل على التكوين',
 			'meta.buyProfile' => 'شراء ملف تعريف',
 			'meta.addProfile' => 'إضافة ملف تعريف',
-			'meta.myProfiles' => 'مظهر',
+			'meta.myProfiles' => 'ملفات التعريف الخاصة بي',
 			'meta.profileEdit' => 'تحرير الملف الشخصي',
 			'meta.profileNeedActive' => 'يرجى أولاً تعيين هذا الملف كملف التعريف الحالي، ثم بدء الاتصال/إعادة الاتصال',
 			'meta.profileDownloadBackupChannel' => 'تمكين قناة التنزيل الاحتياطية',
@@ -867,7 +867,7 @@ extension on TranslationsAr {
 			'meta.profileEditReloadAfterProfileUpdate' => 'إعادة التحميل بعد تحديث الملف الشخصي',
 			'meta.profileRulesAppendApplePush' => 'إضافة قواعد إشعارات Apple Push',
 			'meta.profileRulesAppendProxyTips' => 'سيتم تعيين القواعد تلقائيًا إلى أول وكيل في [proxy-groups] من التكوين الأصلي يكون نوعه [url-test] أو [select]',
-			'meta.profileImport' => 'استيراد ملف الملف الشخصي',
+			'meta.profileImport' => 'استيراد ملف التعريف',
 			'meta.profileAddUrlOrContent' => 'إضافة رابط ملف التعريف',
 			'meta.profileUrlOrContent' => ({required Object p}) => 'رابط إعداد ${p}',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[مطلوب]، ملاحظة: إذا لم يكن رابطك ${_root.meta.profileUrlOrContent(p: p)} (مثل V2Ray أو Sing-box)، فاستخدم أداة التحويل عبر الإنترنت لـ Clash لتحويله إلى ${_root.meta.profileUrlOrContent(p: p)}',
@@ -891,33 +891,33 @@ extension on TranslationsAr {
 			'tun.icmpForward' => 'توجيه رسائل ICMP',
 			'tun.allowBypass' => 'السماح للتطبيقات بتجاوز VPN',
 			'tun.appendHttpProxy' => 'إلحاق وكيل HTTP إلى VPN',
-			'tun.bypassHttpProxyDomain' => 'المجالات المسموح لها بتجاوز وكيل HTTP',
-			'dns.listen' => 'كلمة الاستماع',
+			'tun.bypassHttpProxyDomain' => 'النطاقات المسموح لها بتجاوز وكيل HTTP',
+			'dns.listen' => 'عنوان الاستماع',
 			'dns.fakeIp' => 'fake-ip',
-			'dns.fallback' => 'Fallback',
+			'dns.fallback' => 'احتياطي',
 			'dns.preferH3' => 'أولوية DoH H3',
-			'dns.useHosts' => 'استخدام المضيفين',
-			'dns.useSystemHosts' => 'استخدام مضيفات النظام',
+			'dns.useHosts' => 'استخدام ملف Hosts',
+			'dns.useSystemHosts' => 'استخدام ملف Hosts للنظام',
 			'dns.enhancedMode' => 'الوضع المحسّن',
 			'dns.fakeIPFilterMode' => 'وضع التصفية ${_root.dns.fakeIp}',
-			'dns.fakeIPFilter' => '${_root.dns.fakeIp} التصفية',
+			'dns.fakeIPFilter' => 'تصفية ${_root.dns.fakeIp}',
 			'dns.respectRules' => 'اتبع القواعد',
 			'dns.nameServer' => 'خادم DNS',
-			'dns.defaultNameServer' => '${_root.meta.byDefault} ${_root.dns.nameServer}',
-			'dns.proxyNameServer' => '${_root.meta.proxy} ${_root.dns.nameServer}',
-			'dns.directNameServer' => '${_root.meta.direct} ${_root.dns.nameServer}',
-			'dns.fallbackNameServer' => '${_root.dns.fallback} ${_root.dns.nameServer}',
-			'dns.fallbackGeoIp' => '${_root.dns.fallback} GeoIp',
-			'dns.fallbackGeoIpCode' => '${_root.dns.fallback} GeoIpCode',
-			'sniffer.overrideDest' => 'غطاء',
+			'dns.defaultNameServer' => '${_root.dns.nameServer} ${_root.meta.byDefault}',
+			'dns.proxyNameServer' => '${_root.dns.nameServer} (${_root.meta.proxy})',
+			'dns.directNameServer' => '${_root.dns.nameServer} ${_root.meta.direct}',
+			'dns.fallbackNameServer' => '${_root.dns.nameServer} ${_root.dns.fallback}',
+			'dns.fallbackGeoIp' => 'GeoIp ${_root.dns.fallback}',
+			'dns.fallbackGeoIpCode' => 'رمز GeoIp ${_root.dns.fallback}',
+			'sniffer.overrideDest' => 'تجاوز',
 			'profilePatchMode.currentSelected' => 'المحدد الحالي',
-			'profilePatchMode.overwrite' => 'التجاوز المدمج',
-			'profilePatchMode.noOverwrite' => 'مُدمج - غير قابل للكتابة فوقه',
+			'profilePatchMode.overwrite' => 'تجاوز مدمج',
+			'profilePatchMode.noOverwrite' => 'مدمج - دون تجاوز',
 			'overwriteMode.overwrite' => 'تجاوز',
-			'overwriteMode.noOverwrite' => 'لا تكتب فوق',
+			'overwriteMode.noOverwrite' => 'عدم التجاوز',
 			'overwriteMode.overwriteAppendToHead' => 'تجاوز - إدراج في البداية',
 			'protocolSniff' => 'الكشف عن البروتوكول',
-			'protocolSniffOverrideDestination' => 'يغطي اسم المجال المكتشف عنوان هدف الاتصال',
+			'protocolSniffOverrideDestination' => 'يتجاوز اسم النطاق المكتشف عنوان هدف الاتصال',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'الرجاء استخدام [${p}]',
 			'targetConnectFailed' => ({required Object p}) => 'فشل الاتصال بـ [${p}]، يرجى التأكد من وجود الجهاز في نفس الشبكة المحلية (LAN)',
 			'edgeRuntimeNotInstalled' => 'لم يتم تثبيت وقت تشغيل Edge WebView2 على الجهاز الحالي ولا يمكن عرض الصفحة، يرجى تنزيل وتثبيت وقت تشغيل Edge WebView2 (x64)، وإعادة تشغيل التطبيق والمحاولة مرة أخرى.',
@@ -926,7 +926,7 @@ extension on TranslationsAr {
 			'locales.zh-TW' => '繁體中文',
 			'locales.ja' => '日本語',
 			'locales.ko' => '한국어',
-			'locales.ar' => 'عربي',
+			'locales.ar' => 'العربية',
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',

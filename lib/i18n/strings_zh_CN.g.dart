@@ -42,8 +42,8 @@ class TranslationsZhCn with BaseTranslations<AppLocale, Translations> implements
 	@override late final Translations$LaunchFailedScreen$zh_CN LaunchFailedScreen = Translations$LaunchFailedScreen$zh_CN.internal(_root);
 	@override late final Translations$PerAppAndroidScreen$zh_CN PerAppAndroidScreen = Translations$PerAppAndroidScreen$zh_CN.internal(_root);
 	@override late final Translations$UserAgreementScreen$zh_CN UserAgreementScreen = Translations$UserAgreementScreen$zh_CN.internal(_root);
-	@override late final Translations$NetCheckScreen$zh_CN NetCheckScreen = Translations$NetCheckScreen$zh_CN.internal(_root);
 	@override late final Translations$VersionUpdateScreen$zh_CN VersionUpdateScreen = Translations$VersionUpdateScreen$zh_CN.internal(_root);
+	@override late final Translations$NetCheckScreen$zh_CN NetCheckScreen = Translations$NetCheckScreen$zh_CN.internal(_root);
 	@override late final Translations$loginScreen$zh_CN loginScreen = Translations$loginScreen$zh_CN.internal(_root);
 	@override late final Translations$main$zh_CN main = Translations$main$zh_CN.internal(_root);
 	@override late final Translations$meta$zh_CN meta = Translations$meta$zh_CN.internal(_root);
@@ -65,7 +65,7 @@ class TranslationsZhCn with BaseTranslations<AppLocale, Translations> implements
 		'zh-TW': '繁體中文',
 		'ja': '日本語',
 		'ko': '한국어',
-		'ar': 'عربي',
+		'ar': 'العربية',
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
@@ -122,6 +122,18 @@ class Translations$UserAgreementScreen$zh_CN implements Translations$UserAgreeme
 	@override String get agreeAndContinue => '接受并继续';
 }
 
+// Path: VersionUpdateScreen
+class Translations$VersionUpdateScreen$zh_CN implements Translations$VersionUpdateScreen$en {
+	Translations$VersionUpdateScreen$zh_CN.internal(this._root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String versionReady({required Object p}) => '新版本[${p}]已就绪';
+	@override String get update => '重启更新';
+	@override String get cancel => '暂不更新';
+}
+
 // Path: NetCheckScreen
 class Translations$NetCheckScreen$zh_CN implements Translations$NetCheckScreen$en {
 	Translations$NetCheckScreen$zh_CN.internal(this._root);
@@ -143,18 +155,6 @@ class Translations$NetCheckScreen$zh_CN implements Translations$NetCheckScreen$e
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (经由代理,端口:${p})';
 	@override String get tunNotEnabled => 'TUN 未开启';
 	@override String get routeTableSection => '4. 路由表';
-}
-
-// Path: VersionUpdateScreen
-class Translations$VersionUpdateScreen$zh_CN implements Translations$VersionUpdateScreen$en {
-	Translations$VersionUpdateScreen$zh_CN.internal(this._root);
-
-	final TranslationsZhCn _root; // ignore: unused_field
-
-	// Translations
-	@override String versionReady({required Object p}) => '新版本[${p}]已就绪';
-	@override String get update => '重启更新';
-	@override String get cancel => '暂不更新';
 }
 
 // Path: loginScreen
@@ -182,7 +182,7 @@ class Translations$loginScreen$zh_CN implements Translations$loginScreen$en {
 	@override String get unsupportedProviderType => '不支持的${_root.loginScreen.provider}类型';
 	@override String get unActivedProvider => '登录功能未激活';
 	@override String providerLoginSupportRequired({required Object p}) => '编码/别名请找${_root.loginScreen.provider}索要\n${_root.loginScreen.provider}接入请参考:${p}';
-	@override String get providerDisclaimer => '免责声明:${_root.loginScreen.provider}为三方服务,与本App无关';
+	@override String get providerDisclaimer => '免责声明:${_root.loginScreen.provider}为第三方服务,与本App无关';
 }
 
 // Path: main
@@ -258,9 +258,9 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get retry => '是否重试?';
 	@override String get update => '更新';
 	@override String get updateInterval => '更新时间间隔';
+	@override String updateFailed({required Object p}) => '更新失败:${p}';
 	@override String get updateInterval5mTips => '最小:5m';
 	@override String get updateIntervalPreferByProfile => '优先使用服务商(机场)设置';
-	@override String updateFailed({required Object p}) => '更新失败:${p}';
 	@override String get none => '无';
 	@override String get reset => '重置';
 	@override String get authentication => '授权';
@@ -313,7 +313,7 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get tls => 'TLS';
 	@override String get geo => 'GEO';
 	@override String get geoDownloadByProxy => '使用代理下载Geo RuleSet';
-	@override String get geoRulesetTips => 'Geosite/Geoip 会被转换成 对应的RuleSet';
+	@override String get geoRulesetTips => 'Geosite/Geoip 会被转换成对应的 RuleSet';
 	@override String get asnNotSupportInIosTips => '由于iOS系统内存限制,IP-ASN及SRC-IP-ASN规则在iOS上将被忽略';
 	@override String get sniffer => '嗅探';
 	@override String get userAgent => 'UserAgent';
@@ -374,14 +374,14 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get boardOnlineUrl => '在线面板URL';
 	@override String get boardLocalPort => '本地面板端口';
 	@override String get alwayOnVPN => '始终开启连接';
-	@override String get disableFontScaler => '禁用字体缩放';
+	@override String get disableFontScaler => '禁用字体缩放(重启生效)';
 	@override String get autoOrientation => '跟随屏幕旋转';
 	@override String get restartTakesEffect => '重启生效';
 	@override String get reconnectTakesEffect => '重新连接后生效';
 	@override String get runtimeProfile => '运行时配置';
 	@override String get willCompleteAfterRebootInstall => '请重启设备,以便完成系统扩展安装';
 	@override String get willCompleteAfterRebootUninstall => '请重启设备,以便完成系统扩展卸载';
-	@override String get requestNeedsUserApproval => '1. 请在[系统设置]-[隐私与安全性]里[允许] Clash Mi安装系统扩展\n2. :[系统设置]-[通用]-[登录项与扩展-网络扩展]启用[clashmiServiceSE]\n完成后重新连接';
+	@override String get requestNeedsUserApproval => '1. 请在[系统设置]-[隐私与安全性]里[允许] Clash Mi安装系统扩展\n2. 在[系统设置]-[通用]-[登录项与扩展]-[网络扩展]启用[clashmiServiceSE]\n完成后重新连接';
 	@override String get FullDiskAccessPermissionRequired => '请在[系统设置]-[隐私与安全性]-[完全磁盘访问权限]里开启clashmiServiceSE权限后,重新连接';
 	@override String get proxy => '代理';
 	@override String get homeScreen => '主屏';
@@ -418,7 +418,7 @@ class Translations$meta$zh_CN implements Translations$meta$en {
 	@override String get settingApp => '应用设置';
 	@override String get coreOverwrite => '核心覆写';
 	@override String get iCloud => 'iCloud';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => '局域网同步';
 	@override String get lanSyncNotQuitTips => '同步完成前请勿退出此界面';
 	@override String get deviceNoSpace => '磁盘空间不足';
@@ -589,6 +589,9 @@ extension on TranslationsZhCn {
 			'PerAppAndroidScreen.whiteListModeTip' => '启用后:仅代理已勾选的App;未启用:仅代理未勾选的App',
 			'UserAgreementScreen.privacyFirst' => '您的隐私很重要',
 			'UserAgreementScreen.agreeAndContinue' => '接受并继续',
+			'VersionUpdateScreen.versionReady' => ({required Object p}) => '新版本[${p}]已就绪',
+			'VersionUpdateScreen.update' => '重启更新',
+			'VersionUpdateScreen.cancel' => '暂不更新',
 			'NetCheckScreen.enterDomain' => '请输入域名',
 			'NetCheckScreen.checking' => '检测中...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'A 查询失败: ${p}',
@@ -603,9 +606,6 @@ extension on TranslationsZhCn {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (经由代理,端口:${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN 未开启',
 			'NetCheckScreen.routeTableSection' => '4. 路由表',
-			'VersionUpdateScreen.versionReady' => ({required Object p}) => '新版本[${p}]已就绪',
-			'VersionUpdateScreen.update' => '重启更新',
-			'VersionUpdateScreen.cancel' => '暂不更新',
 			'loginScreen.login' => '登录',
 			'loginScreen.register' => '注册账号',
 			'loginScreen.forgotPassword' => '忘记密码',
@@ -624,7 +624,7 @@ extension on TranslationsZhCn {
 			'loginScreen.unsupportedProviderType' => '不支持的${_root.loginScreen.provider}类型',
 			'loginScreen.unActivedProvider' => '登录功能未激活',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => '编码/别名请找${_root.loginScreen.provider}索要\n${_root.loginScreen.provider}接入请参考:${p}',
-			'loginScreen.providerDisclaimer' => '免责声明:${_root.loginScreen.provider}为三方服务,与本App无关',
+			'loginScreen.providerDisclaimer' => '免责声明:${_root.loginScreen.provider}为第三方服务,与本App无关',
 			'main.tray.menuOpen' => '打开',
 			'main.tray.menuExit' => '退出',
 			'meta.enable' => '启用',
@@ -683,9 +683,9 @@ extension on TranslationsZhCn {
 			'meta.retry' => '是否重试?',
 			'meta.update' => '更新',
 			'meta.updateInterval' => '更新时间间隔',
+			'meta.updateFailed' => ({required Object p}) => '更新失败:${p}',
 			'meta.updateInterval5mTips' => '最小:5m',
 			'meta.updateIntervalPreferByProfile' => '优先使用服务商(机场)设置',
-			'meta.updateFailed' => ({required Object p}) => '更新失败:${p}',
 			'meta.none' => '无',
 			'meta.reset' => '重置',
 			'meta.authentication' => '授权',
@@ -738,7 +738,7 @@ extension on TranslationsZhCn {
 			'meta.tls' => 'TLS',
 			'meta.geo' => 'GEO',
 			'meta.geoDownloadByProxy' => '使用代理下载Geo RuleSet',
-			'meta.geoRulesetTips' => 'Geosite/Geoip 会被转换成 对应的RuleSet',
+			'meta.geoRulesetTips' => 'Geosite/Geoip 会被转换成对应的 RuleSet',
 			'meta.asnNotSupportInIosTips' => '由于iOS系统内存限制,IP-ASN及SRC-IP-ASN规则在iOS上将被忽略',
 			'meta.sniffer' => '嗅探',
 			'meta.userAgent' => 'UserAgent',
@@ -799,14 +799,14 @@ extension on TranslationsZhCn {
 			'meta.boardOnlineUrl' => '在线面板URL',
 			'meta.boardLocalPort' => '本地面板端口',
 			'meta.alwayOnVPN' => '始终开启连接',
-			'meta.disableFontScaler' => '禁用字体缩放',
+			'meta.disableFontScaler' => '禁用字体缩放(重启生效)',
 			'meta.autoOrientation' => '跟随屏幕旋转',
 			'meta.restartTakesEffect' => '重启生效',
 			'meta.reconnectTakesEffect' => '重新连接后生效',
 			'meta.runtimeProfile' => '运行时配置',
 			'meta.willCompleteAfterRebootInstall' => '请重启设备,以便完成系统扩展安装',
 			'meta.willCompleteAfterRebootUninstall' => '请重启设备,以便完成系统扩展卸载',
-			'meta.requestNeedsUserApproval' => '1. 请在[系统设置]-[隐私与安全性]里[允许] Clash Mi安装系统扩展\n2. :[系统设置]-[通用]-[登录项与扩展-网络扩展]启用[clashmiServiceSE]\n完成后重新连接',
+			'meta.requestNeedsUserApproval' => '1. 请在[系统设置]-[隐私与安全性]里[允许] Clash Mi安装系统扩展\n2. 在[系统设置]-[通用]-[登录项与扩展]-[网络扩展]启用[clashmiServiceSE]\n完成后重新连接',
 			'meta.FullDiskAccessPermissionRequired' => '请在[系统设置]-[隐私与安全性]-[完全磁盘访问权限]里开启clashmiServiceSE权限后,重新连接',
 			'meta.proxy' => '代理',
 			'meta.homeScreen' => '主屏',
@@ -843,7 +843,7 @@ extension on TranslationsZhCn {
 			'meta.settingApp' => '应用设置',
 			'meta.coreOverwrite' => '核心覆写',
 			'meta.iCloud' => 'iCloud',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => '局域网同步',
 			'meta.lanSyncNotQuitTips' => '同步完成前请勿退出此界面',
 			'meta.deviceNoSpace' => '磁盘空间不足',
@@ -926,7 +926,7 @@ extension on TranslationsZhCn {
 			'locales.zh-TW' => '繁體中文',
 			'locales.ja' => '日本語',
 			'locales.ko' => '한국어',
-			'locales.ar' => 'عربي',
+			'locales.ar' => 'العربية',
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',

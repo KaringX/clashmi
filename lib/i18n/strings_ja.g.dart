@@ -42,8 +42,8 @@ class TranslationsJa with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$LaunchFailedScreen$ja LaunchFailedScreen = _Translations$LaunchFailedScreen$ja._(_root);
 	@override late final _Translations$PerAppAndroidScreen$ja PerAppAndroidScreen = _Translations$PerAppAndroidScreen$ja._(_root);
 	@override late final _Translations$UserAgreementScreen$ja UserAgreementScreen = _Translations$UserAgreementScreen$ja._(_root);
-	@override late final _Translations$NetCheckScreen$ja NetCheckScreen = _Translations$NetCheckScreen$ja._(_root);
 	@override late final _Translations$VersionUpdateScreen$ja VersionUpdateScreen = _Translations$VersionUpdateScreen$ja._(_root);
+	@override late final _Translations$NetCheckScreen$ja NetCheckScreen = _Translations$NetCheckScreen$ja._(_root);
 	@override late final _Translations$loginScreen$ja loginScreen = _Translations$loginScreen$ja._(_root);
 	@override late final _Translations$main$ja main = _Translations$main$ja._(_root);
 	@override late final _Translations$meta$ja meta = _Translations$meta$ja._(_root);
@@ -65,7 +65,7 @@ class TranslationsJa with BaseTranslations<AppLocale, Translations> implements T
 		'zh-TW': '繁體中文',
 		'ja': '日本語',
 		'ko': '한국어',
-		'ar': 'عربي',
+		'ar': 'العربية',
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
@@ -122,6 +122,18 @@ class _Translations$UserAgreementScreen$ja implements Translations$UserAgreement
 	@override String get agreeAndContinue => '同意して続行';
 }
 
+// Path: VersionUpdateScreen
+class _Translations$VersionUpdateScreen$ja implements Translations$VersionUpdateScreen$en {
+	_Translations$VersionUpdateScreen$ja._(this._root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String versionReady({required Object p}) => '新しいバージョン [${p}] の準備ができました';
+	@override String get update => '再起動して更新';
+	@override String get cancel => '今はしない';
+}
+
 // Path: NetCheckScreen
 class _Translations$NetCheckScreen$ja implements Translations$NetCheckScreen$en {
 	_Translations$NetCheckScreen$ja._(this._root);
@@ -143,18 +155,6 @@ class _Translations$NetCheckScreen$ja implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (プロキシ経由、ポート: ${p})';
 	@override String get tunNotEnabled => 'TUN が有効になっていません';
 	@override String get routeTableSection => '4. ルートテーブル';
-}
-
-// Path: VersionUpdateScreen
-class _Translations$VersionUpdateScreen$ja implements Translations$VersionUpdateScreen$en {
-	_Translations$VersionUpdateScreen$ja._(this._root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String versionReady({required Object p}) => '新しいバージョン [${p}] の準備ができました';
-	@override String get update => '再起動して更新';
-	@override String get cancel => '今はしない';
 }
 
 // Path: loginScreen
@@ -181,7 +181,7 @@ class _Translations$loginScreen$ja implements Translations$loginScreen$en {
 	@override String get unsupportedProvider => 'サポートされていない${_root.loginScreen.provider}';
 	@override String get unsupportedProviderType => 'サポートされていない${_root.loginScreen.provider}タイプ';
 	@override String get unActivedProvider => 'ログイン機能は有効化されていません';
-	@override String providerLoginSupportRequired({required Object p}) => 'プロバイダーのコード/別名は${_root.loginScreen.provider}にお問い合わせください。\n${_root.loginScreen.provider}連携は次をご参照ください: ${p}';
+	@override String providerLoginSupportRequired({required Object p}) => 'コード/別名は${_root.loginScreen.provider}にお問い合わせください。\n${_root.loginScreen.provider}連携については次をご参照ください: ${p}';
 	@override String get providerDisclaimer => '免責事項:${_root.loginScreen.provider}はサードパーティサービスであり、本アプリとは無関係です';
 }
 
@@ -268,8 +268,8 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get user => 'ユーザー';
 	@override String get account => 'アカウント';
 	@override String get password => 'パスワード';
-	@override String get decryptPasswordAES => 'AES 複号化パスワード';
-	@override String get decryptPasswordAGE => 'AGE 複号化パスワード';
+	@override String get decryptPasswordAES => 'AES 復号パスワード';
+	@override String get decryptPasswordAGE => 'AGE 復号パスワード';
 	@override String get required => '必須';
 	@override String get go => '続行';
 	@override String get sudoPassword => 'sudo パスワード (TUNモードで必要)';
@@ -290,7 +290,7 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get overwriteTips => 'オリジナルプロファイル <- カスタム上書き <- アプリ上書き';
 	@override String get noOverwrite => '上書きしない';
 	@override String get overwriteSettings => '上書き設定';
-	@override String get diversionTemplates => '転送テンプレート';
+	@override String get diversionTemplates => '振り分けテンプレート';
 	@override String get ruleProviders => 'ルールプロバイダー';
 	@override String get ruleTemplates => 'ルールテンプレート';
 	@override String get proxyGroupsTemplates => 'プロキシグループテンプレート';
@@ -332,14 +332,14 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get excludeFromRecent => '[最近のタスク]から隠す';
 	@override String get wakeLock => 'スリープ防止';
 	@override String get hideVpn => 'VPNアイコンを隠す';
-	@override String get hideVpnTips => 'IPv6を有効にすると、この機能は失敗します';
+	@override String get hideVpnTips => 'IPv6を有効にすると、この機能は動作しなくなります';
 	@override String get hideDockIcon => 'Dockアイコンを隠す';
 	@override String get showTrayTraffic => 'トレイに通信量情報を表示';
 	@override String get website => 'ウェブサイト';
 	@override String get homePage => 'ホームページ';
 	@override String get rule => 'ルール';
 	@override String get global => 'グローバル';
-	@override String get direct => '直通';
+	@override String get direct => 'ダイレクト';
 	@override String get block => 'ブロック';
 	@override String get qrcode => 'QRコード';
 	@override String get qrcodeTooLong => 'テキストが長すぎて表示できません';
@@ -360,7 +360,7 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get export => 'エクスポート';
 	@override String get send => '送信';
 	@override String get receive => '受信';
-	@override String get sendConfirm => '送信を確認しますか？';
+	@override String get sendConfirm => '送信してもよろしいですか？';
 	@override String get continueConnectConfirm => '接続を続行しますか？';
 	@override String get termOfUse => '利用規約';
 	@override String get privacyPolicy => 'プライバシーポリシー';
@@ -418,7 +418,7 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get settingApp => 'アプリ設定';
 	@override String get coreOverwrite => 'コア上書き';
 	@override String get iCloud => 'iCloud';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'LAN同期';
 	@override String get lanSyncNotQuitTips => '同期が完了するまでこのインターフェースを終了しないでください';
 	@override String get deviceNoSpace => 'ディスク容量不足';
@@ -437,14 +437,14 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get myProfiles => 'マイプロファイル';
 	@override String get profileEdit => 'プロファイルを編集';
 	@override String get profileNeedActive => '先にこのプロファイルを現在のプロファイルに設定し、接続/再接続してください';
-	@override String get profileDownloadBackupChannel => 'バックアップダウンロードチャネルを有効化';
-	@override String get profileDownloadBackupChannelTips => 'Clash Mi が提供するプロキシダウンロードチャネル（情報は一切保存されません）';
+	@override String get profileDownloadBackupChannel => 'バックアップダウンロードチャンネルを有効化';
+	@override String get profileDownloadBackupChannelTips => 'Clash Mi が提供するプロキシダウンロードチャンネル（情報は一切保存されません）';
 	@override String get profileEditReloadAfterProfileUpdate => 'プロファイル更新後にリロード';
 	@override String get profileRulesAppendApplePush => 'Appleプッシュ通知ルールを追加';
 	@override String get profileRulesAppendProxyTips => 'ルールは元の設定の [proxy-groups] 内で、タイプが [url-test] または [select] の最初のプロキシに自動設定されます';
 	@override String get profileImport => 'プロファイルファイルをインポート';
 	@override String get profileAddUrlOrContent => 'プロファイルリンクを追加';
-	@override String profileUrlOrContent({required Object p}) => '${p}設定リンク';
+	@override String profileUrlOrContent({required Object p}) => '${p} プロファイルリンク';
 	@override String profileUrlOrContentHit({required Object p}) => '[必須]。注意: リンクが ${_root.meta.profileUrlOrContent(p: p)} ではない場合（V2Ray または Sing-box など）は、先に Clash オンライン変換ツールを使用して ${_root.meta.profileUrlOrContent(p: p)} に変換してください';
 	@override String get profileUrlOrContentCannotEmpty => 'プロファイルリンクを空にすることはできません';
 }
@@ -512,7 +512,7 @@ class _Translations$dns$ja implements Translations$dns$en {
 	@override String get enhancedMode => '拡張モード';
 	@override String get fakeIPFilterMode => '${_root.dns.fakeIp} フィルターモード';
 	@override String get fakeIPFilter => '${_root.dns.fakeIp} フィルター';
-	@override String get respectRules => 'ルールを尊重する';
+	@override String get respectRules => 'ルールに従う';
 	@override String get nameServer => 'ネームサーバー';
 	@override String get defaultNameServer => '${_root.meta.byDefault} ${_root.dns.nameServer}';
 	@override String get proxyNameServer => '${_root.meta.proxy} ${_root.dns.nameServer}';
@@ -589,6 +589,9 @@ extension on TranslationsJa {
 			'PerAppAndroidScreen.whiteListModeTip' => '有効な場合：チェックされたアプリのみがプロキシされます。無効な場合：チェックされていないアプリのみがプロキシされます',
 			'UserAgreementScreen.privacyFirst' => 'プライバシーを第一に',
 			'UserAgreementScreen.agreeAndContinue' => '同意して続行',
+			'VersionUpdateScreen.versionReady' => ({required Object p}) => '新しいバージョン [${p}] の準備ができました',
+			'VersionUpdateScreen.update' => '再起動して更新',
+			'VersionUpdateScreen.cancel' => '今はしない',
 			'NetCheckScreen.enterDomain' => 'ドメイン名を入力してください',
 			'NetCheckScreen.checking' => '確認中...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'Aレコード照会失敗: ${p}',
@@ -603,9 +606,6 @@ extension on TranslationsJa {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (プロキシ経由、ポート: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN が有効になっていません',
 			'NetCheckScreen.routeTableSection' => '4. ルートテーブル',
-			'VersionUpdateScreen.versionReady' => ({required Object p}) => '新しいバージョン [${p}] の準備ができました',
-			'VersionUpdateScreen.update' => '再起動して更新',
-			'VersionUpdateScreen.cancel' => '今はしない',
 			'loginScreen.login' => 'ログイン',
 			'loginScreen.register' => 'アカウント登録',
 			'loginScreen.forgotPassword' => 'パスワードを忘れた',
@@ -623,7 +623,7 @@ extension on TranslationsJa {
 			'loginScreen.unsupportedProvider' => 'サポートされていない${_root.loginScreen.provider}',
 			'loginScreen.unsupportedProviderType' => 'サポートされていない${_root.loginScreen.provider}タイプ',
 			'loginScreen.unActivedProvider' => 'ログイン機能は有効化されていません',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'プロバイダーのコード/別名は${_root.loginScreen.provider}にお問い合わせください。\n${_root.loginScreen.provider}連携は次をご参照ください: ${p}',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'コード/別名は${_root.loginScreen.provider}にお問い合わせください。\n${_root.loginScreen.provider}連携については次をご参照ください: ${p}',
 			'loginScreen.providerDisclaimer' => '免責事項:${_root.loginScreen.provider}はサードパーティサービスであり、本アプリとは無関係です',
 			'main.tray.menuOpen' => '開く',
 			'main.tray.menuExit' => '終了',
@@ -693,8 +693,8 @@ extension on TranslationsJa {
 			'meta.user' => 'ユーザー',
 			'meta.account' => 'アカウント',
 			'meta.password' => 'パスワード',
-			'meta.decryptPasswordAES' => 'AES 複号化パスワード',
-			'meta.decryptPasswordAGE' => 'AGE 複号化パスワード',
+			'meta.decryptPasswordAES' => 'AES 復号パスワード',
+			'meta.decryptPasswordAGE' => 'AGE 復号パスワード',
 			'meta.required' => '必須',
 			'meta.go' => '続行',
 			'meta.sudoPassword' => 'sudo パスワード (TUNモードで必要)',
@@ -715,7 +715,7 @@ extension on TranslationsJa {
 			'meta.overwriteTips' => 'オリジナルプロファイル <- カスタム上書き <- アプリ上書き',
 			'meta.noOverwrite' => '上書きしない',
 			'meta.overwriteSettings' => '上書き設定',
-			'meta.diversionTemplates' => '転送テンプレート',
+			'meta.diversionTemplates' => '振り分けテンプレート',
 			'meta.ruleProviders' => 'ルールプロバイダー',
 			'meta.ruleTemplates' => 'ルールテンプレート',
 			'meta.proxyGroupsTemplates' => 'プロキシグループテンプレート',
@@ -757,14 +757,14 @@ extension on TranslationsJa {
 			'meta.excludeFromRecent' => '[最近のタスク]から隠す',
 			'meta.wakeLock' => 'スリープ防止',
 			'meta.hideVpn' => 'VPNアイコンを隠す',
-			'meta.hideVpnTips' => 'IPv6を有効にすると、この機能は失敗します',
+			'meta.hideVpnTips' => 'IPv6を有効にすると、この機能は動作しなくなります',
 			'meta.hideDockIcon' => 'Dockアイコンを隠す',
 			'meta.showTrayTraffic' => 'トレイに通信量情報を表示',
 			'meta.website' => 'ウェブサイト',
 			'meta.homePage' => 'ホームページ',
 			'meta.rule' => 'ルール',
 			'meta.global' => 'グローバル',
-			'meta.direct' => '直通',
+			'meta.direct' => 'ダイレクト',
 			'meta.block' => 'ブロック',
 			'meta.qrcode' => 'QRコード',
 			'meta.qrcodeTooLong' => 'テキストが長すぎて表示できません',
@@ -785,7 +785,7 @@ extension on TranslationsJa {
 			'meta.export' => 'エクスポート',
 			'meta.send' => '送信',
 			'meta.receive' => '受信',
-			'meta.sendConfirm' => '送信を確認しますか？',
+			'meta.sendConfirm' => '送信してもよろしいですか？',
 			'meta.continueConnectConfirm' => '接続を続行しますか？',
 			'meta.termOfUse' => '利用規約',
 			'meta.privacyPolicy' => 'プライバシーポリシー',
@@ -843,7 +843,7 @@ extension on TranslationsJa {
 			'meta.settingApp' => 'アプリ設定',
 			'meta.coreOverwrite' => 'コア上書き',
 			'meta.iCloud' => 'iCloud',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'LAN同期',
 			'meta.lanSyncNotQuitTips' => '同期が完了するまでこのインターフェースを終了しないでください',
 			'meta.deviceNoSpace' => 'ディスク容量不足',
@@ -862,14 +862,14 @@ extension on TranslationsJa {
 			'meta.myProfiles' => 'マイプロファイル',
 			'meta.profileEdit' => 'プロファイルを編集',
 			'meta.profileNeedActive' => '先にこのプロファイルを現在のプロファイルに設定し、接続/再接続してください',
-			'meta.profileDownloadBackupChannel' => 'バックアップダウンロードチャネルを有効化',
-			'meta.profileDownloadBackupChannelTips' => 'Clash Mi が提供するプロキシダウンロードチャネル（情報は一切保存されません）',
+			'meta.profileDownloadBackupChannel' => 'バックアップダウンロードチャンネルを有効化',
+			'meta.profileDownloadBackupChannelTips' => 'Clash Mi が提供するプロキシダウンロードチャンネル（情報は一切保存されません）',
 			'meta.profileEditReloadAfterProfileUpdate' => 'プロファイル更新後にリロード',
 			'meta.profileRulesAppendApplePush' => 'Appleプッシュ通知ルールを追加',
 			'meta.profileRulesAppendProxyTips' => 'ルールは元の設定の [proxy-groups] 内で、タイプが [url-test] または [select] の最初のプロキシに自動設定されます',
 			'meta.profileImport' => 'プロファイルファイルをインポート',
 			'meta.profileAddUrlOrContent' => 'プロファイルリンクを追加',
-			'meta.profileUrlOrContent' => ({required Object p}) => '${p}設定リンク',
+			'meta.profileUrlOrContent' => ({required Object p}) => '${p} プロファイルリンク',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[必須]。注意: リンクが ${_root.meta.profileUrlOrContent(p: p)} ではない場合（V2Ray または Sing-box など）は、先に Clash オンライン変換ツールを使用して ${_root.meta.profileUrlOrContent(p: p)} に変換してください',
 			'meta.profileUrlOrContentCannotEmpty' => 'プロファイルリンクを空にすることはできません',
 			'permission.camera' => 'カメラ',
@@ -901,7 +901,7 @@ extension on TranslationsJa {
 			'dns.enhancedMode' => '拡張モード',
 			'dns.fakeIPFilterMode' => '${_root.dns.fakeIp} フィルターモード',
 			'dns.fakeIPFilter' => '${_root.dns.fakeIp} フィルター',
-			'dns.respectRules' => 'ルールを尊重する',
+			'dns.respectRules' => 'ルールに従う',
 			'dns.nameServer' => 'ネームサーバー',
 			'dns.defaultNameServer' => '${_root.meta.byDefault} ${_root.dns.nameServer}',
 			'dns.proxyNameServer' => '${_root.meta.proxy} ${_root.dns.nameServer}',
@@ -926,7 +926,7 @@ extension on TranslationsJa {
 			'locales.zh-TW' => '繁體中文',
 			'locales.ja' => '日本語',
 			'locales.ko' => '한국어',
-			'locales.ar' => 'عربي',
+			'locales.ar' => 'العربية',
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',

@@ -42,8 +42,8 @@ class TranslationsKo with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$LaunchFailedScreen$ko LaunchFailedScreen = _Translations$LaunchFailedScreen$ko._(_root);
 	@override late final _Translations$PerAppAndroidScreen$ko PerAppAndroidScreen = _Translations$PerAppAndroidScreen$ko._(_root);
 	@override late final _Translations$UserAgreementScreen$ko UserAgreementScreen = _Translations$UserAgreementScreen$ko._(_root);
-	@override late final _Translations$NetCheckScreen$ko NetCheckScreen = _Translations$NetCheckScreen$ko._(_root);
 	@override late final _Translations$VersionUpdateScreen$ko VersionUpdateScreen = _Translations$VersionUpdateScreen$ko._(_root);
+	@override late final _Translations$NetCheckScreen$ko NetCheckScreen = _Translations$NetCheckScreen$ko._(_root);
 	@override late final _Translations$loginScreen$ko loginScreen = _Translations$loginScreen$ko._(_root);
 	@override late final _Translations$main$ko main = _Translations$main$ko._(_root);
 	@override late final _Translations$meta$ko meta = _Translations$meta$ko._(_root);
@@ -58,14 +58,14 @@ class TranslationsKo with BaseTranslations<AppLocale, Translations> implements T
 	@override String get protocolSniffOverrideDestination => '스니핑된 도메인 이름으로 연결 대상 주소 덮어쓰기';
 	@override String sendOrReceiveNotMatch({required Object p}) => '[${p}]를 사용하십시오';
 	@override String targetConnectFailed({required Object p}) => '[${p}] 연결 실패. 장치가 동일한 LAN에 있는지 확인하십시오';
-	@override String get edgeRuntimeNotInstalled => '현재 장치에 Edge WebView2 런타임이 설치되어 있지 않아 페이지를 표시할 수 없습니다. Edge WebView2 런타임(x64)을 다운로드하여 설치하고 앱을 다시 시작한 후 다시 시도하십시오。';
+	@override String get edgeRuntimeNotInstalled => '현재 장치에 Edge WebView2 런타임이 설치되어 있지 않아 페이지를 표시할 수 없습니다. Edge WebView2 런타임(x64)을 다운로드하여 설치하고 앱을 다시 시작한 후 다시 시도하십시오.';
 	@override Map<String, String> get locales => {
 		'en': 'English',
 		'zh-CN': '简体中文',
 		'zh-TW': '繁體中文',
 		'ja': '日本語',
 		'ko': '한국어',
-		'ar': 'عربي',
+		'ar': 'العربية',
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
@@ -122,6 +122,18 @@ class _Translations$UserAgreementScreen$ko implements Translations$UserAgreement
 	@override String get agreeAndContinue => '동의 및 계속';
 }
 
+// Path: VersionUpdateScreen
+class _Translations$VersionUpdateScreen$ko implements Translations$VersionUpdateScreen$en {
+	_Translations$VersionUpdateScreen$ko._(this._root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String versionReady({required Object p}) => '새 버전 [${p}]이 준비되었습니다';
+	@override String get update => '업데이트를 위해 재시작';
+	@override String get cancel => '나중에';
+}
+
 // Path: NetCheckScreen
 class _Translations$NetCheckScreen$ko implements Translations$NetCheckScreen$en {
 	_Translations$NetCheckScreen$ko._(this._root);
@@ -143,18 +155,6 @@ class _Translations$NetCheckScreen$ko implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (프록시 경유, 포트: ${p})';
 	@override String get tunNotEnabled => 'TUN이 활성화되지 않았습니다';
 	@override String get routeTableSection => '4. 라우팅 테이블';
-}
-
-// Path: VersionUpdateScreen
-class _Translations$VersionUpdateScreen$ko implements Translations$VersionUpdateScreen$en {
-	_Translations$VersionUpdateScreen$ko._(this._root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String versionReady({required Object p}) => '새 버전 [${p}]이 준비되었습니다';
-	@override String get update => '업데이트를 위해 재시작';
-	@override String get cancel => '나중에';
 }
 
 // Path: loginScreen
@@ -221,8 +221,8 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get tips => '정보';
 	@override String get selectAll => '전체 선택';
 	@override String get copy => '복사';
-	@override String get paste => '반죽';
-	@override String get cut => '자르다';
+	@override String get paste => '붙여넣기';
+	@override String get cut => '잘라내기';
 	@override String get save => '저장';
 	@override String get ok => '확인';
 	@override String get cancel => '취소';
@@ -246,7 +246,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get connecting => '연결 중';
 	@override String get connectTimeout => '연결 시간 초과';
 	@override String get timeout => '시간 초과';
-	@override String get timeoutDuration => '시간 초과 기간';
+	@override String get timeoutDuration => '시간 초과 시간';
 	@override String get latency => '지연 시간';
 	@override String get latencyTest => '지연 시간 확인';
 	@override String get networkCheck => '네트워크 점검';
@@ -290,7 +290,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get overwriteTips => '원본 프로필 <- 사용자 정의 덮어쓰기 <- 앱 덮어쓰기';
 	@override String get noOverwrite => '덮어쓰지 않음';
 	@override String get overwriteSettings => '덮어쓰기 설정';
-	@override String get diversionTemplates => '전환 템플릿';
+	@override String get diversionTemplates => '라우팅 템플릿';
 	@override String get ruleProviders => '규칙 공급자';
 	@override String get ruleTemplates => '규칙 템플릿';
 	@override String get proxyGroupsTemplates => '프록시 그룹 템플릿';
@@ -360,7 +360,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get export => '내보내기';
 	@override String get send => '보내기';
 	@override String get receive => '받기';
-	@override String get sendConfirm => '보내기를 확인하시겠습니까?';
+	@override String get sendConfirm => '전송하시겠습니까?';
 	@override String get continueConnectConfirm => '계속 연결하시겠습니까?';
 	@override String get termOfUse => '서비스 약관';
 	@override String get privacyPolicy => '개인정보 보호정책';
@@ -418,7 +418,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get settingApp => '앱 설정';
 	@override String get coreOverwrite => '코어 덮어쓰기';
 	@override String get iCloud => 'iCloud';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'LAN 동기화';
 	@override String get lanSyncNotQuitTips => '동기화가 완료될 때까지 이 화면을 종료하지 마십시오';
 	@override String get deviceNoSpace => '디스크 공간 부족';
@@ -444,7 +444,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get profileRulesAppendProxyTips => '규칙은 원본 설정의 [proxy-groups]에서 [url-test] 또는 [select] 유형의 첫 번째 프록시로 자동 설정됩니다';
 	@override String get profileImport => '프로필 파일 가져오기';
 	@override String get profileAddUrlOrContent => '프로필 링크 추가';
-	@override String profileUrlOrContent({required Object p}) => '${p} 설정 링크';
+	@override String profileUrlOrContent({required Object p}) => '${p} 프로필 링크';
 	@override String profileUrlOrContentHit({required Object p}) => '[필수], 주의: 링크가 ${_root.meta.profileUrlOrContent(p: p)}가 아닌 경우(V2Ray 또는 Sing-box 등) 먼저 Clash 온라인 변환 도구를 사용하여 ${_root.meta.profileUrlOrContent(p: p)}로 변환하세요';
 	@override String get profileUrlOrContentCannotEmpty => '프로필 링크는 비워둘 수 없습니다';
 }
@@ -487,7 +487,7 @@ class _Translations$tun$ko implements Translations$tun$en {
 	@override String get stack => '네트워크 스택';
 	@override String get inet4Address => 'IPv4 주소 범위';
 	@override String get inet6Address => 'IPv6 주소 범위';
-	@override String get dnsHijack => 'DNS 하이제킹';
+	@override String get dnsHijack => 'DNS 하이재킹';
 	@override String get strictRoute => '엄격한 경로';
 	@override String get tunDefaultRoute => '기본 경로';
 	@override String get icmpForward => 'ICMP 전달';
@@ -503,7 +503,7 @@ class _Translations$dns$ko implements Translations$dns$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get listen => '청취 연설';
+	@override String get listen => '수신 대기 주소';
 	@override String get fakeIp => 'fake-ip';
 	@override String get fallback => '폴백(Fallback)';
 	@override String get preferH3 => 'DoH H3 우선';
@@ -589,6 +589,9 @@ extension on TranslationsKo {
 			'PerAppAndroidScreen.whiteListModeTip' => '활성화 시: 체크된 앱만 프록시됩니다. 비활성화 시: 체크되지 않은 앱만 프록시됩니다',
 			'UserAgreementScreen.privacyFirst' => '개인 정보 보호 우선',
 			'UserAgreementScreen.agreeAndContinue' => '동의 및 계속',
+			'VersionUpdateScreen.versionReady' => ({required Object p}) => '새 버전 [${p}]이 준비되었습니다',
+			'VersionUpdateScreen.update' => '업데이트를 위해 재시작',
+			'VersionUpdateScreen.cancel' => '나중에',
 			'NetCheckScreen.enterDomain' => '도메인 이름을 입력하세요',
 			'NetCheckScreen.checking' => '점검 중...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'A 쿼리 실패: ${p}',
@@ -603,9 +606,6 @@ extension on TranslationsKo {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (프록시 경유, 포트: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN이 활성화되지 않았습니다',
 			'NetCheckScreen.routeTableSection' => '4. 라우팅 테이블',
-			'VersionUpdateScreen.versionReady' => ({required Object p}) => '새 버전 [${p}]이 준비되었습니다',
-			'VersionUpdateScreen.update' => '업데이트를 위해 재시작',
-			'VersionUpdateScreen.cancel' => '나중에',
 			'loginScreen.login' => '로그인',
 			'loginScreen.register' => '계정 가입',
 			'loginScreen.forgotPassword' => '비밀번호 찾기',
@@ -646,8 +646,8 @@ extension on TranslationsKo {
 			'meta.tips' => '정보',
 			'meta.selectAll' => '전체 선택',
 			'meta.copy' => '복사',
-			'meta.paste' => '반죽',
-			'meta.cut' => '자르다',
+			'meta.paste' => '붙여넣기',
+			'meta.cut' => '잘라내기',
 			'meta.save' => '저장',
 			'meta.ok' => '확인',
 			'meta.cancel' => '취소',
@@ -671,7 +671,7 @@ extension on TranslationsKo {
 			'meta.connecting' => '연결 중',
 			'meta.connectTimeout' => '연결 시간 초과',
 			'meta.timeout' => '시간 초과',
-			'meta.timeoutDuration' => '시간 초과 기간',
+			'meta.timeoutDuration' => '시간 초과 시간',
 			'meta.latency' => '지연 시간',
 			'meta.latencyTest' => '지연 시간 확인',
 			'meta.networkCheck' => '네트워크 점검',
@@ -715,7 +715,7 @@ extension on TranslationsKo {
 			'meta.overwriteTips' => '원본 프로필 <- 사용자 정의 덮어쓰기 <- 앱 덮어쓰기',
 			'meta.noOverwrite' => '덮어쓰지 않음',
 			'meta.overwriteSettings' => '덮어쓰기 설정',
-			'meta.diversionTemplates' => '전환 템플릿',
+			'meta.diversionTemplates' => '라우팅 템플릿',
 			'meta.ruleProviders' => '규칙 공급자',
 			'meta.ruleTemplates' => '규칙 템플릿',
 			'meta.proxyGroupsTemplates' => '프록시 그룹 템플릿',
@@ -785,7 +785,7 @@ extension on TranslationsKo {
 			'meta.export' => '내보내기',
 			'meta.send' => '보내기',
 			'meta.receive' => '받기',
-			'meta.sendConfirm' => '보내기를 확인하시겠습니까?',
+			'meta.sendConfirm' => '전송하시겠습니까?',
 			'meta.continueConnectConfirm' => '계속 연결하시겠습니까?',
 			'meta.termOfUse' => '서비스 약관',
 			'meta.privacyPolicy' => '개인정보 보호정책',
@@ -843,7 +843,7 @@ extension on TranslationsKo {
 			'meta.settingApp' => '앱 설정',
 			'meta.coreOverwrite' => '코어 덮어쓰기',
 			'meta.iCloud' => 'iCloud',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'LAN 동기화',
 			'meta.lanSyncNotQuitTips' => '동기화가 완료될 때까지 이 화면을 종료하지 마십시오',
 			'meta.deviceNoSpace' => '디스크 공간 부족',
@@ -869,7 +869,7 @@ extension on TranslationsKo {
 			'meta.profileRulesAppendProxyTips' => '규칙은 원본 설정의 [proxy-groups]에서 [url-test] 또는 [select] 유형의 첫 번째 프록시로 자동 설정됩니다',
 			'meta.profileImport' => '프로필 파일 가져오기',
 			'meta.profileAddUrlOrContent' => '프로필 링크 추가',
-			'meta.profileUrlOrContent' => ({required Object p}) => '${p} 설정 링크',
+			'meta.profileUrlOrContent' => ({required Object p}) => '${p} 프로필 링크',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[필수], 주의: 링크가 ${_root.meta.profileUrlOrContent(p: p)}가 아닌 경우(V2Ray 또는 Sing-box 등) 먼저 Clash 온라인 변환 도구를 사용하여 ${_root.meta.profileUrlOrContent(p: p)}로 변환하세요',
 			'meta.profileUrlOrContentCannotEmpty' => '프로필 링크는 비워둘 수 없습니다',
 			'permission.camera' => '카메라',
@@ -885,14 +885,14 @@ extension on TranslationsKo {
 			'tun.stack' => '네트워크 스택',
 			'tun.inet4Address' => 'IPv4 주소 범위',
 			'tun.inet6Address' => 'IPv6 주소 범위',
-			'tun.dnsHijack' => 'DNS 하이제킹',
+			'tun.dnsHijack' => 'DNS 하이재킹',
 			'tun.strictRoute' => '엄격한 경로',
 			'tun.tunDefaultRoute' => '기본 경로',
 			'tun.icmpForward' => 'ICMP 전달',
 			'tun.allowBypass' => '앱이 VPN을 우회하도록 허용',
 			'tun.appendHttpProxy' => 'VPN에 HTTP 프록시 추가',
 			'tun.bypassHttpProxyDomain' => 'HTTP 프록시를 우회하도록 허용된 도메인',
-			'dns.listen' => '청취 연설',
+			'dns.listen' => '수신 대기 주소',
 			'dns.fakeIp' => 'fake-ip',
 			'dns.fallback' => '폴백(Fallback)',
 			'dns.preferH3' => 'DoH H3 우선',
@@ -920,13 +920,13 @@ extension on TranslationsKo {
 			'protocolSniffOverrideDestination' => '스니핑된 도메인 이름으로 연결 대상 주소 덮어쓰기',
 			'sendOrReceiveNotMatch' => ({required Object p}) => '[${p}]를 사용하십시오',
 			'targetConnectFailed' => ({required Object p}) => '[${p}] 연결 실패. 장치가 동일한 LAN에 있는지 확인하십시오',
-			'edgeRuntimeNotInstalled' => '현재 장치에 Edge WebView2 런타임이 설치되어 있지 않아 페이지를 표시할 수 없습니다. Edge WebView2 런타임(x64)을 다운로드하여 설치하고 앱을 다시 시작한 후 다시 시도하십시오。',
+			'edgeRuntimeNotInstalled' => '현재 장치에 Edge WebView2 런타임이 설치되어 있지 않아 페이지를 표시할 수 없습니다. Edge WebView2 런타임(x64)을 다운로드하여 설치하고 앱을 다시 시작한 후 다시 시도하십시오.',
 			'locales.en' => 'English',
 			'locales.zh-CN' => '简体中文',
 			'locales.zh-TW' => '繁體中文',
 			'locales.ja' => '日本語',
 			'locales.ko' => '한국어',
-			'locales.ar' => 'عربي',
+			'locales.ar' => 'العربية',
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',

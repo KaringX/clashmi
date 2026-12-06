@@ -55,7 +55,7 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$profilePatchMode$es profilePatchMode = _Translations$profilePatchMode$es._(_root);
 	@override late final _Translations$overwriteMode$es overwriteMode = _Translations$overwriteMode$es._(_root);
 	@override String get protocolSniff => 'Sniff de Protocolo';
-	@override String get protocolSniffOverrideDestination => 'El nombre de dominio Sniff sobrescribe la dirección de destino de la conexión';
+	@override String get protocolSniffOverrideDestination => 'El nombre de dominio detectado sobrescribe la dirección de destino de la conexión';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'Utilice [${p}]';
 	@override String targetConnectFailed({required Object p}) => 'Error al conectar con [${p}]. Asegúrese de que los dispositivos estén en la misma LAN';
 	@override String get edgeRuntimeNotInstalled => 'El dispositivo actual no ha instalado el motor de ejecución Edge WebView2, por lo que la página no se puede mostrar. Descargue e instale el motor de ejecución Edge WebView2 (x64), reinicie la App e inténtelo de nuevo.';
@@ -65,7 +65,7 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 		'zh-TW': '繁體中文',
 		'ja': '日本語',
 		'ko': '한국어',
-		'ar': 'عربي',
+		'ar': 'العربية',
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
@@ -108,7 +108,7 @@ class _Translations$PerAppAndroidScreen$es implements Translations$PerAppAndroid
 	// Translations
 	@override String get title => 'Proxy por Aplicación';
 	@override String get whiteListMode => 'Modo Lista Blanca';
-	@override String get whiteListModeTip => 'Cuando está habilitado: solo las aplicaciones marcadas son proxies; cuando no está habilitado: solo las aplicaciones no marcadas son proxies';
+	@override String get whiteListModeTip => 'Cuando está habilitado: solo las aplicaciones marcadas pasan por el proxy; cuando no está habilitado: solo las aplicaciones no marcadas pasan por el proxy';
 }
 
 // Path: UserAgreementScreen
@@ -181,7 +181,7 @@ class _Translations$loginScreen$es implements Translations$loginScreen$en {
 	@override String get unsupportedProvider => '${_root.loginScreen.provider} no compatible';
 	@override String get unsupportedProviderType => 'Tipo de ${_root.loginScreen.provider} no compatible';
 	@override String get unActivedProvider => 'La función de inicio de sesión no está activada';
-	@override String providerLoginSupportRequired({required Object p}) => 'Solicita el código/alias del proveedor a tu ${_root.loginScreen.provider}.\nPara la integración con ${_root.loginScreen.provider}, consulta: ${p}';
+	@override String providerLoginSupportRequired({required Object p}) => 'Solicite el código/alias a su ${_root.loginScreen.provider}.\nPara la integración de ${_root.loginScreen.provider}, consulte: ${p}';
 	@override String get providerDisclaimer => 'Aviso legal: ${_root.loginScreen.provider} es un servicio de terceros y no está relacionado con esta aplicación';
 }
 
@@ -211,7 +211,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get addSuccess => 'Añadido con éxito';
 	@override String addFailed({required Object p}) => 'Fallo al añadir: ${p}';
 	@override String get remove => 'Eliminar';
-	@override String get removeConfirm => '¿Está seguro de eliminar?';
+	@override String get removeConfirm => '¿Está seguro de que desea eliminar?';
 	@override String get edit => 'Editar';
 	@override String get view => 'Ver';
 	@override String get remark => 'Observación';
@@ -224,7 +224,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get paste => 'Pegar';
 	@override String get cut => 'Cortar';
 	@override String get save => 'Guardar';
-	@override String get ok => 'Vale';
+	@override String get ok => 'Aceptar';
 	@override String get cancel => 'Cancelar';
 	@override String get faq => 'Preguntas frecuentes';
 	@override String get doc => 'Documento';
@@ -254,7 +254,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get next => 'Siguiente';
 	@override String get done => 'Hecho';
 	@override String get apply => 'Aplicar';
-	@override String get refresh => 'Actualizar';
+	@override String get refresh => 'Refrescar';
 	@override String get retry => '¿Reintentar?';
 	@override String get update => 'Actualizar';
 	@override String get updateInterval => 'Intervalo de actualización';
@@ -268,8 +268,8 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get user => 'Usuario';
 	@override String get account => 'Cuenta';
 	@override String get password => 'Contraseña';
-	@override String get decryptPasswordAES => 'AES Descifrar Contraseña';
-	@override String get decryptPasswordAGE => 'AGE Descifrar Contraseña';
+	@override String get decryptPasswordAES => 'Contraseña de descifrado AES';
+	@override String get decryptPasswordAGE => 'Contraseña de descifrado AGE';
 	@override String get required => 'Requerido';
 	@override String get go => 'Continuar';
 	@override String get sudoPassword => 'contraseña sudo (requerida para el modo TUN)';
@@ -290,7 +290,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get overwriteTips => 'Perfil Original <- Sobrescritura Personalizada <- Sobrescritura de App';
 	@override String get noOverwrite => 'No sobrescribir';
 	@override String get overwriteSettings => 'Ajustes de Sobrescritura';
-	@override String get diversionTemplates => 'Plantilla de Diversión';
+	@override String get diversionTemplates => 'Plantilla de Enrutamiento';
 	@override String get ruleProviders => 'Proveedores de Reglas';
 	@override String get ruleTemplates => 'Plantillas de Reglas';
 	@override String get proxyGroupsTemplates => 'Plantilla de Grupo de Proxy';
@@ -299,20 +299,20 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String proxyNodeFailure({required Object p}) => 'Los siguientes nodos proxy han caducado y han sido eliminados automáticamente: ${p}';
 	@override String get externalController => 'Controlador Externo';
 	@override String get secret => 'Secreto';
-	@override String get tcpConcurrent => 'Apretón de manos TCP Concurrente';
+	@override String get tcpConcurrent => 'Handshake TCP Concurrente';
 	@override String get globalClientFingerprint => 'Huella Digital Global TLS';
 	@override String get allowLanAccess => 'Acceso de dispositivos LAN';
 	@override String get mixedPort => 'Puerto Proxy Mixto';
 	@override String get logLevel => 'Nivel de Registro';
 	@override String get findProcessMode => 'Modo de Búsqueda de Procesos';
 	@override String get tcpkeepAliveInterval => 'Intervalo Keep-alive TCP';
-	@override String get delayTestUrl => 'URL de Prueba de Retraso';
-	@override String get delayTestTimeout => 'Tiempo de Espera de Prueba de Retraso (ms)';
+	@override String get delayTestUrl => 'URL de Prueba de Latencia';
+	@override String get delayTestTimeout => 'Tiempo de Espera de Prueba de Latencia (ms)';
 	@override String get tun => 'TUN';
 	@override String get ntp => 'NTP';
 	@override String get tls => 'TLS';
 	@override String get geo => 'GEO';
-	@override String get geoDownloadByProxy => 'Descargando Geo RuleSet por proxy';
+	@override String get geoDownloadByProxy => 'Descargar Geo RuleSet mediante proxy';
 	@override String get geoRulesetTips => 'Geosite/Geoip se convertirán en el RuleSet correspondiente';
 	@override String get asnNotSupportInIosTips => 'Debido a las limitaciones de memoria del sistema iOS, las reglas IP-ASN y SRC-IP-ASN se ignorarán en iOS.';
 	@override String get sniffer => 'Sniffer';
@@ -330,7 +330,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get autoSetSystemProxy => 'Autoestablecer Proxy del Sistema al Conectar';
 	@override String get bypassSystemProxy => 'Nombres de dominio permitidos para omitir el proxy del sistema';
 	@override String get excludeFromRecent => 'Ocultar de [Tareas Recientes]';
-	@override String get wakeLock => 'Bloqueo de Despertar';
+	@override String get wakeLock => 'Bloqueo de Suspensión';
 	@override String get hideVpn => 'Ocultar Icono VPN';
 	@override String get hideVpnTips => 'Habilitar IPv6 causará que esta función falle';
 	@override String get hideDockIcon => 'Ocultar Icono del Dock';
@@ -363,7 +363,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get sendConfirm => '¿Confirmar envío?';
 	@override String get continueConnectConfirm => '¿Continuar conectando?';
 	@override String get termOfUse => 'Términos de Servicio';
-	@override String get privacyPolicy => 'Privacidad y Política';
+	@override String get privacyPolicy => 'Política de Privacidad';
 	@override String get log => 'Registro';
 	@override String get coreLog => 'Registro del Núcleo';
 	@override String get core => 'Núcleo';
@@ -374,14 +374,14 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get boardOnlineUrl => 'URL del Tablero en Línea';
 	@override String get boardLocalPort => 'Puerto del Tablero Local';
 	@override String get alwayOnVPN => 'Conexión permanente';
-	@override String get disableFontScaler => 'Deshabilitar escala de fuente (el reinicio surte efecto)';
+	@override String get disableFontScaler => 'Deshabilitar escala de fuente (surte efecto al reiniciar)';
 	@override String get autoOrientation => 'Girar con la pantalla';
-	@override String get restartTakesEffect => 'El reinicio surte efecto';
-	@override String get reconnectTakesEffect => 'La reconexión surte efecto';
+	@override String get restartTakesEffect => 'Surte efecto al reiniciar';
+	@override String get reconnectTakesEffect => 'Surte efecto al reconectar';
 	@override String get runtimeProfile => 'Perfil de Tiempo de Ejecución';
 	@override String get willCompleteAfterRebootInstall => 'Por favor, reinicie su dispositivo para completar la instalación de la extensión del sistema';
 	@override String get willCompleteAfterRebootUninstall => 'Por favor, reinicie su dispositivo para completar la desinstalación de la extensión del sistema';
-	@override String get requestNeedsUserApproval => '1. Por favor [Permitir] que Clash Mi instale extensiones del sistema en [Ajustes del Sistema]-[Privacidad y Seguridad]\n2. [Ajustes del Sistema]-[General]-[Extensiones de Ítems de Inicio]-[Extensión de Red] habilite [clashmiServiceSE]\nreconnecte después de completar';
+	@override String get requestNeedsUserApproval => '1. Por favor [Permitir] que Clash Mi instale extensiones del sistema en [Ajustes del Sistema]-[Privacidad y Seguridad]\n2. En [Ajustes del Sistema]-[General]-[Ítems de inicio y extensiones]-[Extensión de Red] habilite [clashmiServiceSE]\nReconecte después de completar';
 	@override String get FullDiskAccessPermissionRequired => 'Por favor, habilite el permiso clashmiServiceSE en [Ajustes del Sistema]-[Privacidad y Seguridad]-[Acceso Total al Disco] y vuelva a conectar.';
 	@override String get proxy => 'Proxy';
 	@override String get homeScreen => 'Pantalla de inicio';
@@ -405,7 +405,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get version => 'Versión';
 	@override String get notice => 'Aviso';
 	@override String get sort => 'Reordenar';
-	@override String get recommended => 'Recomendar';
+	@override String get recommended => 'Recomendado';
 	@override String innerError({required Object p}) => 'Error Interno: ${p}';
 	@override String get share => 'Compartir';
 	@override String get importFromClipboard => 'Importar desde el Portapapeles';
@@ -418,7 +418,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get settingApp => 'Ajustes de la App';
 	@override String get coreOverwrite => 'Sobrescritura del Núcleo';
 	@override String get iCloud => 'iCloud';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'Sincronización LAN';
 	@override String get lanSyncNotQuitTips => 'No salga de esta interfaz antes de que se complete la sincronización';
 	@override String get deviceNoSpace => 'No hay suficiente espacio en disco';
@@ -436,7 +436,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get addProfile => 'Añadir Perfil';
 	@override String get myProfiles => 'Mis Perfiles';
 	@override String get profileEdit => 'Editar Perfil';
-	@override String get profileNeedActive => 'Primero establece este perfil como perfil actual y luego inicia/reconecta';
+	@override String get profileNeedActive => 'Primero establezca este perfil como perfil actual y luego inicie/reconecte';
 	@override String get profileDownloadBackupChannel => 'Habilitar canal de descarga de respaldo';
 	@override String get profileDownloadBackupChannelTips => 'Canal de descarga por proxy proporcionado por Clash Mi (no se almacena ninguna información)';
 	@override String get profileEditReloadAfterProfileUpdate => 'Recargar tras actualización del Perfil';
@@ -445,7 +445,7 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get profileImport => 'Importar Archivo de Perfil';
 	@override String get profileAddUrlOrContent => 'Añadir Enlace de Perfil';
 	@override String profileUrlOrContent({required Object p}) => 'Enlace de Perfil ${p}';
-	@override String profileUrlOrContentHit({required Object p}) => '[Obligatorio]. Nota: Si tu enlace no es un ${_root.meta.profileUrlOrContent(p: p)} (por ejemplo, V2Ray o Sing-box), usa la herramienta de conversión en línea de Clash para convertirlo en un ${_root.meta.profileUrlOrContent(p: p)}';
+	@override String profileUrlOrContentHit({required Object p}) => '[Obligatorio]. Nota: Si su enlace no es un ${_root.meta.profileUrlOrContent(p: p)} (por ejemplo, V2Ray o Sing-box), use la herramienta de conversión en línea de Clash para convertirlo en un ${_root.meta.profileUrlOrContent(p: p)}';
 	@override String get profileUrlOrContentCannotEmpty => 'El enlace del perfil no puede estar vacío';
 }
 
@@ -491,7 +491,7 @@ class _Translations$tun$es implements Translations$tun$en {
 	@override String get strictRoute => 'Ruta Estricta';
 	@override String get tunDefaultRoute => 'Ruta predeterminada';
 	@override String get icmpForward => 'Reenvío ICMP';
-	@override String get allowBypass => 'Permitir aplicaciones para omitir VPN';
+	@override String get allowBypass => 'Permitir a las aplicaciones omitir la VPN';
 	@override String get appendHttpProxy => 'Anexar Proxy HTTP a VPN';
 	@override String get bypassHttpProxyDomain => 'Dominios permitidos para omitir el proxy HTTP';
 }
@@ -503,7 +503,7 @@ class _Translations$dns$es implements Translations$dns$en {
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
-	@override String get listen => 'Escuchar';
+	@override String get listen => 'Dirección de escucha';
 	@override String get fakeIp => 'fake-ip';
 	@override String get fallback => 'Fallback';
 	@override String get preferH3 => 'Preferir DoH H3';
@@ -511,13 +511,13 @@ class _Translations$dns$es implements Translations$dns$en {
 	@override String get useSystemHosts => 'Usar Hosts del Sistema';
 	@override String get enhancedMode => 'Modo Mejorado';
 	@override String get fakeIPFilterMode => 'Modo de Filtro ${_root.dns.fakeIp}';
-	@override String get fakeIPFilter => 'Filtro fake-ip';
+	@override String get fakeIPFilter => 'Filtro ${_root.dns.fakeIp}';
 	@override String get respectRules => 'Respetar Reglas';
 	@override String get nameServer => 'Servidor de Nombres';
-	@override String get defaultNameServer => '${_root.meta.byDefault} ${_root.dns.nameServer}';
-	@override String get proxyNameServer => '${_root.meta.proxy} ${_root.dns.nameServer}';
-	@override String get directNameServer => '${_root.meta.direct} ${_root.dns.nameServer}';
-	@override String get fallbackNameServer => '${_root.dns.fallback} ${_root.dns.nameServer}';
+	@override String get defaultNameServer => '${_root.dns.nameServer} por defecto';
+	@override String get proxyNameServer => '${_root.dns.nameServer} de ${_root.meta.proxy}';
+	@override String get directNameServer => '${_root.dns.nameServer} ${_root.meta.direct}';
+	@override String get fallbackNameServer => '${_root.dns.nameServer} ${_root.dns.fallback}';
 	@override String get fallbackGeoIp => '${_root.dns.fallback} GeoIp';
 	@override String get fallbackGeoIpCode => '${_root.dns.fallback} GeoIpCode';
 }
@@ -586,7 +586,7 @@ extension on TranslationsEs {
 			'LaunchFailedScreen.invalidInstallPath' => 'La ruta de instalación no es válida, por favor reinstálela en una ruta válida',
 			'PerAppAndroidScreen.title' => 'Proxy por Aplicación',
 			'PerAppAndroidScreen.whiteListMode' => 'Modo Lista Blanca',
-			'PerAppAndroidScreen.whiteListModeTip' => 'Cuando está habilitado: solo las aplicaciones marcadas son proxies; cuando no está habilitado: solo las aplicaciones no marcadas son proxies',
+			'PerAppAndroidScreen.whiteListModeTip' => 'Cuando está habilitado: solo las aplicaciones marcadas pasan por el proxy; cuando no está habilitado: solo las aplicaciones no marcadas pasan por el proxy',
 			'UserAgreementScreen.privacyFirst' => 'Su Privacidad es lo Primero',
 			'UserAgreementScreen.agreeAndContinue' => 'Aceptar y Continuar',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'La nueva versión [${p}] está lista',
@@ -623,7 +623,7 @@ extension on TranslationsEs {
 			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} no compatible',
 			'loginScreen.unsupportedProviderType' => 'Tipo de ${_root.loginScreen.provider} no compatible',
 			'loginScreen.unActivedProvider' => 'La función de inicio de sesión no está activada',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Solicita el código/alias del proveedor a tu ${_root.loginScreen.provider}.\nPara la integración con ${_root.loginScreen.provider}, consulta: ${p}',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Solicite el código/alias a su ${_root.loginScreen.provider}.\nPara la integración de ${_root.loginScreen.provider}, consulte: ${p}',
 			'loginScreen.providerDisclaimer' => 'Aviso legal: ${_root.loginScreen.provider} es un servicio de terceros y no está relacionado con esta aplicación',
 			'main.tray.menuOpen' => 'Abrir',
 			'main.tray.menuExit' => 'Salir',
@@ -636,7 +636,7 @@ extension on TranslationsEs {
 			'meta.addSuccess' => 'Añadido con éxito',
 			'meta.addFailed' => ({required Object p}) => 'Fallo al añadir: ${p}',
 			'meta.remove' => 'Eliminar',
-			'meta.removeConfirm' => '¿Está seguro de eliminar?',
+			'meta.removeConfirm' => '¿Está seguro de que desea eliminar?',
 			'meta.edit' => 'Editar',
 			'meta.view' => 'Ver',
 			'meta.remark' => 'Observación',
@@ -649,7 +649,7 @@ extension on TranslationsEs {
 			'meta.paste' => 'Pegar',
 			'meta.cut' => 'Cortar',
 			'meta.save' => 'Guardar',
-			'meta.ok' => 'Vale',
+			'meta.ok' => 'Aceptar',
 			'meta.cancel' => 'Cancelar',
 			'meta.faq' => 'Preguntas frecuentes',
 			'meta.doc' => 'Documento',
@@ -679,7 +679,7 @@ extension on TranslationsEs {
 			'meta.next' => 'Siguiente',
 			'meta.done' => 'Hecho',
 			'meta.apply' => 'Aplicar',
-			'meta.refresh' => 'Actualizar',
+			'meta.refresh' => 'Refrescar',
 			'meta.retry' => '¿Reintentar?',
 			'meta.update' => 'Actualizar',
 			'meta.updateInterval' => 'Intervalo de actualización',
@@ -693,8 +693,8 @@ extension on TranslationsEs {
 			'meta.user' => 'Usuario',
 			'meta.account' => 'Cuenta',
 			'meta.password' => 'Contraseña',
-			'meta.decryptPasswordAES' => 'AES Descifrar Contraseña',
-			'meta.decryptPasswordAGE' => 'AGE Descifrar Contraseña',
+			'meta.decryptPasswordAES' => 'Contraseña de descifrado AES',
+			'meta.decryptPasswordAGE' => 'Contraseña de descifrado AGE',
 			'meta.required' => 'Requerido',
 			'meta.go' => 'Continuar',
 			'meta.sudoPassword' => 'contraseña sudo (requerida para el modo TUN)',
@@ -715,7 +715,7 @@ extension on TranslationsEs {
 			'meta.overwriteTips' => 'Perfil Original <- Sobrescritura Personalizada <- Sobrescritura de App',
 			'meta.noOverwrite' => 'No sobrescribir',
 			'meta.overwriteSettings' => 'Ajustes de Sobrescritura',
-			'meta.diversionTemplates' => 'Plantilla de Diversión',
+			'meta.diversionTemplates' => 'Plantilla de Enrutamiento',
 			'meta.ruleProviders' => 'Proveedores de Reglas',
 			'meta.ruleTemplates' => 'Plantillas de Reglas',
 			'meta.proxyGroupsTemplates' => 'Plantilla de Grupo de Proxy',
@@ -724,20 +724,20 @@ extension on TranslationsEs {
 			'meta.proxyNodeFailure' => ({required Object p}) => 'Los siguientes nodos proxy han caducado y han sido eliminados automáticamente: ${p}',
 			'meta.externalController' => 'Controlador Externo',
 			'meta.secret' => 'Secreto',
-			'meta.tcpConcurrent' => 'Apretón de manos TCP Concurrente',
+			'meta.tcpConcurrent' => 'Handshake TCP Concurrente',
 			'meta.globalClientFingerprint' => 'Huella Digital Global TLS',
 			'meta.allowLanAccess' => 'Acceso de dispositivos LAN',
 			'meta.mixedPort' => 'Puerto Proxy Mixto',
 			'meta.logLevel' => 'Nivel de Registro',
 			'meta.findProcessMode' => 'Modo de Búsqueda de Procesos',
 			'meta.tcpkeepAliveInterval' => 'Intervalo Keep-alive TCP',
-			'meta.delayTestUrl' => 'URL de Prueba de Retraso',
-			'meta.delayTestTimeout' => 'Tiempo de Espera de Prueba de Retraso (ms)',
+			'meta.delayTestUrl' => 'URL de Prueba de Latencia',
+			'meta.delayTestTimeout' => 'Tiempo de Espera de Prueba de Latencia (ms)',
 			'meta.tun' => 'TUN',
 			'meta.ntp' => 'NTP',
 			'meta.tls' => 'TLS',
 			'meta.geo' => 'GEO',
-			'meta.geoDownloadByProxy' => 'Descargando Geo RuleSet por proxy',
+			'meta.geoDownloadByProxy' => 'Descargar Geo RuleSet mediante proxy',
 			'meta.geoRulesetTips' => 'Geosite/Geoip se convertirán en el RuleSet correspondiente',
 			'meta.asnNotSupportInIosTips' => 'Debido a las limitaciones de memoria del sistema iOS, las reglas IP-ASN y SRC-IP-ASN se ignorarán en iOS.',
 			'meta.sniffer' => 'Sniffer',
@@ -755,7 +755,7 @@ extension on TranslationsEs {
 			'meta.autoSetSystemProxy' => 'Autoestablecer Proxy del Sistema al Conectar',
 			'meta.bypassSystemProxy' => 'Nombres de dominio permitidos para omitir el proxy del sistema',
 			'meta.excludeFromRecent' => 'Ocultar de [Tareas Recientes]',
-			'meta.wakeLock' => 'Bloqueo de Despertar',
+			'meta.wakeLock' => 'Bloqueo de Suspensión',
 			'meta.hideVpn' => 'Ocultar Icono VPN',
 			'meta.hideVpnTips' => 'Habilitar IPv6 causará que esta función falle',
 			'meta.hideDockIcon' => 'Ocultar Icono del Dock',
@@ -788,7 +788,7 @@ extension on TranslationsEs {
 			'meta.sendConfirm' => '¿Confirmar envío?',
 			'meta.continueConnectConfirm' => '¿Continuar conectando?',
 			'meta.termOfUse' => 'Términos de Servicio',
-			'meta.privacyPolicy' => 'Privacidad y Política',
+			'meta.privacyPolicy' => 'Política de Privacidad',
 			'meta.log' => 'Registro',
 			'meta.coreLog' => 'Registro del Núcleo',
 			'meta.core' => 'Núcleo',
@@ -799,14 +799,14 @@ extension on TranslationsEs {
 			'meta.boardOnlineUrl' => 'URL del Tablero en Línea',
 			'meta.boardLocalPort' => 'Puerto del Tablero Local',
 			'meta.alwayOnVPN' => 'Conexión permanente',
-			'meta.disableFontScaler' => 'Deshabilitar escala de fuente (el reinicio surte efecto)',
+			'meta.disableFontScaler' => 'Deshabilitar escala de fuente (surte efecto al reiniciar)',
 			'meta.autoOrientation' => 'Girar con la pantalla',
-			'meta.restartTakesEffect' => 'El reinicio surte efecto',
-			'meta.reconnectTakesEffect' => 'La reconexión surte efecto',
+			'meta.restartTakesEffect' => 'Surte efecto al reiniciar',
+			'meta.reconnectTakesEffect' => 'Surte efecto al reconectar',
 			'meta.runtimeProfile' => 'Perfil de Tiempo de Ejecución',
 			'meta.willCompleteAfterRebootInstall' => 'Por favor, reinicie su dispositivo para completar la instalación de la extensión del sistema',
 			'meta.willCompleteAfterRebootUninstall' => 'Por favor, reinicie su dispositivo para completar la desinstalación de la extensión del sistema',
-			'meta.requestNeedsUserApproval' => '1. Por favor [Permitir] que Clash Mi instale extensiones del sistema en [Ajustes del Sistema]-[Privacidad y Seguridad]\n2. [Ajustes del Sistema]-[General]-[Extensiones de Ítems de Inicio]-[Extensión de Red] habilite [clashmiServiceSE]\nreconnecte después de completar',
+			'meta.requestNeedsUserApproval' => '1. Por favor [Permitir] que Clash Mi instale extensiones del sistema en [Ajustes del Sistema]-[Privacidad y Seguridad]\n2. En [Ajustes del Sistema]-[General]-[Ítems de inicio y extensiones]-[Extensión de Red] habilite [clashmiServiceSE]\nReconecte después de completar',
 			'meta.FullDiskAccessPermissionRequired' => 'Por favor, habilite el permiso clashmiServiceSE en [Ajustes del Sistema]-[Privacidad y Seguridad]-[Acceso Total al Disco] y vuelva a conectar.',
 			'meta.proxy' => 'Proxy',
 			'meta.homeScreen' => 'Pantalla de inicio',
@@ -830,7 +830,7 @@ extension on TranslationsEs {
 			'meta.version' => 'Versión',
 			'meta.notice' => 'Aviso',
 			'meta.sort' => 'Reordenar',
-			'meta.recommended' => 'Recomendar',
+			'meta.recommended' => 'Recomendado',
 			'meta.innerError' => ({required Object p}) => 'Error Interno: ${p}',
 			'meta.share' => 'Compartir',
 			'meta.importFromClipboard' => 'Importar desde el Portapapeles',
@@ -843,7 +843,7 @@ extension on TranslationsEs {
 			'meta.settingApp' => 'Ajustes de la App',
 			'meta.coreOverwrite' => 'Sobrescritura del Núcleo',
 			'meta.iCloud' => 'iCloud',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'Sincronización LAN',
 			'meta.lanSyncNotQuitTips' => 'No salga de esta interfaz antes de que se complete la sincronización',
 			'meta.deviceNoSpace' => 'No hay suficiente espacio en disco',
@@ -861,7 +861,7 @@ extension on TranslationsEs {
 			'meta.addProfile' => 'Añadir Perfil',
 			'meta.myProfiles' => 'Mis Perfiles',
 			'meta.profileEdit' => 'Editar Perfil',
-			'meta.profileNeedActive' => 'Primero establece este perfil como perfil actual y luego inicia/reconecta',
+			'meta.profileNeedActive' => 'Primero establezca este perfil como perfil actual y luego inicie/reconecte',
 			'meta.profileDownloadBackupChannel' => 'Habilitar canal de descarga de respaldo',
 			'meta.profileDownloadBackupChannelTips' => 'Canal de descarga por proxy proporcionado por Clash Mi (no se almacena ninguna información)',
 			'meta.profileEditReloadAfterProfileUpdate' => 'Recargar tras actualización del Perfil',
@@ -870,7 +870,7 @@ extension on TranslationsEs {
 			'meta.profileImport' => 'Importar Archivo de Perfil',
 			'meta.profileAddUrlOrContent' => 'Añadir Enlace de Perfil',
 			'meta.profileUrlOrContent' => ({required Object p}) => 'Enlace de Perfil ${p}',
-			'meta.profileUrlOrContentHit' => ({required Object p}) => '[Obligatorio]. Nota: Si tu enlace no es un ${_root.meta.profileUrlOrContent(p: p)} (por ejemplo, V2Ray o Sing-box), usa la herramienta de conversión en línea de Clash para convertirlo en un ${_root.meta.profileUrlOrContent(p: p)}',
+			'meta.profileUrlOrContentHit' => ({required Object p}) => '[Obligatorio]. Nota: Si su enlace no es un ${_root.meta.profileUrlOrContent(p: p)} (por ejemplo, V2Ray o Sing-box), use la herramienta de conversión en línea de Clash para convertirlo en un ${_root.meta.profileUrlOrContent(p: p)}',
 			'meta.profileUrlOrContentCannotEmpty' => 'El enlace del perfil no puede estar vacío',
 			'permission.camera' => 'Cámara',
 			'permission.screen' => 'Grabación de Pantalla',
@@ -889,10 +889,10 @@ extension on TranslationsEs {
 			'tun.strictRoute' => 'Ruta Estricta',
 			'tun.tunDefaultRoute' => 'Ruta predeterminada',
 			'tun.icmpForward' => 'Reenvío ICMP',
-			'tun.allowBypass' => 'Permitir aplicaciones para omitir VPN',
+			'tun.allowBypass' => 'Permitir a las aplicaciones omitir la VPN',
 			'tun.appendHttpProxy' => 'Anexar Proxy HTTP a VPN',
 			'tun.bypassHttpProxyDomain' => 'Dominios permitidos para omitir el proxy HTTP',
-			'dns.listen' => 'Escuchar',
+			'dns.listen' => 'Dirección de escucha',
 			'dns.fakeIp' => 'fake-ip',
 			'dns.fallback' => 'Fallback',
 			'dns.preferH3' => 'Preferir DoH H3',
@@ -900,13 +900,13 @@ extension on TranslationsEs {
 			'dns.useSystemHosts' => 'Usar Hosts del Sistema',
 			'dns.enhancedMode' => 'Modo Mejorado',
 			'dns.fakeIPFilterMode' => 'Modo de Filtro ${_root.dns.fakeIp}',
-			'dns.fakeIPFilter' => 'Filtro fake-ip',
+			'dns.fakeIPFilter' => 'Filtro ${_root.dns.fakeIp}',
 			'dns.respectRules' => 'Respetar Reglas',
 			'dns.nameServer' => 'Servidor de Nombres',
-			'dns.defaultNameServer' => '${_root.meta.byDefault} ${_root.dns.nameServer}',
-			'dns.proxyNameServer' => '${_root.meta.proxy} ${_root.dns.nameServer}',
-			'dns.directNameServer' => '${_root.meta.direct} ${_root.dns.nameServer}',
-			'dns.fallbackNameServer' => '${_root.dns.fallback} ${_root.dns.nameServer}',
+			'dns.defaultNameServer' => '${_root.dns.nameServer} por defecto',
+			'dns.proxyNameServer' => '${_root.dns.nameServer} de ${_root.meta.proxy}',
+			'dns.directNameServer' => '${_root.dns.nameServer} ${_root.meta.direct}',
+			'dns.fallbackNameServer' => '${_root.dns.nameServer} ${_root.dns.fallback}',
 			'dns.fallbackGeoIp' => '${_root.dns.fallback} GeoIp',
 			'dns.fallbackGeoIpCode' => '${_root.dns.fallback} GeoIpCode',
 			'sniffer.overrideDest' => 'Sobrescribir',
@@ -917,7 +917,7 @@ extension on TranslationsEs {
 			'overwriteMode.noOverwrite' => 'No sobrescribir',
 			'overwriteMode.overwriteAppendToHead' => 'Sobrescribir - insertar al principio',
 			'protocolSniff' => 'Sniff de Protocolo',
-			'protocolSniffOverrideDestination' => 'El nombre de dominio Sniff sobrescribe la dirección de destino de la conexión',
+			'protocolSniffOverrideDestination' => 'El nombre de dominio detectado sobrescribe la dirección de destino de la conexión',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'Utilice [${p}]',
 			'targetConnectFailed' => ({required Object p}) => 'Error al conectar con [${p}]. Asegúrese de que los dispositivos estén en la misma LAN',
 			'edgeRuntimeNotInstalled' => 'El dispositivo actual no ha instalado el motor de ejecución Edge WebView2, por lo que la página no se puede mostrar. Descargue e instale el motor de ejecución Edge WebView2 (x64), reinicie la App e inténtelo de nuevo.',
@@ -926,7 +926,7 @@ extension on TranslationsEs {
 			'locales.zh-TW' => '繁體中文',
 			'locales.ja' => '日本語',
 			'locales.ko' => '한국어',
-			'locales.ar' => 'عربي',
+			'locales.ar' => 'العربية',
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',
