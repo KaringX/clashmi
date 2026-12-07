@@ -806,6 +806,23 @@ class ProfilePatchManager {
     return filePath;
   }
 
+  static void fixMapKey(dynamic value) {
+    if (value is Map) {
+      Map toReplace = {};
+      value.forEach((k, v) {
+        if (k is String) {
+          if (k.startsWith('*')) {
+            toReplace[k] = v;
+          }
+        }
+      });
+      toReplace.forEach((k, v) {
+        value.remove(k);
+        value["'$k'"] = v;
+      });
+    }
+  }
+
   static Future<String> getProfilePatchScriptPath(
     String corePath,
     String id,
@@ -875,6 +892,13 @@ class ProfilePatchManager {
       if (res.rawResult is String) {
         value = res.rawResult;
       } else if (res.rawResult is Map) {
+        res.rawResult.forEach((key, value) {
+          if (["dns", "host"].contains(key) && value is Map) {
+            value.forEach((k, v) {
+              fixMapKey(v);
+            });
+          }
+        });
         value = YamlWriter(allowUnquotedStrings: true).write(res.rawResult);
       } else if (res.rawResult is ffi.Pointer) {
         final data = flutterJs.convertValue<Map<String, dynamic>>(res);
