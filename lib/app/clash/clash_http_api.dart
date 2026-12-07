@@ -605,6 +605,26 @@ class ClashHttpApi {
     return result.error;
   }
 
+  static Future<ReturnResultError?> setConfigsTunEnable(bool enable) async {
+    String secret = getSecret?.call() ?? "";
+    Map<String, String> headers = getHeaders(secret);
+
+    var body = JsonEncoder().convert({
+      "tun": {"enable": enable},
+    });
+    var result = await HttpUtils.httpPatchRequest(
+      "$host:${getControlPort?.call()}/configs",
+      null,
+      headers,
+      body,
+      const Duration(seconds: 2),
+      null,
+      null,
+    );
+
+    return result.error;
+  }
+
   static String convertTrafficToStringDouble(num? value, {num kb = 1024}) {
     if (value == null || value < 0) {
       return "";
