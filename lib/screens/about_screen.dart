@@ -58,7 +58,7 @@ class AboutScreenState extends LasyRenderingState<AboutScreen> {
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    Flexible(
+                    Expanded(
                       child: Text(
                         tcontext.meta.about,
                         textAlign: TextAlign.center,

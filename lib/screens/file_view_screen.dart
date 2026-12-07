@@ -93,7 +93,7 @@ class _FileViewScreenState extends State<FileViewScreen> {
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  Flexible(
+                  Expanded(
                     child: Text(
                       widget.title,
                       textAlign: TextAlign.center,

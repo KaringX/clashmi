@@ -68,7 +68,7 @@ class _RuleTemplatesAddOrEditScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    Flexible(
+                    Expanded(
                       child: Text(
                         tcontext.meta.rule,
                         textAlign: TextAlign.center,

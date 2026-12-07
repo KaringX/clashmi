@@ -80,7 +80,7 @@ class _LoginStepProviderScreenState extends State<LoginStepProviderScreen> {
                                 ),
                               ),
                             ),
-                      Flexible(
+                      Expanded(
                         child: Text(
                           tcontext.loginScreen.login,
                           textAlign: TextAlign.center,

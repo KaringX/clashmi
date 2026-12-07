@@ -104,7 +104,7 @@ class _AddProfilePatchByImportFromFileScreenState
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  Flexible(
+                  Expanded(
                     child: Text(
                       tcontext.meta.import,
                       textAlign: TextAlign.center,

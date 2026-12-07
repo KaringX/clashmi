@@ -110,7 +110,7 @@ class _AddProfileByScanQrcodeScanScreenState
             child: Icon(Icons.arrow_back_ios_outlined, size: 26),
           ),
         ),
-        Flexible(
+        Expanded(
           child: Text(
             tcontext.meta.qrcodeScan,
             textAlign: TextAlign.center,
@@ -215,7 +215,7 @@ class _AddProfileByScanQrcodeScanScreenState
           child: Icon(Icons.arrow_back_ios_outlined, size: 26),
         ),
       ),
-      Flexible(
+      Expanded(
         child: Text(
           tcontext.meta.qrcodeScan,
           textAlign: TextAlign.center,
@@ -251,16 +251,10 @@ class _AddProfileByScanQrcodeScanScreenState
   }
 
   Widget buildForMobile(BuildContext context) {
-    Size windowSize = MediaQuery.of(context).size;
-    return SizedBox(
-      width: windowSize.width,
+    return Expanded(
       child: Column(
         children: [
-          SizedBox(
-            width: windowSize.width,
-            height: windowSize.height * 0.7,
-            child: _buildQrView(context),
-          ),
+          Expanded(child: _buildQrView(context)),
           const SizedBox(height: 30),
           Text(_qrContent, maxLines: 5),
         ],
@@ -270,91 +264,71 @@ class _AddProfileByScanQrcodeScanScreenState
 
   Widget buildForMobileScanByImport(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
-    double size = windowSize.width < windowSize.height
-        ? windowSize.width
-        : windowSize.height;
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: 45.0,
-              child: ElevatedButton(
-                child: Text(tcontext.meta.qrcodeScanFromImage),
-                onPressed: () async {
-                  await onPressScanFromImageMobile();
-                },
+    return Expanded(
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: 45.0,
+                child: ElevatedButton(
+                  child: Text(tcontext.meta.qrcodeScanFromImage),
+                  onPressed: () async {
+                    await onPressScanFromImageMobile();
+                  },
+                ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        Flexible(
-          child: Container(
-            width: size * 0.7,
-            height: size * 0.7,
-            color: Colors.white,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-              child: _image,
-            ),
+            ],
           ),
-        ),
-        const SizedBox(height: 30),
-        Text(_qrContent, maxLines: 5),
-      ],
+          const SizedBox(height: 20),
+          Expanded(
+            child: Container(color: Colors.white, child: _image),
+          ),
+          const SizedBox(height: 30),
+          Text(_qrContent, maxLines: 5),
+        ],
+      ),
     );
   }
 
   Widget buildForPC(BuildContext context) {
     final tcontext = Translations.of(context);
-    Size windowSize = MediaQuery.of(context).size;
-    double size = windowSize.width < windowSize.height
-        ? windowSize.width
-        : windowSize.height;
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: 45.0,
-              child: ElevatedButton(
-                child: Text(tcontext.meta.screenshot),
-                onPressed: () async {
-                  await onPressScreenshot();
-                },
+    return Expanded(
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: 45.0,
+                child: ElevatedButton(
+                  child: Text(tcontext.meta.screenshot),
+                  onPressed: () async {
+                    await onPressScreenshot();
+                  },
+                ),
               ),
-            ),
-            const SizedBox(width: 20),
-            SizedBox(
-              height: 45.0,
-              child: ElevatedButton(
-                child: Text(tcontext.meta.qrcodeScanFromImage),
-                onPressed: () async {
-                  await onPressScanFromImagePC();
-                },
+              const SizedBox(width: 20),
+              SizedBox(
+                height: 45.0,
+                child: ElevatedButton(
+                  child: Text(tcontext.meta.qrcodeScanFromImage),
+                  onPressed: () async {
+                    await onPressScanFromImagePC();
+                  },
+                ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        Flexible(
-          child: Container(
-            width: size * 0.7,
-            height: size * 0.7,
-            color: Colors.white,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-              child: _image,
-            ),
+            ],
           ),
-        ),
-        const SizedBox(height: 20),
-        Text(_qrContent, maxLines: 5),
-      ],
+          const SizedBox(height: 20),
+          Expanded(
+            child: Container(color: Colors.white, child: _image),
+          ),
+          const SizedBox(height: 20),
+          Text(_qrContent, maxLines: 5),
+        ],
+      ),
     );
   }
 

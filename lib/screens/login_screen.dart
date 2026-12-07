@@ -140,7 +140,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                               ),
                             ),
-                      Flexible(
+                      Expanded(
                         child: Text(
                           tcontext.loginScreen.login,
                           textAlign: TextAlign.center,

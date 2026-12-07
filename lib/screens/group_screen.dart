@@ -94,7 +94,7 @@ class GroupScreenState extends LasyRenderingState<GroupScreen>
                               ),
                             ),
                           ),
-                    Flexible(
+                    Expanded(
                       child: Text(
                         widget.title,
                         textAlign: TextAlign.center,

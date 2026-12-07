@@ -131,7 +131,7 @@ class _AddProfileByUrlScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
-    
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -150,7 +150,7 @@ class _AddProfileByUrlScreenState
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  Flexible(
+                  Expanded(
                     child: Text(
                       tcontext.meta.profileAddUrlOrContent,
                       textAlign: TextAlign.center,

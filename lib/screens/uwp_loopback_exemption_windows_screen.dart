@@ -110,7 +110,7 @@ class _UWPLoopbackExemptionWindowsScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    Flexible(
+                    Expanded(
                       child: Text(
                         tcontext.meta.uwpExemption,
                         textAlign: TextAlign.center,
@@ -226,7 +226,7 @@ class _UWPLoopbackExemptionWindowsScreenState
                     ),
                   ),
                   const SizedBox(width: 5),
-                  Flexible(
+                  Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,

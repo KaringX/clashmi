@@ -90,7 +90,7 @@ class _StringSelectScreenState extends LasyRenderingState<StringSelectScreen> {
                           child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                         ),
                       ),
-                      Flexible(
+                      Expanded(
                         child: Text(
                           tcontext.meta.language,
                           textAlign: TextAlign.center,

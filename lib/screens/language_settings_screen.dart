@@ -119,7 +119,7 @@ class _LanguageSettingsScreenState
                                 ),
                               )
                             : const SizedBox(width: 50, height: 30),
-                        Flexible(
+                        Expanded(
                           child: Text(
                             tcontext.meta.language,
                             textAlign: TextAlign.center,

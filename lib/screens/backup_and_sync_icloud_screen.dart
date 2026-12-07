@@ -75,7 +75,7 @@ class _BackupAndSyncIcloudScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    Flexible(
+                    Expanded(
                       child: Text(
                         tcontext.meta.iCloud,
                         textAlign: TextAlign.center,
@@ -175,7 +175,7 @@ class _BackupAndSyncIcloudScreenState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Flexible(
+                  Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,

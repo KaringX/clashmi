@@ -109,7 +109,7 @@ class _LoginScreenState extends State<LoginStepAccountScreen> {
                                 ),
                               ),
                             ),
-                      Flexible(
+                      Expanded(
                         child: Text(
                           "${tcontext.loginScreen.login} - ${widget.provider.name}",
                           textAlign: TextAlign.center,

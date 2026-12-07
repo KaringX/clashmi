@@ -190,7 +190,7 @@ class _PerAppAndroidScreenState
                         child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                       ),
                     ),
-                    Flexible(
+                    Expanded(
                       child: Text(
                         tcontext.PerAppAndroidScreen.title,
                         textAlign: TextAlign.center,

@@ -91,7 +91,7 @@ class _ProfilesSettingsEditScreenState
                       child: Icon(Icons.arrow_back_ios_outlined, size: 26),
                     ),
                   ),
-                  Flexible(
+                  Expanded(
                     child: Text(
                       tcontext.meta.profileEdit,
                       textAlign: TextAlign.center,
