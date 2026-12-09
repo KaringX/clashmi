@@ -3,6 +3,27 @@
 #include <optional>
 
 #include "flutter/generated_plugin_registrant.h"
+#include <map>
+#include <mutex>
+
+#if defined(_WIN32)
+#define FLUTTERWINDOW_EXPORT extern "C" __declspec(dllexport)
+#else
+#define FLUTTERWINDOW_EXPORT extern "C"
+#endif
+
+namespace {
+using MessageCallback = void (*)(int, int, int);
+
+std::map<int, MessageCallback> message_callbacks;
+std::mutex message_callbacks_mutex;
+
+MessageCallback GetMessageCallback(int message) {
+  std::lock_guard<std::mutex> lock(message_callbacks_mutex);
+  const auto callback = message_callbacks.find(message);
+  return callback == message_callbacks.end() ? nullptr : callback->second;
+}
+}  // namespace
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
@@ -47,7 +68,8 @@ void FlutterWindow::OnDestroy() {
 }
 
 LRESULT
-FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
+FlutterWindow::MessageHandler(HWND hwnd,
+                              UINT const message,
                               WPARAM const wparam,
                               LPARAM const lparam) noexcept {
   // Give Flutter, including plugins, an opportunity to handle window messages.
@@ -66,5 +88,31 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
       break;
   }
 
+  if (const MessageCallback callback = GetMessageCallback(message)) {
+    callback(message, static_cast<int>(wparam), static_cast<int>(lparam));
+  }
+
   return Win32Window::MessageHandler(hwnd, message, wparam, lparam);
+}
+
+FLUTTERWINDOW_EXPORT void SetMessageEventCallback(int message,
+                                                  void (*callback)(int,
+                                                                   int,
+                                                                   int)) {
+  std::lock_guard<std::mutex> lock(message_callbacks_mutex);
+  if (callback) {
+    message_callbacks[message] = callback;
+  } else {
+    message_callbacks.erase(message);
+  }
+}
+
+FLUTTERWINDOW_EXPORT void CancelMessageEventCallback(int message) {
+  std::lock_guard<std::mutex> lock(message_callbacks_mutex);
+  message_callbacks.erase(message);
+}
+
+FLUTTERWINDOW_EXPORT void CancelAllMessageEventCallback() {
+  std::lock_guard<std::mutex> lock(message_callbacks_mutex);
+  message_callbacks.clear();
 }
