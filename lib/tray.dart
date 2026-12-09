@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:clashmi/app/clash/clash_config.dart';
+import 'package:clashmi/app/local_services/vpn_service.dart';
 import 'package:clashmi/app/modules/clash_setting_manager.dart';
 import 'package:clashmi/app/utils/app_utils.dart';
 import 'package:clashmi/app/utils/log.dart';
@@ -74,6 +75,7 @@ class TrayMenuConnected {
   Future<void> Function()? onDisconnect;
   Future<void> Function()? onOpen;
   Future<void> Function()? onExit;
+  MenuItem? _menuItemTUN;
   Menu? _menu;
 
   void init({
@@ -81,6 +83,7 @@ class TrayMenuConnected {
     Future<void> Function()? onOpen,
     Future<void> Function()? onExit,
     Future<void> Function()? onDisconnect,
+    Future<void> Function(bool)? onTUN,
   }) {
     this.onOpen = onOpen;
     this.onExit = onExit;
@@ -95,7 +98,12 @@ class TrayMenuConnected {
       t.meta.disconnect,
       MenuItemType.normal,
     )!;
-
+    if (Platform.isWindows && VPNService.isRunAsAdmin()) {
+      _menuItemTUN = MenuItem.createWithLabelAndType(
+        t.meta.tun,
+        MenuItemType.checkbox,
+      )!;
+    }
     final menuItemOpen = MenuItem.createWithLabelAndType(
       t.main.tray.menuOpen,
       MenuItemType.normal,
@@ -108,6 +116,20 @@ class TrayMenuConnected {
     menuItemDisconnect.addListener((event) async {
       if (event is MenuItemClickedEvent) {
         await onDisconnect?.call();
+      }
+    });
+
+    _menuItemTUN?.addListener((event) async {
+      if (event is MenuItemClickedEvent) {
+        final state = _menuItemTUN!.state == MenuItemState.checked
+            ? MenuItemState.unchecked
+            : MenuItemState.checked;
+        final err = await ClashSettingManager.setConfigsTunEnable(
+          state == MenuItemState.checked,
+        );
+        if (err == null) {
+          _menuItemTUN!.state = state;
+        }
       }
     });
 
@@ -125,6 +147,12 @@ class TrayMenuConnected {
     if (!openExitOnly) {
       _menu!.addItem(menuItemDisconnect);
       _menu!.addSeparator();
+
+      if (_menuItemTUN != null) {
+        _menu!.addItem(_menuItemTUN);
+        _menu!.addSeparator();
+      }
+
       final items = TrayMenuMode.getModeItem();
       for (var item in items) {
         _menu!.addItem(item);
@@ -142,6 +170,17 @@ class TrayMenuConnected {
 
   Menu? getMenu() {
     return _menu;
+  }
+
+  void updateMenu(bool enableItem) async {
+    if (_menuItemTUN == null) {
+      return;
+    }
+    final enable = await ClashSettingManager.getConfigsTunEnable();
+    _menuItemTUN!.isEnabled = enableItem;
+    _menuItemTUN!.state = enable
+        ? MenuItemState.checked
+        : MenuItemState.unchecked;
   }
 }
 
@@ -223,8 +262,8 @@ class TrayMenuDisconnected {
 
 class Tray {
   TrayIcon? _trayIcon;
-  TrayMenuConnected trayConnected = TrayMenuConnected();
-  TrayMenuDisconnected trayDisconnected = TrayMenuDisconnected();
+  final TrayMenuConnected _trayConnected = TrayMenuConnected();
+  final TrayMenuDisconnected _trayDisconnected = TrayMenuDisconnected();
   bool _isConnected = false;
 
   void init({
@@ -261,7 +300,7 @@ class Tray {
       Log.e("Tray Icon initialization exception: $e");
     }
 
-    trayConnected.init(
+    _trayConnected.init(
       openExitOnly: openExitOnly,
       onOpen: onOpen,
       onExit: onExit,
@@ -269,7 +308,7 @@ class Tray {
         VpnActionHandler.vpnDisconnect?.call("menu", false);
       },
     );
-    trayDisconnected.init(
+    _trayDisconnected.init(
       openExitOnly: openExitOnly,
       onOpen: onOpen,
       onExit: onExit,
@@ -285,13 +324,14 @@ class Tray {
   }
 
   void dispose() {
-    trayConnected.uninit();
-    trayDisconnected.uninit();
+    _trayConnected.uninit();
+    _trayDisconnected.uninit();
   }
 
   void _updateContextMenu() {
+    _trayConnected.updateMenu(_isConnected);
     _trayIcon?.setContextMenu(
-      _isConnected ? trayConnected.getMenu() : trayDisconnected.getMenu(),
+      _isConnected ? _trayConnected.getMenu() : _trayDisconnected.getMenu(),
     );
   }
 

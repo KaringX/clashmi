@@ -697,6 +697,33 @@ class ClashSettingManager {
     return ClashConfigsMode.rule;
   }
 
+  static Future<ReturnResultError?> setConfigsTunEnable(bool mode) async {
+    if (_setting.Tun?.OverWrite == true) {
+      _setting.Tun?.Enable = mode;
+      await save();
+    }
+    bool run = await VPNService.getStarted();
+    if (!run) {
+      return null;
+    }
+    return await ClashHttpApi.setConfigsTunEnable(mode);
+  }
+
+  static Future<bool> getConfigsTunEnable() async {
+    if (_setting.Tun?.OverWrite == true) {
+      return _setting.Tun?.Enable == true;
+    }
+    bool run = await VPNService.getStarted();
+    if (!run) {
+      return false;
+    }
+    final result = await ClashHttpApi.getConfigs();
+    if (result.error != null) {
+      return false;
+    }
+    return result.data!.tun.enable;
+  }
+
   static RawConfig getConfig() {
     return _setting;
   }

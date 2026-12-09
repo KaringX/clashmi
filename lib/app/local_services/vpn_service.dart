@@ -43,8 +43,12 @@ class VPNService {
     void Function(FlutterVpnServiceState state, Map<String, String> params)
   >
   onEventStateChanged = [];
+  static Future<void> preInit() async {
+    await _initABI();
+    _runAsAdmin = await FlutterVpnService.isRunAsAdmin();
+  }
 
-  static Future<void> initABI() async {
+  static Future<void> _initABI() async {
     if (Platform.isAndroid) {
       String abisAll = await FlutterVpnService.getABIs();
       _abis = abisAll.replaceAll("[", "").replaceAll("]", "").split(",");
@@ -54,7 +58,6 @@ class VPNService {
   static Future<void> init() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     if (Platform.isWindows) {
-      _runAsAdmin = await FlutterVpnService.isRunAsAdmin();
       if (_runAsAdmin) {
         FlutterVpnService.firewallAddApp(
           Platform.resolvedExecutable,
