@@ -519,9 +519,11 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
                                                 webViewEnvironment:
                                                     InAppWebViewScreen
                                                         ._webViewEnvironment,
-                                                initialUrlRequest:
-                                                    initialUrlRequest,
-
+                                                initialUrlRequest: URLRequest(
+                                                  url: WebUri(widget.url),
+                                                  headers: widget.headers,
+                                                ),
+                                                // initialUrlRequest:
                                                 // URLRequest(url: WebUri(Uri.base.toString().replaceFirst("/#/", "/") + 'page.html')),
                                                 // initialFile: "assets/index.html",
                                                 initialUserScripts:

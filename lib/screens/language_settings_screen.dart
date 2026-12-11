@@ -227,45 +227,32 @@ class _LanguageSettingsScreenState
   }
 
   Widget createWidget(dynamic current) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 2),
-      child: Material(
+    return Material(
         color: LocaleSettings.currentLocale == current
             ? ThemeDefine.kColorBlue
             : null,
-        borderRadius: ThemeDefine.kBorderRadius,
-        child: InkWell(
-          onTap: () {
-            onTapItem(current);
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            width: double.infinity,
-            height: ThemeConfig.kListItemHeight2,
-            child: Row(
-              children: [
-                Row(
-                  children: [
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Text(
-                              t.locales[current.languageTag]!,
-                              style: TextStyle(
-                                fontSize: ThemeConfig.kFontSizeGroupItem,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
+      borderRadius: ThemeDefine.kBorderRadius,
+      child: InkWell(
+        onTap: () {
+          onTapItem(current);
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          width: double.infinity,
+          height: ThemeConfig.kListItemHeight2,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    t.locales[current.languageTag]!,
+                    style: TextStyle(fontSize: ThemeConfig.kFontSizeGroupItem),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
       ),

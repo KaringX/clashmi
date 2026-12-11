@@ -49,6 +49,10 @@ class DialogUtils {
     if (!context.mounted) {
       return;
     }
+    if (text.contains("Null check operator")) {
+      StackTrace currentStack = StackTrace.current;
+      text = "$text\n\n$currentStack";
+    }
     double width = 60;
     if (showCopy) {
       width = 20;
