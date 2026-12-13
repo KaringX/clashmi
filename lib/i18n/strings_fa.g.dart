@@ -44,6 +44,7 @@ class TranslationsFa with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$UserAgreementScreen$fa UserAgreementScreen = _Translations$UserAgreementScreen$fa._(_root);
 	@override late final _Translations$NetCheckScreen$fa NetCheckScreen = _Translations$NetCheckScreen$fa._(_root);
 	@override late final _Translations$VersionUpdateScreen$fa VersionUpdateScreen = _Translations$VersionUpdateScreen$fa._(_root);
+	@override late final _Translations$InAppWebViewScreen$fa InAppWebViewScreen = _Translations$InAppWebViewScreen$fa._(_root);
 	@override late final _Translations$loginScreen$fa loginScreen = _Translations$loginScreen$fa._(_root);
 	@override late final _Translations$main$fa main = _Translations$main$fa._(_root);
 	@override late final _Translations$meta$fa meta = _Translations$meta$fa._(_root);
@@ -97,6 +98,8 @@ class _Translations$LaunchFailedScreen$fa implements Translations$LaunchFailedSc
 	@override String get invalidVersion => 'اجرای برنامه ناموفق بود [نسخه نامعتبر]، لطفاً برنامه را دوباره نصب کنید';
 	@override String get systemVersionLow => 'اجرای برنامه ناموفق بود [نسخه سیستم بسیار پایین است]';
 	@override String get invalidInstallPath => 'مسیر نصب نامعتبر است، لطفاً برنامه را در مسیری معتبر دوباره نصب کنید';
+	@override String systemVersionLowDesc({required Object current, required Object minimum}) => 'فعلی: ${current}\nحداقل مورد نیاز: ${minimum}';
+	@override String get exception => 'خطای استثنا';
 }
 
 // Path: PerAppAndroidScreen
@@ -143,6 +146,9 @@ class _Translations$NetCheckScreen$fa implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (از طریق پروکسی، پورت: ${p})';
 	@override String get tunNotEnabled => 'TUN فعال نیست';
 	@override String get routeTableSection => '4. جدول مسیریابی';
+	@override String get empty => '<خالی>';
+	@override String httpStatus({required Object p}) => 'وضعیت HTTP: ${p}';
+	@override String os({required Object p}) => 'سیستم‌عامل: ${p}';
 }
 
 // Path: VersionUpdateScreen
@@ -155,6 +161,19 @@ class _Translations$VersionUpdateScreen$fa implements Translations$VersionUpdate
 	@override String versionReady({required Object p}) => 'نسخه جدید [${p}] آماده است';
 	@override String get update => 'راه‌اندازی مجدد برای به‌روزرسانی';
 	@override String get cancel => 'الان‌ نه';
+	@override String installFailed({required Object p, required Object code}) => 'نصب ${p} ناموفق بود (کد خروج: ${code})';
+}
+
+// Path: InAppWebViewScreen
+class _Translations$InAppWebViewScreen$fa implements Translations$InAppWebViewScreen$en {
+	_Translations$InAppWebViewScreen$fa._(this._root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'نسخه Android خیلی پایین است، حداقل نسخه مورد نیاز: >= 8.0';
+	@override String get linuxNotSupported => 'پلتفرم Linux پشتیبانی نمی‌شود';
+	@override String get notInitialized => 'WebView درون‌برنامه‌ای مقداردهی اولیه نشده است';
 }
 
 // Path: loginScreen
@@ -183,6 +202,8 @@ class _Translations$loginScreen$fa implements Translations$loginScreen$en {
 	@override String get unActivedProvider => 'قابلیت ورود فعال نشده است';
 	@override String providerLoginSupportRequired({required Object p}) => 'لطفاً کد/نام مستعار ارائه‌دهنده را از ${_root.loginScreen.provider} دریافت کنید.\nبرای راهنمای اتصال ${_root.loginScreen.provider} به این لینک مراجعه کنید: ${p}';
 	@override String get providerDisclaimer => 'سلب مسئولیت: ${_root.loginScreen.provider} یک سرویس شخص ثالث است و ارتباطی با این برنامه ندارد';
+	@override String get linuxWebLoginNotSupported => 'پلتفرم‌های Linux در حال حاضر از ورود از طریق وب پشتیبانی نمی‌کنند';
+	@override String get createSessionFailed => 'ایجاد نشست ناموفق بود، لطفاً ارائه‌دهنده یا حساب را بررسی کنید';
 }
 
 // Path: main
@@ -447,6 +468,35 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String profileUrlOrContent({required Object p}) => 'پیوند پیکربندی ${p}';
 	@override String profileUrlOrContentHit({required Object p}) => '[الزامی]، توجه: اگر پیوند شما ${_root.meta.profileUrlOrContent(p: p)} نیست (برای نمونه V2Ray یا Sing-box)، ابتدا از ابزار تبدیل آنلاین Clash استفاده کنید تا آن را به ${_root.meta.profileUrlOrContent(p: p)} تبدیل کنید';
 	@override String get profileUrlOrContentCannotEmpty => 'لینک پروفایل نمی‌تواند خالی باشد';
+	@override String cannotBeEmpty({required Object p}) => '${p} نمی‌تواند خالی باشد';
+	@override String alreadyExists({required Object p}) => '${p} از قبل وجود دارد';
+	@override String get unknownError => 'خطای ناشناخته';
+	@override String get devMode => 'حالت توسعه‌دهنده';
+	@override String get icon => 'آیکون';
+	@override String get format => 'قالب';
+	@override String get behavior => 'رفتار';
+	@override String get unifiedDelay => 'تأخیر یکپارچه';
+	@override String get pprofAddress => 'آدرس Pprof';
+	@override String get qrcodeControllerNotInitialized => 'اسکنر کد QR مقداردهی اولیه نشده است';
+	@override String get lanSyncPortFailed => 'دریافت پورت در دسترس برای همگام‌سازی شبکه محلی ناموفق بود';
+	@override String loadFileFailed({required Object p, required Object error}) => 'بارگذاری ${p} ناموفق بود: ${error}';
+	@override String get geoRuleSet => 'مجموعه قوانین Geo';
+	@override String get usernamePasswordHint => 'نام کاربری:رمز عبور';
+	@override String get currentProfileEmpty => 'پروفایل فعلی خالی است';
+	@override String get serviceStartTimeout => 'مهلت راه‌اندازی سرویس به پایان رسید';
+	@override String get serviceRestartTimeout => 'مهلت راه‌اندازی مجدد سرویس به پایان رسید';
+	@override String get invalidFormatHtml => 'قالب نامعتبر: HTML';
+	@override String get invalidClashYaml => 'فایل Clash YAML نامعتبر است: proxies یا proxy-providers یافت نشد';
+	@override String get hwidRequired => 'سرور محدودیت دستگاه HWID را فعال کرده است؛ لطفاً "X-HWID" را فعال کرده و دوباره تلاش کنید.';
+	@override String get hwidLimitReached => 'به محدودیت X-HWID رسیده‌اید.';
+	@override String get hwidMaxDevicesReached => 'به حداکثر تعداد دستگاه‌های مجاز برای X-HWID رسیده‌اید.';
+	@override String get profileEncryptedNoPassword => 'پروفایل رمزگذاری شده است، اما رمز عبوری وارد نشده است';
+	@override String get profileDecryptFailed => 'رمزگشایی پروفایل ناموفق بود';
+	@override String get backupZipEmpty => 'فایل فشرده پشتیبان خالی است';
+	@override String get backupZipIncompatible => 'فایل فشرده پشتیبان سازگار نیست';
+	@override String unsupportedScheme({required Object p}) => 'طرحواره پشتیبانی‌نشده: ${p}';
+	@override String get addProfileRequestExists => 'یک درخواست افزودن پروفایل هم‌اکنون در حال انجام است';
+	@override String get addProfileCanceled => 'افزودن پروفایل ناموفق بود یا توسط کاربر لغو شد';
 }
 
 // Path: permission
@@ -584,6 +634,8 @@ extension on TranslationsFa {
 			'LaunchFailedScreen.invalidVersion' => 'اجرای برنامه ناموفق بود [نسخه نامعتبر]، لطفاً برنامه را دوباره نصب کنید',
 			'LaunchFailedScreen.systemVersionLow' => 'اجرای برنامه ناموفق بود [نسخه سیستم بسیار پایین است]',
 			'LaunchFailedScreen.invalidInstallPath' => 'مسیر نصب نامعتبر است، لطفاً برنامه را در مسیری معتبر دوباره نصب کنید',
+			'LaunchFailedScreen.systemVersionLowDesc' => ({required Object current, required Object minimum}) => 'فعلی: ${current}\nحداقل مورد نیاز: ${minimum}',
+			'LaunchFailedScreen.exception' => 'خطای استثنا',
 			'PerAppAndroidScreen.title' => 'پروکسی به‌تفکیک برنامه',
 			'PerAppAndroidScreen.whiteListMode' => 'حالت لیست سفید',
 			'PerAppAndroidScreen.whiteListModeTip' => 'وقتی فعال باشد: فقط برنامه‌هایی که انتخاب شده‌اند پروکسی می‌شوند؛ وقتی فعال نباشد: فقط برنامه‌هایی که انتخاب نشده‌اند پروکسی می‌شوند',
@@ -603,9 +655,16 @@ extension on TranslationsFa {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (از طریق پروکسی، پورت: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN فعال نیست',
 			'NetCheckScreen.routeTableSection' => '4. جدول مسیریابی',
+			'NetCheckScreen.empty' => '<خالی>',
+			'NetCheckScreen.httpStatus' => ({required Object p}) => 'وضعیت HTTP: ${p}',
+			'NetCheckScreen.os' => ({required Object p}) => 'سیستم‌عامل: ${p}',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'نسخه جدید [${p}] آماده است',
 			'VersionUpdateScreen.update' => 'راه‌اندازی مجدد برای به‌روزرسانی',
 			'VersionUpdateScreen.cancel' => 'الان‌ نه',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => 'نصب ${p} ناموفق بود (کد خروج: ${code})',
+			'InAppWebViewScreen.androidVersionTooLow' => 'نسخه Android خیلی پایین است، حداقل نسخه مورد نیاز: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'پلتفرم Linux پشتیبانی نمی‌شود',
+			'InAppWebViewScreen.notInitialized' => 'WebView درون‌برنامه‌ای مقداردهی اولیه نشده است',
 			'loginScreen.login' => 'ورود',
 			'loginScreen.register' => 'ایجاد حساب',
 			'loginScreen.forgotPassword' => 'فراموشی رمز عبور',
@@ -625,6 +684,8 @@ extension on TranslationsFa {
 			'loginScreen.unActivedProvider' => 'قابلیت ورود فعال نشده است',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'لطفاً کد/نام مستعار ارائه‌دهنده را از ${_root.loginScreen.provider} دریافت کنید.\nبرای راهنمای اتصال ${_root.loginScreen.provider} به این لینک مراجعه کنید: ${p}',
 			'loginScreen.providerDisclaimer' => 'سلب مسئولیت: ${_root.loginScreen.provider} یک سرویس شخص ثالث است و ارتباطی با این برنامه ندارد',
+			'loginScreen.linuxWebLoginNotSupported' => 'پلتفرم‌های Linux در حال حاضر از ورود از طریق وب پشتیبانی نمی‌کنند',
+			'loginScreen.createSessionFailed' => 'ایجاد نشست ناموفق بود، لطفاً ارائه‌دهنده یا حساب را بررسی کنید',
 			'main.tray.menuOpen' => 'باز کردن',
 			'main.tray.menuExit' => 'خروج',
 			'meta.enable' => 'فعال‌سازی',
@@ -872,6 +933,35 @@ extension on TranslationsFa {
 			'meta.profileUrlOrContent' => ({required Object p}) => 'پیوند پیکربندی ${p}',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[الزامی]، توجه: اگر پیوند شما ${_root.meta.profileUrlOrContent(p: p)} نیست (برای نمونه V2Ray یا Sing-box)، ابتدا از ابزار تبدیل آنلاین Clash استفاده کنید تا آن را به ${_root.meta.profileUrlOrContent(p: p)} تبدیل کنید',
 			'meta.profileUrlOrContentCannotEmpty' => 'لینک پروفایل نمی‌تواند خالی باشد',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p} نمی‌تواند خالی باشد',
+			'meta.alreadyExists' => ({required Object p}) => '${p} از قبل وجود دارد',
+			'meta.unknownError' => 'خطای ناشناخته',
+			'meta.devMode' => 'حالت توسعه‌دهنده',
+			'meta.icon' => 'آیکون',
+			'meta.format' => 'قالب',
+			'meta.behavior' => 'رفتار',
+			'meta.unifiedDelay' => 'تأخیر یکپارچه',
+			'meta.pprofAddress' => 'آدرس Pprof',
+			'meta.qrcodeControllerNotInitialized' => 'اسکنر کد QR مقداردهی اولیه نشده است',
+			'meta.lanSyncPortFailed' => 'دریافت پورت در دسترس برای همگام‌سازی شبکه محلی ناموفق بود',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => 'بارگذاری ${p} ناموفق بود: ${error}',
+			'meta.geoRuleSet' => 'مجموعه قوانین Geo',
+			'meta.usernamePasswordHint' => 'نام کاربری:رمز عبور',
+			'meta.currentProfileEmpty' => 'پروفایل فعلی خالی است',
+			'meta.serviceStartTimeout' => 'مهلت راه‌اندازی سرویس به پایان رسید',
+			'meta.serviceRestartTimeout' => 'مهلت راه‌اندازی مجدد سرویس به پایان رسید',
+			'meta.invalidFormatHtml' => 'قالب نامعتبر: HTML',
+			'meta.invalidClashYaml' => 'فایل Clash YAML نامعتبر است: proxies یا proxy-providers یافت نشد',
+			'meta.hwidRequired' => 'سرور محدودیت دستگاه HWID را فعال کرده است؛ لطفاً "X-HWID" را فعال کرده و دوباره تلاش کنید.',
+			'meta.hwidLimitReached' => 'به محدودیت X-HWID رسیده‌اید.',
+			'meta.hwidMaxDevicesReached' => 'به حداکثر تعداد دستگاه‌های مجاز برای X-HWID رسیده‌اید.',
+			'meta.profileEncryptedNoPassword' => 'پروفایل رمزگذاری شده است، اما رمز عبوری وارد نشده است',
+			'meta.profileDecryptFailed' => 'رمزگشایی پروفایل ناموفق بود',
+			'meta.backupZipEmpty' => 'فایل فشرده پشتیبان خالی است',
+			'meta.backupZipIncompatible' => 'فایل فشرده پشتیبان سازگار نیست',
+			'meta.unsupportedScheme' => ({required Object p}) => 'طرحواره پشتیبانی‌نشده: ${p}',
+			'meta.addProfileRequestExists' => 'یک درخواست افزودن پروفایل هم‌اکنون در حال انجام است',
+			'meta.addProfileCanceled' => 'افزودن پروفایل ناموفق بود یا توسط کاربر لغو شد',
 			'permission.camera' => 'دوربین',
 			'permission.screen' => 'ضبط صفحه',
 			'permission.appQuery' => 'دریافت لیست برنامه‌ها',

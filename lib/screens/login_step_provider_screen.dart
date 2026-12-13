@@ -307,10 +307,10 @@ class _LoginStepProviderScreenState extends State<LoginStepProviderScreen> {
 
   Future<void> _loginByWeb(BoardProviderConfig provider) async {
     if (Platform.isLinux) {
-      //final tcontext = Translations.of(context);
+      final tcontext = Translations.of(context);
       DialogUtils.showAlertDialog(
         context,
-        "Linux platforms do not currently support web-based login.",
+        tcontext.loginScreen.linuxWebLoginNotSupported,
         showCopy: true,
         showFAQ: true,
         withVersion: true,

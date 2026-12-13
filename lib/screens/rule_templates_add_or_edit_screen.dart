@@ -161,7 +161,7 @@ class _RuleTemplatesAddOrEditScreenState
     if (_data.name.isEmpty) {
       DialogUtils.showAlertDialog(
         context,
-        "${tcontext.meta.name} can not be empty",
+        tcontext.meta.cannotBeEmpty(p: tcontext.meta.name),
       );
       return;
     }
@@ -171,7 +171,9 @@ class _RuleTemplatesAddOrEditScreenState
       if (names.contains(_data.name)) {
         DialogUtils.showAlertDialog(
           context,
-          "${tcontext.meta.name}:${_data.name} already exists",
+          tcontext.meta.alreadyExists(
+            p: "${tcontext.meta.name}: ${_data.name}",
+          ),
         );
         return;
       }
@@ -179,7 +181,9 @@ class _RuleTemplatesAddOrEditScreenState
       if ((widget.name != _data.name) && names.contains(_data.name)) {
         DialogUtils.showAlertDialog(
           context,
-          "${tcontext.meta.name}:${_data.name} already exists",
+          tcontext.meta.alreadyExists(
+            p: "${tcontext.meta.name}: ${_data.name}",
+          ),
         );
         return;
       }
@@ -187,7 +191,7 @@ class _RuleTemplatesAddOrEditScreenState
     if (_data.rules.isEmpty) {
       DialogUtils.showAlertDialog(
         context,
-        "${tcontext.meta.rule} can not be empty",
+        tcontext.meta.cannotBeEmpty(p: tcontext.meta.rule),
       );
       return;
     }

@@ -137,7 +137,7 @@ class AboutScreenState extends LasyRenderingState<AboutScreen> {
         GroupItemOptions(
           pushOptions: GroupItemPushOptions(
             name: SettingManager.getConfig().devMode
-                ? "${tcontext.meta.devOptions} (Dev Mode)"
+                ? "${tcontext.meta.devOptions} (${tcontext.meta.devMode})"
                 : tcontext.meta.devOptions,
             onPush: () async {
               onTapDevOptions();

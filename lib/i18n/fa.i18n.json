@@ -10,7 +10,9 @@
         "invalidProfile": "اجرای برنامه ناموفق بود [دسترسی به پروفایل ناموفق بود]، لطفاً برنامه را دوباره نصب کنید",
         "invalidVersion": "اجرای برنامه ناموفق بود [نسخه نامعتبر]، لطفاً برنامه را دوباره نصب کنید",
         "systemVersionLow": "اجرای برنامه ناموفق بود [نسخه سیستم بسیار پایین است]",
-        "invalidInstallPath": "مسیر نصب نامعتبر است، لطفاً برنامه را در مسیری معتبر دوباره نصب کنید"
+        "invalidInstallPath": "مسیر نصب نامعتبر است، لطفاً برنامه را در مسیری معتبر دوباره نصب کنید",
+        "systemVersionLowDesc": "فعلی: $current\nحداقل مورد نیاز: $minimum",
+        "exception": "خطای استثنا"
     },
     "PerAppAndroidScreen": {
         "title": "پروکسی به‌تفکیک برنامه",
@@ -35,12 +37,21 @@
         "directHttpSection": "2. HTTP (از طریق TUN، ابتدا TUN را فعال کنید)",
         "proxyHttpSection": "3. HTTP (از طریق پروکسی، پورت: $p)",
         "tunNotEnabled": "TUN فعال نیست",
-        "routeTableSection": "4. جدول مسیریابی"
+        "routeTableSection": "4. جدول مسیریابی",
+        "empty": "<خالی>",
+        "httpStatus": "وضعیت HTTP: $p",
+        "os": "سیستم‌عامل: $p"
     },
     "VersionUpdateScreen": {
         "versionReady": "نسخه جدید [$p] آماده است",
         "update": "راه‌اندازی مجدد برای به‌روزرسانی",
-        "cancel": "الان‌ نه"
+        "cancel": "الان‌ نه",
+        "installFailed": "نصب $p ناموفق بود (کد خروج: $code)"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "نسخه Android خیلی پایین است، حداقل نسخه مورد نیاز: >= 8.0",
+        "linuxNotSupported": "پلتفرم Linux پشتیبانی نمی‌شود",
+        "notInitialized": "WebView درون‌برنامه‌ای مقداردهی اولیه نشده است"
     },
     "loginScreen": {
         "login": "ورود",
@@ -61,7 +72,9 @@
         "unsupportedProviderType": "نوع @:{loginScreen.provider} پشتیبانی نمی‌شود",
         "unActivedProvider": "قابلیت ورود فعال نشده است",
         "providerLoginSupportRequired": "لطفاً کد/نام مستعار ارائه‌دهنده را از @:{loginScreen.provider} دریافت کنید.\nبرای راهنمای اتصال @:{loginScreen.provider} به این لینک مراجعه کنید: $p",
-        "providerDisclaimer": "سلب مسئولیت: @:{loginScreen.provider} یک سرویس شخص ثالث است و ارتباطی با این برنامه ندارد"
+        "providerDisclaimer": "سلب مسئولیت: @:{loginScreen.provider} یک سرویس شخص ثالث است و ارتباطی با این برنامه ندارد",
+        "linuxWebLoginNotSupported": "پلتفرم‌های Linux در حال حاضر از ورود از طریق وب پشتیبانی نمی‌کنند",
+        "createSessionFailed": "ایجاد نشست ناموفق بود، لطفاً ارائه‌دهنده یا حساب را بررسی کنید"
     },
     "main": {
         "tray": {
@@ -314,7 +327,36 @@
         "profileAddUrlOrContent": "افزودن لینک پروفایل",
         "profileUrlOrContent": "پیوند پیکربندی $p",
         "profileUrlOrContentHit": "[الزامی]، توجه: اگر پیوند شما @:{meta.profileUrlOrContent} نیست (برای نمونه V2Ray یا Sing-box)، ابتدا از ابزار تبدیل آنلاین Clash استفاده کنید تا آن را به @:{meta.profileUrlOrContent} تبدیل کنید",
-        "profileUrlOrContentCannotEmpty": "لینک پروفایل نمی‌تواند خالی باشد"
+        "profileUrlOrContentCannotEmpty": "لینک پروفایل نمی‌تواند خالی باشد",
+        "cannotBeEmpty": "$p نمی‌تواند خالی باشد",
+        "alreadyExists": "$p از قبل وجود دارد",
+        "unknownError": "خطای ناشناخته",
+        "devMode": "حالت توسعه‌دهنده",
+        "icon": "آیکون",
+        "format": "قالب",
+        "behavior": "رفتار",
+        "unifiedDelay": "تأخیر یکپارچه",
+        "pprofAddress": "آدرس Pprof",
+        "qrcodeControllerNotInitialized": "اسکنر کد QR مقداردهی اولیه نشده است",
+        "lanSyncPortFailed": "دریافت پورت در دسترس برای همگام‌سازی شبکه محلی ناموفق بود",
+        "loadFileFailed": "بارگذاری $p ناموفق بود: $error",
+        "geoRuleSet": "مجموعه قوانین Geo",
+        "usernamePasswordHint": "نام کاربری:رمز عبور",
+        "currentProfileEmpty": "پروفایل فعلی خالی است",
+        "serviceStartTimeout": "مهلت راه‌اندازی سرویس به پایان رسید",
+        "serviceRestartTimeout": "مهلت راه‌اندازی مجدد سرویس به پایان رسید",
+        "invalidFormatHtml": "قالب نامعتبر: HTML",
+        "invalidClashYaml": "فایل Clash YAML نامعتبر است: proxies یا proxy-providers یافت نشد",
+        "hwidRequired": "سرور محدودیت دستگاه HWID را فعال کرده است؛ لطفاً \"X-HWID\" را فعال کرده و دوباره تلاش کنید.",
+        "hwidLimitReached": "به محدودیت X-HWID رسیده‌اید.",
+        "hwidMaxDevicesReached": "به حداکثر تعداد دستگاه‌های مجاز برای X-HWID رسیده‌اید.",
+        "profileEncryptedNoPassword": "پروفایل رمزگذاری شده است، اما رمز عبوری وارد نشده است",
+        "profileDecryptFailed": "رمزگشایی پروفایل ناموفق بود",
+        "backupZipEmpty": "فایل فشرده پشتیبان خالی است",
+        "backupZipIncompatible": "فایل فشرده پشتیبان سازگار نیست",
+        "unsupportedScheme": "طرحواره پشتیبانی‌نشده: $p",
+        "addProfileRequestExists": "یک درخواست افزودن پروفایل هم‌اکنون در حال انجام است",
+        "addProfileCanceled": "افزودن پروفایل ناموفق بود یا توسط کاربر لغو شد"
     },
     "permission": {
         "camera": "دوربین",

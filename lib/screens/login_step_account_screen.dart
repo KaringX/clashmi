@@ -409,9 +409,10 @@ class _LoginScreenState extends State<LoginStepAccountScreen> {
     _logining = false;
     setState(() {});
     if (sessionLoginError != null) {
+      final tcontext = Translations.of(context);
       DialogUtils.showAlertDialog(
         context,
-        sessionLoginError.message ?? "unknown error",
+        sessionLoginError.message ?? tcontext.meta.unknownError,
         showCopy: true,
         showFAQ: true,
         withVersion: true,

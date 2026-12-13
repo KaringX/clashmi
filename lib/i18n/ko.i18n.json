@@ -10,7 +10,9 @@
         "invalidProfile": "앱 시작 실패 [프로필 액세스 실패], 앱을 다시 설치하세요",
         "invalidVersion": "앱 시작 실패 [유효하지 않은 버전], 앱을 다시 설치하세요",
         "systemVersionLow": "앱 시작 실패 [시스템 버전이 너무 낮음]",
-        "invalidInstallPath": "설치 경로가 유효하지 않습니다. 유효한 경로에 다시 설치하세요"
+        "invalidInstallPath": "설치 경로가 유효하지 않습니다. 유효한 경로에 다시 설치하세요",
+        "systemVersionLowDesc": "현재: $current\n최소 요구 사항: $minimum",
+        "exception": "예외 오류"
     },
     "PerAppAndroidScreen": {
         "title": "앱별 프록시",
@@ -35,12 +37,21 @@
         "directHttpSection": "2. HTTP (TUN 경유, TUN 먼저 활성화 필요)",
         "proxyHttpSection": "3. HTTP (프록시 경유, 포트: $p)",
         "tunNotEnabled": "TUN이 활성화되지 않았습니다",
-        "routeTableSection": "4. 라우팅 테이블"
+        "routeTableSection": "4. 라우팅 테이블",
+        "empty": "<비어 있음>",
+        "httpStatus": "HTTP 상태: $p",
+        "os": "OS: $p"
     },
     "VersionUpdateScreen": {
         "versionReady": "새 버전 [$p]이 준비되었습니다",
         "update": "업데이트를 위해 재시작",
-        "cancel": "나중에"
+        "cancel": "나중에",
+        "installFailed": "$p 설치에 실패했습니다 (종료 코드: $code)"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "Android 버전이 너무 낮습니다. 최소 요구 사항: >= 8.0",
+        "linuxNotSupported": "Linux 플랫폼은 지원되지 않습니다",
+        "notInitialized": "앱 내 WebView가 초기화되지 않았습니다"
     },
     "loginScreen": {
         "login": "로그인",
@@ -61,7 +72,9 @@
         "unsupportedProviderType": "지원되지 않는 @:{loginScreen.provider} 유형",
         "unActivedProvider": "로그인 기능이 활성화되어 있지 않습니다",
         "providerLoginSupportRequired": "공급자 코드/별칭은 @:{loginScreen.provider}에 문의해 주세요.\n@:{loginScreen.provider} 연동은 다음을 참고하세요: $p",
-        "providerDisclaimer": "면책 조항: @:{loginScreen.provider}는 제3자 서비스이며, 본 앱과는 무관합니다"
+        "providerDisclaimer": "면책 조항: @:{loginScreen.provider}는 제3자 서비스이며, 본 앱과는 무관합니다",
+        "linuxWebLoginNotSupported": "Linux 플랫폼에서는 현재 웹 로그인을 지원하지 않습니다",
+        "createSessionFailed": "세션 생성에 실패했습니다. 서비스 제공자 또는 계정을 확인하세요"
     },
     "main": {
         "tray": {
@@ -314,7 +327,36 @@
         "profileAddUrlOrContent": "프로필 링크 추가",
         "profileUrlOrContent": "$p 프로필 링크",
         "profileUrlOrContentHit": "[필수], 주의: 링크가 @:{meta.profileUrlOrContent}가 아닌 경우(V2Ray 또는 Sing-box 등) 먼저 Clash 온라인 변환 도구를 사용하여 @:{meta.profileUrlOrContent}로 변환하세요",
-        "profileUrlOrContentCannotEmpty": "프로필 링크는 비워둘 수 없습니다"
+        "profileUrlOrContentCannotEmpty": "프로필 링크는 비워둘 수 없습니다",
+        "cannotBeEmpty": "$p은(는) 비워둘 수 없습니다",
+        "alreadyExists": "$p이(가) 이미 존재합니다",
+        "unknownError": "알 수 없는 오류",
+        "devMode": "개발자 모드",
+        "icon": "아이콘",
+        "format": "형식",
+        "behavior": "동작",
+        "unifiedDelay": "통합 지연",
+        "pprofAddress": "Pprof 주소",
+        "qrcodeControllerNotInitialized": "QR 코드 스캐너가 초기화되지 않았습니다",
+        "lanSyncPortFailed": "LAN 동기화에 사용할 수 있는 포트를 가져오지 못했습니다",
+        "loadFileFailed": "$p 로드에 실패했습니다: $error",
+        "geoRuleSet": "Geo 규칙 세트",
+        "usernamePasswordHint": "사용자 이름:비밀번호",
+        "currentProfileEmpty": "현재 프로필이 비어 있습니다",
+        "serviceStartTimeout": "서비스 시작 시간이 초과되었습니다",
+        "serviceRestartTimeout": "서비스 재시작 시간이 초과되었습니다",
+        "invalidFormatHtml": "유효하지 않은 형식: HTML",
+        "invalidClashYaml": "유효하지 않은 Clash YAML 파일: proxies 또는 proxy-providers를 찾을 수 없습니다",
+        "hwidRequired": "서버에서 HWID 기기 제한이 활성화되어 있습니다. \"X-HWID\"를 활성화한 후 다시 시도하세요.",
+        "hwidLimitReached": "X-HWID 한도에 도달했습니다.",
+        "hwidMaxDevicesReached": "X-HWID의 최대 기기 수에 도달했습니다.",
+        "profileEncryptedNoPassword": "프로필이 암호화되어 있지만 비밀번호가 입력되지 않았습니다",
+        "profileDecryptFailed": "프로필 복호화에 실패했습니다",
+        "backupZipEmpty": "백업 ZIP 파일이 비어 있습니다",
+        "backupZipIncompatible": "백업 ZIP 파일이 호환되지 않습니다",
+        "unsupportedScheme": "지원되지 않는 스킴: $p",
+        "addProfileRequestExists": "프로필 추가 요청이 이미 진행 중입니다",
+        "addProfileCanceled": "프로필 추가에 실패했거나 사용자가 취소했습니다"
     },
     "permission": {
         "camera": "카메라",

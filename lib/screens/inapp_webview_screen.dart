@@ -77,13 +77,10 @@ class InAppWebViewScreen extends StatefulWidget {
       String version = await FlutterVpnService.getSystemVersion();
       int? v = int.tryParse(version);
       if (v != null && v < 26) {
-        return Tuple2(
-          false,
-          "Android version too Low, Minimum required: >= 8.0",
-        );
+        return Tuple2(false, t.InAppWebViewScreen.androidVersionTooLow);
       }
     } else if (Platform.isLinux) {
-      return Tuple2(false, "Linux is not supported");
+      return Tuple2(false, t.InAppWebViewScreen.linuxNotSupported);
     }
     return Tuple2(true, "");
   }
@@ -94,7 +91,7 @@ class InAppWebViewScreen extends StatefulWidget {
       return supported.item2;
     }
 
-    return "inappwebview is not initialized!";
+    return t.InAppWebViewScreen.notInitialized;
   }
 
   static Future<void> setProxy(String ip, int port) async {
@@ -507,224 +504,192 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
                                 FutureBuilder(
                                   future:
                                       InAppWebViewScreen.makeSureEnvironmentCreated(),
-                                  builder:
-                                      (
-                                        BuildContext context,
-                                        AsyncSnapshot<bool> snapshot,
-                                      ) {
-                                        return snapshot.hasData &&
-                                                snapshot.data!
-                                            ? InAppWebView(
-                                                key: webViewKey,
-                                                webViewEnvironment:
-                                                    InAppWebViewScreen
-                                                        ._webViewEnvironment,
-                                                initialUrlRequest: URLRequest(
-                                                  url: WebUri(widget.url),
-                                                  headers: widget.headers,
-                                                ),
-                                                // initialUrlRequest:
-                                                // URLRequest(url: WebUri(Uri.base.toString().replaceFirst("/#/", "/") + 'page.html')),
-                                                // initialFile: "assets/index.html",
-                                                initialUserScripts:
-                                                    UnmodifiableListView(
-                                                      _scripts,
-                                                    ),
-                                                initialSettings: _settings,
-                                                //contextMenu: _contextMenu,
-                                                pullToRefreshController:
-                                                    _pullToRefreshController,
-                                                onWebViewCreated:
-                                                    (controller) async {
-                                                      _webViewController =
-                                                          controller;
+                                  builder: (BuildContext context, AsyncSnapshot<bool> snapshot) {
+                                    return snapshot.hasData && snapshot.data!
+                                        ? InAppWebView(
+                                            key: webViewKey,
+                                            webViewEnvironment:
+                                                InAppWebViewScreen
+                                                    ._webViewEnvironment,
+                                            initialUrlRequest: URLRequest(
+                                              url: WebUri(widget.url),
+                                              headers: widget.headers,
+                                            ),
+                                            // initialUrlRequest:
+                                            // URLRequest(url: WebUri(Uri.base.toString().replaceFirst("/#/", "/") + 'page.html')),
+                                            // initialFile: "assets/index.html",
+                                            initialUserScripts:
+                                                UnmodifiableListView(_scripts),
+                                            initialSettings: _settings,
+                                            //contextMenu: _contextMenu,
+                                            pullToRefreshController:
+                                                _pullToRefreshController,
+                                            onWebViewCreated:
+                                                (controller) async {
+                                                  _webViewController =
+                                                      controller;
 
-                                                      await _clearAllCookies();
-                                                      setJavaScriptHandler();
-                                                    },
-                                                onLoadStart:
-                                                    (controller, url) async {
-                                                      /* controller
+                                                  await _clearAllCookies();
+                                                  setJavaScriptHandler();
+                                                },
+                                            onLoadStart:
+                                                (controller, url) async {
+                                                  /* controller
                                                     .injectJavascriptFileFromUrl(
                                                         urlFile: WebUri(
                                                             "https://github.githubassets.com/assets/global-copilot-menu-11ae0289e00d.js"));*/
-                                                      _url = url.toString();
-                                                    },
-                                                onPermissionRequest:
-                                                    (
-                                                      controller,
-                                                      request,
-                                                    ) async {
-                                                      //https://webcamtests.com/
-                                                      final Set<
-                                                        PermissionResourceType
-                                                      >
-                                                      values = {
-                                                        PermissionResourceType
-                                                            .CAMERA,
-                                                        PermissionResourceType
-                                                            .CAMERA_AND_MICROPHONE,
-                                                        PermissionResourceType
-                                                            .GEOLOCATION,
-                                                        PermissionResourceType
-                                                            .MICROPHONE,
-                                                      };
-                                                      Set<
-                                                        PermissionResourceType
-                                                      >
-                                                      intersection = values
-                                                          .intersection(
-                                                            request.resources
-                                                                .toSet(),
-                                                          );
-                                                      if (intersection
-                                                          .isNotEmpty) {
-                                                        return PermissionResponse(
-                                                          resources:
-                                                              request.resources,
-                                                          action:
-                                                              PermissionResponseAction
-                                                                  .DENY,
-                                                        );
-                                                      }
-                                                      return PermissionResponse(
-                                                        resources:
-                                                            request.resources,
-                                                        action:
-                                                            PermissionResponseAction
-                                                                .GRANT,
+                                                  _url = url.toString();
+                                                },
+                                            onPermissionRequest:
+                                                (controller, request) async {
+                                                  //https://webcamtests.com/
+                                                  final Set<
+                                                    PermissionResourceType
+                                                  >
+                                                  values = {
+                                                    PermissionResourceType
+                                                        .CAMERA,
+                                                    PermissionResourceType
+                                                        .CAMERA_AND_MICROPHONE,
+                                                    PermissionResourceType
+                                                        .GEOLOCATION,
+                                                    PermissionResourceType
+                                                        .MICROPHONE,
+                                                  };
+                                                  Set<PermissionResourceType>
+                                                  intersection = values
+                                                      .intersection(
+                                                        request.resources
+                                                            .toSet(),
                                                       );
-                                                    },
-                                                shouldOverrideUrlLoading:
-                                                    (
-                                                      controller,
-                                                      navigationAction,
-                                                    ) async {
-                                                      var uri = navigationAction
-                                                          .request
-                                                          .url!;
+                                                  if (intersection.isNotEmpty) {
+                                                    return PermissionResponse(
+                                                      resources:
+                                                          request.resources,
+                                                      action:
+                                                          PermissionResponseAction
+                                                              .DENY,
+                                                    );
+                                                  }
+                                                  return PermissionResponse(
+                                                    resources:
+                                                        request.resources,
+                                                    action:
+                                                        PermissionResponseAction
+                                                            .GRANT,
+                                                  );
+                                                },
+                                            shouldOverrideUrlLoading:
+                                                (
+                                                  controller,
+                                                  navigationAction,
+                                                ) async {
+                                                  var uri = navigationAction
+                                                      .request
+                                                      .url!;
 
-                                                      if (![
-                                                        "http",
-                                                        "https",
-                                                        "file",
-                                                        "chrome",
-                                                        "data",
-                                                        "javascript",
-                                                        "about",
-                                                      ].contains(uri.scheme)) {
-                                                        if (await canLaunchUrl(
-                                                          uri,
-                                                        )) {
-                                                          await launchUrl(uri);
-
-                                                          return NavigationActionPolicy
-                                                              .CANCEL;
-                                                        }
-                                                      }
-                                                      if (widget.onLoadStop !=
-                                                          null) {
-                                                        final req =
-                                                            navigationAction
-                                                                .request;
-                                                        final oriUrl =
-                                                            Uri.tryParse(
-                                                              widget.url,
-                                                            );
-                                                        if (oriUrl != null &&
-                                                            req.url != null &&
-                                                            req.url!.host ==
-                                                                oriUrl.host) {
-                                                          _headers =
-                                                              req.headers ?? {};
-                                                        }
-                                                      }
+                                                  if (![
+                                                    "http",
+                                                    "https",
+                                                    "file",
+                                                    "chrome",
+                                                    "data",
+                                                    "javascript",
+                                                    "about",
+                                                  ].contains(uri.scheme)) {
+                                                    if (await canLaunchUrl(
+                                                      uri,
+                                                    )) {
+                                                      await launchUrl(uri);
 
                                                       return NavigationActionPolicy
-                                                          .ALLOW;
-                                                    },
-                                                onLoadStop: (controller, url) async {
-                                                  _pullToRefreshController
-                                                      ?.endRefreshing();
-                                                  _url = url.toString();
-                                                  if (widget
-                                                      .refreshWhenLoaded) {
-                                                    if (!_refreshedWhenLoaded) {
-                                                      _refreshedWhenLoaded =
-                                                          true;
-                                                      _webViewController
-                                                          ?.reload();
+                                                          .CANCEL;
                                                     }
                                                   }
                                                   if (widget.onLoadStop !=
                                                       null) {
+                                                    final req = navigationAction
+                                                        .request;
                                                     final oriUrl = Uri.tryParse(
                                                       widget.url,
                                                     );
                                                     if (oriUrl != null &&
-                                                        url != null &&
-                                                        url.host ==
+                                                        req.url != null &&
+                                                        req.url!.host ==
                                                             oriUrl.host) {
-                                                      final cookies =
-                                                          await CookieManager.instance(
-                                                            webViewEnvironment:
-                                                                InAppWebViewScreen
-                                                                    ._webViewEnvironment,
-                                                          ).getCookies(
-                                                            url: url,
-                                                            webViewController:
-                                                                _webViewController,
-                                                          );
-                                                      if (widget.onLoadStop!(
-                                                        _url,
-                                                        _headers,
-                                                        cookies,
-                                                      )) {
-                                                        Navigator.pop(context);
-                                                      }
+                                                      _headers =
+                                                          req.headers ?? {};
                                                     }
                                                   }
+
+                                                  return NavigationActionPolicy
+                                                      .ALLOW;
                                                 },
-                                                onReceivedError:
-                                                    (
-                                                      controller,
-                                                      request,
-                                                      error,
-                                                    ) {
-                                                      _pullToRefreshController
-                                                          ?.endRefreshing();
-                                                    },
-                                                onProgressChanged:
-                                                    (controller, progress) {
-                                                      if (progress == 100) {
-                                                        _pullToRefreshController
-                                                            ?.endRefreshing();
-                                                      }
-                                                      setState(() {
-                                                        _progress =
-                                                            progress / 100;
-                                                      });
-                                                    },
-                                                onUpdateVisitedHistory:
-                                                    (
-                                                      controller,
-                                                      url,
-                                                      isReload,
-                                                    ) {
-                                                      _url = url.toString();
-                                                    },
-                                                onConsoleMessage:
-                                                    (
-                                                      controller,
-                                                      consoleMessage,
-                                                    ) {
-                                                      if (kDebugMode) {
-                                                        print(consoleMessage);
-                                                      }
-                                                    },
-                                              )
-                                            : const SizedBox.shrink();
-                                      },
+                                            onLoadStop: (controller, url) async {
+                                              _pullToRefreshController
+                                                  ?.endRefreshing();
+                                              _url = url.toString();
+                                              if (widget.refreshWhenLoaded) {
+                                                if (!_refreshedWhenLoaded) {
+                                                  _refreshedWhenLoaded = true;
+                                                  _webViewController?.reload();
+                                                }
+                                              }
+                                              if (widget.onLoadStop != null) {
+                                                final oriUrl = Uri.tryParse(
+                                                  widget.url,
+                                                );
+                                                if (oriUrl != null &&
+                                                    url != null &&
+                                                    url.host == oriUrl.host) {
+                                                  final cookies =
+                                                      await CookieManager.instance(
+                                                        webViewEnvironment:
+                                                            InAppWebViewScreen
+                                                                ._webViewEnvironment,
+                                                      ).getCookies(
+                                                        url: url,
+                                                        webViewController:
+                                                            _webViewController,
+                                                      );
+                                                  if (widget.onLoadStop!(
+                                                    _url,
+                                                    _headers,
+                                                    cookies,
+                                                  )) {
+                                                    Navigator.pop(context);
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            onReceivedError:
+                                                (controller, request, error) {
+                                                  _pullToRefreshController
+                                                      ?.endRefreshing();
+                                                },
+                                            onProgressChanged:
+                                                (controller, progress) {
+                                                  if (progress == 100) {
+                                                    _pullToRefreshController
+                                                        ?.endRefreshing();
+                                                  }
+                                                  setState(() {
+                                                    _progress = progress / 100;
+                                                  });
+                                                },
+                                            onUpdateVisitedHistory:
+                                                (controller, url, isReload) {
+                                                  _url = url.toString();
+                                                },
+                                            onConsoleMessage:
+                                                (controller, consoleMessage) {
+                                                  if (kDebugMode) {
+                                                    print(consoleMessage);
+                                                  }
+                                                },
+                                          )
+                                        : const SizedBox.shrink();
+                                  },
                                 ),
                                 _progress < 1.0
                                     ? LinearProgressIndicator(value: _progress)
@@ -764,8 +729,7 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
                                                     .languageTag
                                                     .toLowerCase() ==
                                                 "zh-cn") {
-                                              url =
-                                                  "https://developer.microsoft.com/zh-cn/microsoft-edge/webview2?cs=530857304&form=MA13LH#download";
+                                              url = "https://developer.microsoft.com/zh-cn/microsoft-edge/webview2?cs=530857304&form=MA13LH#download";
                                             }
                                             await UrlLauncherUtils.loadUrl(url);
                                           },

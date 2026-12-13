@@ -10,7 +10,9 @@
         "invalidProfile": "Не удалось запустить приложение [Не удалось получить доступ к профилю], переустановите приложение",
         "invalidVersion": "Не удалось запустить приложение [Неверная версия], переустановите приложение",
         "systemVersionLow": "Не удалось запустить приложение [Слишком низкая версия системы]",
-        "invalidInstallPath": "Путь установки недействителен, переустановите его по допустимому пути"
+        "invalidInstallPath": "Путь установки недействителен, переустановите его по допустимому пути",
+        "systemVersionLowDesc": "Текущая: $current\nМинимально требуется: $minimum",
+        "exception": "Исключение"
     },
     "PerAppAndroidScreen": {
         "title": "Проксируемые приложения",
@@ -35,12 +37,21 @@
         "directHttpSection": "2. HTTP (через TUN, сначала включите TUN)",
         "proxyHttpSection": "3. HTTP (через прокси, порт: $p)",
         "tunNotEnabled": "TUN не включён",
-        "routeTableSection": "4. Таблица маршрутов"
+        "routeTableSection": "4. Таблица маршрутов",
+        "empty": "<пусто>",
+        "httpStatus": "Статус HTTP: $p",
+        "os": "ОС: $p"
     },
     "VersionUpdateScreen": {
         "versionReady": "Новая версия [$p] доступна",
         "update": "Перезапустить",
-        "cancel": "Не сейчас"
+        "cancel": "Не сейчас",
+        "installFailed": "Не удалось установить $p (код выхода: $code)"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "Версия Android слишком низкая, минимальные требования: >= 8.0",
+        "linuxNotSupported": "Платформа Linux не поддерживается",
+        "notInitialized": "Встроенный WebView не инициализирован"
     },
     "loginScreen": {
         "login": "Вход",
@@ -61,7 +72,9 @@
         "unsupportedProviderType": "Неподдерживаемый тип провайдера",
         "unActivedProvider": "Функция входа не активирована",
         "providerLoginSupportRequired": "Запросите код/алиас у вашего провайдера.\nИнструкцию по интеграции провайдера смотрите: $p",
-        "providerDisclaimer": "Отказ от ответственности: @:{loginScreen.provider} — это сторонний сервис и не связан с этим приложением"
+        "providerDisclaimer": "Отказ от ответственности: @:{loginScreen.provider} — это сторонний сервис и не связан с этим приложением",
+        "linuxWebLoginNotSupported": "Платформы Linux в настоящее время не поддерживают вход через веб-страницу",
+        "createSessionFailed": "Не удалось создать сессию, проверьте провайдера или аккаунт"
     },
     "main": {
         "tray": {
@@ -314,7 +327,36 @@
         "profileAddUrlOrContent": "Добавление подписки",
         "profileUrlOrContent": "Ссылка на профиль $p",
         "profileUrlOrContentHit": "[Обязательно]. Внимание: если ваша ссылка не является ссылкой на профиль $p (например, V2Ray или Sing-box), сначала воспользуйтесь онлайн-конвертером Clash, чтобы преобразовать её в ссылку на профиль $p",
-        "profileUrlOrContentCannotEmpty": "Ссылка на подписку не может быть пустой"
+        "profileUrlOrContentCannotEmpty": "Ссылка на подписку не может быть пустой",
+        "cannotBeEmpty": "Поле «$p» не может быть пустым",
+        "alreadyExists": "$p уже существует",
+        "unknownError": "Неизвестная ошибка",
+        "devMode": "Режим разработчика",
+        "icon": "Значок",
+        "format": "Формат",
+        "behavior": "Поведение",
+        "unifiedDelay": "Единая задержка",
+        "pprofAddress": "Адрес Pprof",
+        "qrcodeControllerNotInitialized": "Сканер QR-кодов не инициализирован",
+        "lanSyncPortFailed": "Не удалось получить доступный порт для синхронизации по локальной сети",
+        "loadFileFailed": "Не удалось загрузить $p: $error",
+        "geoRuleSet": "Набор Geo-правил",
+        "usernamePasswordHint": "имя_пользователя:пароль",
+        "currentProfileEmpty": "Текущий профиль пуст",
+        "serviceStartTimeout": "Превышено время ожидания запуска службы",
+        "serviceRestartTimeout": "Превышено время ожидания перезапуска службы",
+        "invalidFormatHtml": "Недопустимый формат: HTML",
+        "invalidClashYaml": "Недопустимый YAML-файл Clash: не найдены proxies или proxy-providers",
+        "hwidRequired": "Сервер включил ограничения устройств по HWID; включите \"X-HWID\" и повторите попытку.",
+        "hwidLimitReached": "Вы достигли лимита X-HWID.",
+        "hwidMaxDevicesReached": "Вы достигли максимального количества устройств для X-HWID.",
+        "profileEncryptedNoPassword": "Профиль зашифрован, но пароль не указан",
+        "profileDecryptFailed": "Не удалось расшифровать профиль",
+        "backupZipEmpty": "ZIP-архив резервной копии пуст",
+        "backupZipIncompatible": "ZIP-архив резервной копии несовместим",
+        "unsupportedScheme": "Неподдерживаемая схема: $p",
+        "addProfileRequestExists": "Запрос на добавление профиля уже выполняется",
+        "addProfileCanceled": "Добавление профиля не удалось или было отменено пользователем"
     },
     "permission": {
         "camera": "Камера",

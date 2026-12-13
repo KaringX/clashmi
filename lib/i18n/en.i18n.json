@@ -10,7 +10,9 @@
         "invalidProfile": "The app failed to start [Failed to access the profile], please reinstall the app",
         "invalidVersion": "The app failed to start [Invalid version], please reinstall the app",
         "systemVersionLow": "The app failed to start [system version too low]",
-        "invalidInstallPath": "The installation path is invalid, please reinstall it to a valid path"
+        "invalidInstallPath": "The installation path is invalid, please reinstall it to a valid path",
+        "systemVersionLowDesc": "Current: $current\nMinimum required: $minimum",
+        "exception": "Exception"
     },
     "PerAppAndroidScreen": {
         "title": "Per-App Proxy",
@@ -24,7 +26,8 @@
     "VersionUpdateScreen": {
         "versionReady": "The new version[$p] is ready",
         "update": "Restart To Update",
-        "cancel": "Not Now"
+        "cancel": "Not Now",
+        "installFailed": "Failed to install $p (exit code: $code)"
     },
     "NetCheckScreen": {
         "enterDomain": "Please enter a domain",
@@ -40,7 +43,15 @@
         "directHttpSection": "2. HTTP (via TUN, enable TUN first)",
         "proxyHttpSection": "3. HTTP (via Proxy, port: $p)",
         "tunNotEnabled": "TUN is not enabled",
-        "routeTableSection": "4. Route Table"
+        "routeTableSection": "4. Route Table",
+        "empty": "<empty>",
+        "httpStatus": "HTTP Status: $p",
+        "os": "OS: $p"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "Android version is too low, minimum required: >= 8.0",
+        "linuxNotSupported": "Linux is not supported",
+        "notInitialized": "In-app WebView is not initialized"
     },
     "loginScreen": {
         "login": "Login",
@@ -61,7 +72,9 @@
         "unsupportedProviderType": "Unsupported @:{loginScreen.provider} type",
         "unActivedProvider": "Login feature is not activated",
         "providerLoginSupportRequired": "Please request the provider code/alias from your @:{loginScreen.provider}.\nFor @:{loginScreen.provider} integration, please refer to: $p",
-        "providerDisclaimer": "Disclaimer: @:{loginScreen.provider} is a third-party service and is not affiliated with this app"
+        "providerDisclaimer": "Disclaimer: @:{loginScreen.provider} is a third-party service and is not affiliated with this app",
+        "linuxWebLoginNotSupported": "Linux platforms do not currently support web-based login",
+        "createSessionFailed": "Failed to create session, please check provider or account"
     },
     "main": {
         "tray": {
@@ -314,7 +327,36 @@
         "profileAddUrlOrContent": "Add Profile Link",
         "profileUrlOrContent": "$p Profile Link",
         "profileUrlOrContentHit": "[Required]. Note: If your link is not a @:{meta.profileUrlOrContent} (for example, V2Ray or Sing-box), use the Clash online conversion tool to convert it to a @:{meta.profileUrlOrContent}",
-        "profileUrlOrContentCannotEmpty": "Profile Link cannot be empty"
+        "profileUrlOrContentCannotEmpty": "Profile Link cannot be empty",
+        "cannotBeEmpty": "$p cannot be empty",
+        "alreadyExists": "$p already exists",
+        "unknownError": "Unknown error",
+        "devMode": "Dev Mode",
+        "icon": "Icon",
+        "format": "Format",
+        "behavior": "Behavior",
+        "unifiedDelay": "Unified Delay",
+        "pprofAddress": "Pprof Address",
+        "qrcodeControllerNotInitialized": "QR code scanner is not initialized",
+        "lanSyncPortFailed": "Failed to get an available port for LAN Sync",
+        "loadFileFailed": "Failed to load $p: $error",
+        "geoRuleSet": "Geo RuleSet",
+        "usernamePasswordHint": "username:password",
+        "currentProfileEmpty": "Current profile is empty",
+        "serviceStartTimeout": "Service start timeout",
+        "serviceRestartTimeout": "Service restart timeout",
+        "invalidFormatHtml": "Invalid format: HTML",
+        "invalidClashYaml": "Invalid Clash YAML file: proxies and proxy-providers not found",
+        "hwidRequired": "The server has enabled HWID device restrictions; please enable your \"X-HWID\" and try again.",
+        "hwidLimitReached": "You have reached the X-HWID limit.",
+        "hwidMaxDevicesReached": "You have reached the maximum number of devices for X-HWID.",
+        "profileEncryptedNoPassword": "Profile is encrypted, but no password was provided",
+        "profileDecryptFailed": "Failed to decrypt profile",
+        "backupZipEmpty": "Backup zip file is empty",
+        "backupZipIncompatible": "Backup zip file is not compatible",
+        "unsupportedScheme": "Unsupported scheme: $p",
+        "addProfileRequestExists": "An add-profile request is already in progress",
+        "addProfileCanceled": "Add profile failed or canceled by user"
     },
     "permission": {
         "camera": "Camera",

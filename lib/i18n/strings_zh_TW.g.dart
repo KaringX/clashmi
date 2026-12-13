@@ -44,6 +44,7 @@ class TranslationsZhTw with BaseTranslations<AppLocale, Translations> implements
 	@override late final Translations$UserAgreementScreen$zh_TW UserAgreementScreen = Translations$UserAgreementScreen$zh_TW.internal(_root);
 	@override late final Translations$NetCheckScreen$zh_TW NetCheckScreen = Translations$NetCheckScreen$zh_TW.internal(_root);
 	@override late final Translations$VersionUpdateScreen$zh_TW VersionUpdateScreen = Translations$VersionUpdateScreen$zh_TW.internal(_root);
+	@override late final Translations$InAppWebViewScreen$zh_TW InAppWebViewScreen = Translations$InAppWebViewScreen$zh_TW.internal(_root);
 	@override late final Translations$loginScreen$zh_TW loginScreen = Translations$loginScreen$zh_TW.internal(_root);
 	@override late final Translations$main$zh_TW main = Translations$main$zh_TW.internal(_root);
 	@override late final Translations$meta$zh_TW meta = Translations$meta$zh_TW.internal(_root);
@@ -97,6 +98,8 @@ class Translations$LaunchFailedScreen$zh_TW implements Translations$LaunchFailed
 	@override String get invalidVersion => '應用啟動失敗[無效版本]，請重新安裝應用';
 	@override String get systemVersionLow => '應用啟動失敗[系統版本過低]';
 	@override String get invalidInstallPath => '無效的安裝路徑，請重新安裝到有效路徑';
+	@override String systemVersionLowDesc({required Object current, required Object minimum}) => '目前版本: ${current}\n最低需求: ${minimum}';
+	@override String get exception => '異常';
 }
 
 // Path: PerAppAndroidScreen
@@ -143,6 +146,9 @@ class Translations$NetCheckScreen$zh_TW implements Translations$NetCheckScreen$e
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (經由代理,連接埠:${p})';
 	@override String get tunNotEnabled => 'TUN 未啟用';
 	@override String get routeTableSection => '4. 路由表';
+	@override String get empty => '<空>';
+	@override String httpStatus({required Object p}) => 'HTTP 狀態: ${p}';
+	@override String os({required Object p}) => '系統: ${p}';
 }
 
 // Path: VersionUpdateScreen
@@ -155,6 +161,19 @@ class Translations$VersionUpdateScreen$zh_TW implements Translations$VersionUpda
 	@override String versionReady({required Object p}) => '新版本[${p}]已就緒';
 	@override String get update => '重啟更新';
 	@override String get cancel => '暫不更新';
+	@override String installFailed({required Object p, required Object code}) => '安裝 ${p} 失敗 (結束代碼: ${code})';
+}
+
+// Path: InAppWebViewScreen
+class Translations$InAppWebViewScreen$zh_TW implements Translations$InAppWebViewScreen$en {
+	Translations$InAppWebViewScreen$zh_TW.internal(this._root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'Android 版本過低，最低要求: >= 8.0';
+	@override String get linuxNotSupported => '暫不支援 Linux 平台';
+	@override String get notInitialized => '內建瀏覽器尚未初始化';
 }
 
 // Path: loginScreen
@@ -183,6 +202,8 @@ class Translations$loginScreen$zh_TW implements Translations$loginScreen$en {
 	@override String get unActivedProvider => '登入功能未啟用';
 	@override String providerLoginSupportRequired({required Object p}) => '編碼/別名請向${_root.loginScreen.provider}索取\n${_root.loginScreen.provider}接入請參考:${p}';
 	@override String get providerDisclaimer => '免責聲明:${_root.loginScreen.provider}為第三方服務,與本App無關';
+	@override String get linuxWebLoginNotSupported => 'Linux 平台暫不支援網頁登入';
+	@override String get createSessionFailed => '建立工作階段失敗，請檢查服務商或帳號';
 }
 
 // Path: main
@@ -447,6 +468,35 @@ class Translations$meta$zh_TW implements Translations$meta$en {
 	@override String profileUrlOrContent({required Object p}) => '${p}設定連結';
 	@override String profileUrlOrContentHit({required Object p}) => '[必填]，注意: 如果你的連結不是 ${_root.meta.profileUrlOrContent(p: p)}（例如 V2Ray 或 Sing-box），請先使用 Clash 線上轉換工具將其轉換為 ${_root.meta.profileUrlOrContent(p: p)}';
 	@override String get profileUrlOrContentCannotEmpty => '設定連結不能為空';
+	@override String cannotBeEmpty({required Object p}) => '${p}不能為空';
+	@override String alreadyExists({required Object p}) => '${p}已存在';
+	@override String get unknownError => '未知錯誤';
+	@override String get devMode => '開發者模式';
+	@override String get icon => '圖示';
+	@override String get format => '格式';
+	@override String get behavior => '行為';
+	@override String get unifiedDelay => '統一延遲';
+	@override String get pprofAddress => 'Pprof 位址';
+	@override String get qrcodeControllerNotInitialized => 'QR Code 掃描器尚未初始化';
+	@override String get lanSyncPortFailed => '取得區域網路同步可用連接埠失敗';
+	@override String loadFileFailed({required Object p, required Object error}) => '載入 ${p} 失敗: ${error}';
+	@override String get geoRuleSet => 'Geo 規則集';
+	@override String get usernamePasswordHint => '使用者名稱:密碼';
+	@override String get currentProfileEmpty => '目前設定為空';
+	@override String get serviceStartTimeout => '服務啟動逾時';
+	@override String get serviceRestartTimeout => '服務重新啟動逾時';
+	@override String get invalidFormatHtml => '無效格式: HTML';
+	@override String get invalidClashYaml => '無效的 Clash YAML 檔案: 找不到 proxies 或 proxy-providers';
+	@override String get hwidRequired => '伺服器已啟用 HWID 裝置限制，請開啟 "X-HWID" 後重試。';
+	@override String get hwidLimitReached => '已達到 X-HWID 限制。';
+	@override String get hwidMaxDevicesReached => '已達到 X-HWID 允許的最大裝置數量。';
+	@override String get profileEncryptedNoPassword => '設定已加密，但未提供解密密碼';
+	@override String get profileDecryptFailed => '解密設定失敗';
+	@override String get backupZipEmpty => '備份壓縮檔為空';
+	@override String get backupZipIncompatible => '備份壓縮檔不相容';
+	@override String unsupportedScheme({required Object p}) => '不支援的協定方案: ${p}';
+	@override String get addProfileRequestExists => '已有正在進行的新增設定請求';
+	@override String get addProfileCanceled => '新增設定失敗或已被使用者取消';
 }
 
 // Path: permission
@@ -584,6 +634,8 @@ extension on TranslationsZhTw {
 			'LaunchFailedScreen.invalidVersion' => '應用啟動失敗[無效版本]，請重新安裝應用',
 			'LaunchFailedScreen.systemVersionLow' => '應用啟動失敗[系統版本過低]',
 			'LaunchFailedScreen.invalidInstallPath' => '無效的安裝路徑，請重新安裝到有效路徑',
+			'LaunchFailedScreen.systemVersionLowDesc' => ({required Object current, required Object minimum}) => '目前版本: ${current}\n最低需求: ${minimum}',
+			'LaunchFailedScreen.exception' => '異常',
 			'PerAppAndroidScreen.title' => '分應用代理',
 			'PerAppAndroidScreen.whiteListMode' => '白名單模式',
 			'PerAppAndroidScreen.whiteListModeTip' => '啟用後:僅代理已勾選的App;未啟用:僅代理未勾選的App',
@@ -603,9 +655,16 @@ extension on TranslationsZhTw {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (經由代理,連接埠:${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN 未啟用',
 			'NetCheckScreen.routeTableSection' => '4. 路由表',
+			'NetCheckScreen.empty' => '<空>',
+			'NetCheckScreen.httpStatus' => ({required Object p}) => 'HTTP 狀態: ${p}',
+			'NetCheckScreen.os' => ({required Object p}) => '系統: ${p}',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => '新版本[${p}]已就緒',
 			'VersionUpdateScreen.update' => '重啟更新',
 			'VersionUpdateScreen.cancel' => '暫不更新',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => '安裝 ${p} 失敗 (結束代碼: ${code})',
+			'InAppWebViewScreen.androidVersionTooLow' => 'Android 版本過低，最低要求: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => '暫不支援 Linux 平台',
+			'InAppWebViewScreen.notInitialized' => '內建瀏覽器尚未初始化',
 			'loginScreen.login' => '登入',
 			'loginScreen.register' => '註冊帳號',
 			'loginScreen.forgotPassword' => '忘記密碼',
@@ -625,6 +684,8 @@ extension on TranslationsZhTw {
 			'loginScreen.unActivedProvider' => '登入功能未啟用',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => '編碼/別名請向${_root.loginScreen.provider}索取\n${_root.loginScreen.provider}接入請參考:${p}',
 			'loginScreen.providerDisclaimer' => '免責聲明:${_root.loginScreen.provider}為第三方服務,與本App無關',
+			'loginScreen.linuxWebLoginNotSupported' => 'Linux 平台暫不支援網頁登入',
+			'loginScreen.createSessionFailed' => '建立工作階段失敗，請檢查服務商或帳號',
 			'main.tray.menuOpen' => '開啟',
 			'main.tray.menuExit' => '退出',
 			'meta.enable' => '啟用',
@@ -872,6 +933,35 @@ extension on TranslationsZhTw {
 			'meta.profileUrlOrContent' => ({required Object p}) => '${p}設定連結',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[必填]，注意: 如果你的連結不是 ${_root.meta.profileUrlOrContent(p: p)}（例如 V2Ray 或 Sing-box），請先使用 Clash 線上轉換工具將其轉換為 ${_root.meta.profileUrlOrContent(p: p)}',
 			'meta.profileUrlOrContentCannotEmpty' => '設定連結不能為空',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p}不能為空',
+			'meta.alreadyExists' => ({required Object p}) => '${p}已存在',
+			'meta.unknownError' => '未知錯誤',
+			'meta.devMode' => '開發者模式',
+			'meta.icon' => '圖示',
+			'meta.format' => '格式',
+			'meta.behavior' => '行為',
+			'meta.unifiedDelay' => '統一延遲',
+			'meta.pprofAddress' => 'Pprof 位址',
+			'meta.qrcodeControllerNotInitialized' => 'QR Code 掃描器尚未初始化',
+			'meta.lanSyncPortFailed' => '取得區域網路同步可用連接埠失敗',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => '載入 ${p} 失敗: ${error}',
+			'meta.geoRuleSet' => 'Geo 規則集',
+			'meta.usernamePasswordHint' => '使用者名稱:密碼',
+			'meta.currentProfileEmpty' => '目前設定為空',
+			'meta.serviceStartTimeout' => '服務啟動逾時',
+			'meta.serviceRestartTimeout' => '服務重新啟動逾時',
+			'meta.invalidFormatHtml' => '無效格式: HTML',
+			'meta.invalidClashYaml' => '無效的 Clash YAML 檔案: 找不到 proxies 或 proxy-providers',
+			'meta.hwidRequired' => '伺服器已啟用 HWID 裝置限制，請開啟 "X-HWID" 後重試。',
+			'meta.hwidLimitReached' => '已達到 X-HWID 限制。',
+			'meta.hwidMaxDevicesReached' => '已達到 X-HWID 允許的最大裝置數量。',
+			'meta.profileEncryptedNoPassword' => '設定已加密，但未提供解密密碼',
+			'meta.profileDecryptFailed' => '解密設定失敗',
+			'meta.backupZipEmpty' => '備份壓縮檔為空',
+			'meta.backupZipIncompatible' => '備份壓縮檔不相容',
+			'meta.unsupportedScheme' => ({required Object p}) => '不支援的協定方案: ${p}',
+			'meta.addProfileRequestExists' => '已有正在進行的新增設定請求',
+			'meta.addProfileCanceled' => '新增設定失敗或已被使用者取消',
 			'permission.camera' => '相機',
 			'permission.screen' => '螢幕錄製',
 			'permission.appQuery' => '取得應用程式清單',

@@ -103,8 +103,10 @@ Future<void> run(List<String> args) async {
         if (VersionHelper.instance.majorVersion != 0 &&
             VersionHelper.instance.majorVersion < 10) {
           startFailedReason = StartFailedReason.systemVersionLow;
-          startFailedReasonDesc =
-              "Current: ${VersionHelper.instance.majorVersion}\nMinimum required: >= 10.0";
+          startFailedReasonDesc = t.LaunchFailedScreen.systemVersionLowDesc(
+            current: VersionHelper.instance.majorVersion,
+            minimum: ">= 10.0",
+          );
           break;
         }
       } else if (Platform.isAndroid) {
@@ -122,8 +124,10 @@ Future<void> run(List<String> args) async {
           } else {
             osVersion = "< 6.0";
           }
-          startFailedReasonDesc =
-              "Current: $osVersion\nMinimum required: >= 8.0";
+          startFailedReasonDesc = t.LaunchFailedScreen.systemVersionLowDesc(
+            current: osVersion,
+            minimum: ">= 8.0",
+          );
           break;
         }
       }

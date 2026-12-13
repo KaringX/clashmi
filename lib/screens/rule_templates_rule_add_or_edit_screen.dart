@@ -146,8 +146,8 @@ class _RuleTemplatesRuleAddOrEditScreenState
         DialogUtils.showAlertDialog(
           context,
           _type == "RULE-SET"
-              ? "${tcontext.meta.ruleProviders} can not be empty"
-              : "$_type can not be empty",
+              ? tcontext.meta.cannotBeEmpty(p: tcontext.meta.ruleProviders)
+              : tcontext.meta.cannotBeEmpty(p: _type),
         );
         return;
       }
@@ -171,7 +171,7 @@ class _RuleTemplatesRuleAddOrEditScreenState
     List<GroupItemOptions> options = [
       GroupItemOptions(
         stringPickerOptions: GroupItemStringPickerOptions(
-          name: "Type",
+          name: tcontext.meta.type,
           selected: _type,
           strings: RuleTemplate.getTypes(),
           onPicker: (String? selected) async {

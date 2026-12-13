@@ -161,7 +161,7 @@ class _AddProfileByScanQrcodeScanScreenState
                       if (controller == null) {
                         DialogUtils.showAlertDialog(
                           context,
-                          "controller is not initialized",
+                          tcontext.meta.qrcodeControllerNotInitialized,
                         );
                         return;
                       }

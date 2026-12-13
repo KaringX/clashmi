@@ -4,6 +4,7 @@ import 'package:clashmi/app/modules/board_session_persistent_manager.dart';
 import 'package:clashmi/app/modules/profile_manager.dart';
 import 'package:clashmi/app/modules/profile_patch_manager.dart';
 import 'package:clashmi/app/utils/log.dart';
+import 'package:clashmi/i18n/strings.g.dart';
 
 class XboardLogin {
   static final Map<int, Function()> onEventLogin = {};
@@ -19,9 +20,7 @@ class XboardLogin {
       email,
     );
     if (session == null || session.xboard == null) {
-      return BoardSessionLoginError(
-        message: "create session failed, check provider or account",
-      );
+      return BoardSessionLoginError(message: t.loginScreen.createSessionFailed);
     }
     Log.i('xboard: login, provider: ${provider.name}, email: $email');
     //session.xboard!.proxyUrl = "127.0.0.1:8888";

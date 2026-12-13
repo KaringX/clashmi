@@ -47,6 +47,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$UserAgreementScreen$en UserAgreementScreen = Translations$UserAgreementScreen$en._(_root);
 	late final Translations$VersionUpdateScreen$en VersionUpdateScreen = Translations$VersionUpdateScreen$en._(_root);
 	late final Translations$NetCheckScreen$en NetCheckScreen = Translations$NetCheckScreen$en._(_root);
+	late final Translations$InAppWebViewScreen$en InAppWebViewScreen = Translations$InAppWebViewScreen$en._(_root);
 	late final Translations$loginScreen$en loginScreen = Translations$loginScreen$en._(_root);
 	late final Translations$main$en main = Translations$main$en._(_root);
 	late final Translations$meta$en meta = Translations$meta$en._(_root);
@@ -129,6 +130,12 @@ class Translations$LaunchFailedScreen$en {
 
 	/// en: 'The installation path is invalid, please reinstall it to a valid path'
 	String get invalidInstallPath => 'The installation path is invalid, please reinstall it to a valid path';
+
+	/// en: 'Current: $current Minimum required: $minimum'
+	String systemVersionLowDesc({required Object current, required Object minimum}) => 'Current: ${current}\nMinimum required: ${minimum}';
+
+	/// en: 'Exception'
+	String get exception => 'Exception';
 }
 
 // Path: PerAppAndroidScreen
@@ -180,6 +187,9 @@ class Translations$VersionUpdateScreen$en {
 
 	/// en: 'Not Now'
 	String get cancel => 'Not Now';
+
+	/// en: 'Failed to install $p (exit code: $code)'
+	String installFailed({required Object p, required Object code}) => 'Failed to install ${p} (exit code: ${code})';
 }
 
 // Path: NetCheckScreen
@@ -231,6 +241,33 @@ class Translations$NetCheckScreen$en {
 
 	/// en: '4. Route Table'
 	String get routeTableSection => '4. Route Table';
+
+	/// en: '<empty>'
+	String get empty => '<empty>';
+
+	/// en: 'HTTP Status: $p'
+	String httpStatus({required Object p}) => 'HTTP Status: ${p}';
+
+	/// en: 'OS: $p'
+	String os({required Object p}) => 'OS: ${p}';
+}
+
+// Path: InAppWebViewScreen
+class Translations$InAppWebViewScreen$en {
+	Translations$InAppWebViewScreen$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Android version is too low, minimum required: >= 8.0'
+	String get androidVersionTooLow => 'Android version is too low, minimum required: >= 8.0';
+
+	/// en: 'Linux is not supported'
+	String get linuxNotSupported => 'Linux is not supported';
+
+	/// en: 'In-app WebView is not initialized'
+	String get notInitialized => 'In-app WebView is not initialized';
 }
 
 // Path: loginScreen
@@ -297,6 +334,12 @@ class Translations$loginScreen$en {
 
 	/// en: 'Disclaimer: Provider is a third-party service and is not affiliated with this app'
 	String get providerDisclaimer => 'Disclaimer: ${_root.loginScreen.provider} is a third-party service and is not affiliated with this app';
+
+	/// en: 'Linux platforms do not currently support web-based login'
+	String get linuxWebLoginNotSupported => 'Linux platforms do not currently support web-based login';
+
+	/// en: 'Failed to create session, please check provider or account'
+	String get createSessionFailed => 'Failed to create session, please check provider or account';
 }
 
 // Path: main
@@ -1051,6 +1094,93 @@ class Translations$meta$en {
 
 	/// en: 'Profile Link cannot be empty'
 	String get profileUrlOrContentCannotEmpty => 'Profile Link cannot be empty';
+
+	/// en: '$p cannot be empty'
+	String cannotBeEmpty({required Object p}) => '${p} cannot be empty';
+
+	/// en: '$p already exists'
+	String alreadyExists({required Object p}) => '${p} already exists';
+
+	/// en: 'Unknown error'
+	String get unknownError => 'Unknown error';
+
+	/// en: 'Dev Mode'
+	String get devMode => 'Dev Mode';
+
+	/// en: 'Icon'
+	String get icon => 'Icon';
+
+	/// en: 'Format'
+	String get format => 'Format';
+
+	/// en: 'Behavior'
+	String get behavior => 'Behavior';
+
+	/// en: 'Unified Delay'
+	String get unifiedDelay => 'Unified Delay';
+
+	/// en: 'Pprof Address'
+	String get pprofAddress => 'Pprof Address';
+
+	/// en: 'QR code scanner is not initialized'
+	String get qrcodeControllerNotInitialized => 'QR code scanner is not initialized';
+
+	/// en: 'Failed to get an available port for LAN Sync'
+	String get lanSyncPortFailed => 'Failed to get an available port for LAN Sync';
+
+	/// en: 'Failed to load $p: $error'
+	String loadFileFailed({required Object p, required Object error}) => 'Failed to load ${p}: ${error}';
+
+	/// en: 'Geo RuleSet'
+	String get geoRuleSet => 'Geo RuleSet';
+
+	/// en: 'username:password'
+	String get usernamePasswordHint => 'username:password';
+
+	/// en: 'Current profile is empty'
+	String get currentProfileEmpty => 'Current profile is empty';
+
+	/// en: 'Service start timeout'
+	String get serviceStartTimeout => 'Service start timeout';
+
+	/// en: 'Service restart timeout'
+	String get serviceRestartTimeout => 'Service restart timeout';
+
+	/// en: 'Invalid format: HTML'
+	String get invalidFormatHtml => 'Invalid format: HTML';
+
+	/// en: 'Invalid Clash YAML file: proxies and proxy-providers not found'
+	String get invalidClashYaml => 'Invalid Clash YAML file: proxies and proxy-providers not found';
+
+	/// en: 'The server has enabled HWID device restrictions; please enable your "X-HWID" and try again.'
+	String get hwidRequired => 'The server has enabled HWID device restrictions; please enable your "X-HWID" and try again.';
+
+	/// en: 'You have reached the X-HWID limit.'
+	String get hwidLimitReached => 'You have reached the X-HWID limit.';
+
+	/// en: 'You have reached the maximum number of devices for X-HWID.'
+	String get hwidMaxDevicesReached => 'You have reached the maximum number of devices for X-HWID.';
+
+	/// en: 'Profile is encrypted, but no password was provided'
+	String get profileEncryptedNoPassword => 'Profile is encrypted, but no password was provided';
+
+	/// en: 'Failed to decrypt profile'
+	String get profileDecryptFailed => 'Failed to decrypt profile';
+
+	/// en: 'Backup zip file is empty'
+	String get backupZipEmpty => 'Backup zip file is empty';
+
+	/// en: 'Backup zip file is not compatible'
+	String get backupZipIncompatible => 'Backup zip file is not compatible';
+
+	/// en: 'Unsupported scheme: $p'
+	String unsupportedScheme({required Object p}) => 'Unsupported scheme: ${p}';
+
+	/// en: 'An add-profile request is already in progress'
+	String get addProfileRequestExists => 'An add-profile request is already in progress';
+
+	/// en: 'Add profile failed or canceled by user'
+	String get addProfileCanceled => 'Add profile failed or canceled by user';
 }
 
 // Path: permission
@@ -1280,6 +1410,8 @@ extension on Translations {
 			'LaunchFailedScreen.invalidVersion' => 'The app failed to start [Invalid version], please reinstall the app',
 			'LaunchFailedScreen.systemVersionLow' => 'The app failed to start [system version too low]',
 			'LaunchFailedScreen.invalidInstallPath' => 'The installation path is invalid, please reinstall it to a valid path',
+			'LaunchFailedScreen.systemVersionLowDesc' => ({required Object current, required Object minimum}) => 'Current: ${current}\nMinimum required: ${minimum}',
+			'LaunchFailedScreen.exception' => 'Exception',
 			'PerAppAndroidScreen.title' => 'Per-App Proxy',
 			'PerAppAndroidScreen.whiteListMode' => 'Whitelist Mode',
 			'PerAppAndroidScreen.whiteListModeTip' => 'When enabled: only the apps that have been checked are proxied; when not enabled: only the apps that are not checked are proxied',
@@ -1288,6 +1420,7 @@ extension on Translations {
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'The new version[${p}] is ready',
 			'VersionUpdateScreen.update' => 'Restart To Update',
 			'VersionUpdateScreen.cancel' => 'Not Now',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => 'Failed to install ${p} (exit code: ${code})',
 			'NetCheckScreen.enterDomain' => 'Please enter a domain',
 			'NetCheckScreen.checking' => 'Checking...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'A query failed: ${p}',
@@ -1302,6 +1435,12 @@ extension on Translations {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (via Proxy, port: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN is not enabled',
 			'NetCheckScreen.routeTableSection' => '4. Route Table',
+			'NetCheckScreen.empty' => '<empty>',
+			'NetCheckScreen.httpStatus' => ({required Object p}) => 'HTTP Status: ${p}',
+			'NetCheckScreen.os' => ({required Object p}) => 'OS: ${p}',
+			'InAppWebViewScreen.androidVersionTooLow' => 'Android version is too low, minimum required: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'Linux is not supported',
+			'InAppWebViewScreen.notInitialized' => 'In-app WebView is not initialized',
 			'loginScreen.login' => 'Login',
 			'loginScreen.register' => 'Register Account',
 			'loginScreen.forgotPassword' => 'Forgot Password',
@@ -1321,6 +1460,8 @@ extension on Translations {
 			'loginScreen.unActivedProvider' => 'Login feature is not activated',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Please request the provider code/alias from your ${_root.loginScreen.provider}.\nFor ${_root.loginScreen.provider} integration, please refer to: ${p}',
 			'loginScreen.providerDisclaimer' => 'Disclaimer: ${_root.loginScreen.provider} is a third-party service and is not affiliated with this app',
+			'loginScreen.linuxWebLoginNotSupported' => 'Linux platforms do not currently support web-based login',
+			'loginScreen.createSessionFailed' => 'Failed to create session, please check provider or account',
 			'main.tray.menuOpen' => 'Open',
 			'main.tray.menuExit' => 'Exit',
 			'meta.enable' => 'Enable',
@@ -1568,6 +1709,35 @@ extension on Translations {
 			'meta.profileUrlOrContent' => ({required Object p}) => '${p} Profile Link',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[Required]. Note: If your link is not a ${_root.meta.profileUrlOrContent(p: p)} (for example, V2Ray or Sing-box), use the Clash online conversion tool to convert it to a ${_root.meta.profileUrlOrContent(p: p)}',
 			'meta.profileUrlOrContentCannotEmpty' => 'Profile Link cannot be empty',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p} cannot be empty',
+			'meta.alreadyExists' => ({required Object p}) => '${p} already exists',
+			'meta.unknownError' => 'Unknown error',
+			'meta.devMode' => 'Dev Mode',
+			'meta.icon' => 'Icon',
+			'meta.format' => 'Format',
+			'meta.behavior' => 'Behavior',
+			'meta.unifiedDelay' => 'Unified Delay',
+			'meta.pprofAddress' => 'Pprof Address',
+			'meta.qrcodeControllerNotInitialized' => 'QR code scanner is not initialized',
+			'meta.lanSyncPortFailed' => 'Failed to get an available port for LAN Sync',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => 'Failed to load ${p}: ${error}',
+			'meta.geoRuleSet' => 'Geo RuleSet',
+			'meta.usernamePasswordHint' => 'username:password',
+			'meta.currentProfileEmpty' => 'Current profile is empty',
+			'meta.serviceStartTimeout' => 'Service start timeout',
+			'meta.serviceRestartTimeout' => 'Service restart timeout',
+			'meta.invalidFormatHtml' => 'Invalid format: HTML',
+			'meta.invalidClashYaml' => 'Invalid Clash YAML file: proxies and proxy-providers not found',
+			'meta.hwidRequired' => 'The server has enabled HWID device restrictions; please enable your "X-HWID" and try again.',
+			'meta.hwidLimitReached' => 'You have reached the X-HWID limit.',
+			'meta.hwidMaxDevicesReached' => 'You have reached the maximum number of devices for X-HWID.',
+			'meta.profileEncryptedNoPassword' => 'Profile is encrypted, but no password was provided',
+			'meta.profileDecryptFailed' => 'Failed to decrypt profile',
+			'meta.backupZipEmpty' => 'Backup zip file is empty',
+			'meta.backupZipIncompatible' => 'Backup zip file is not compatible',
+			'meta.unsupportedScheme' => ({required Object p}) => 'Unsupported scheme: ${p}',
+			'meta.addProfileRequestExists' => 'An add-profile request is already in progress',
+			'meta.addProfileCanceled' => 'Add profile failed or canceled by user',
 			'permission.camera' => 'Camera',
 			'permission.screen' => 'Screen Recording',
 			'permission.appQuery' => 'Get Application List',

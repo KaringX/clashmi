@@ -10,7 +10,9 @@
         "invalidProfile": "應用啟動失敗[存取設定檔失敗]，請重新安裝應用",
         "invalidVersion": "應用啟動失敗[無效版本]，請重新安裝應用",
         "systemVersionLow": "應用啟動失敗[系統版本過低]",
-        "invalidInstallPath": "無效的安裝路徑，請重新安裝到有效路徑"
+        "invalidInstallPath": "無效的安裝路徑，請重新安裝到有效路徑",
+        "systemVersionLowDesc": "目前版本: $current\n最低需求: $minimum",
+        "exception": "異常"
     },
     "PerAppAndroidScreen": {
         "title": "分應用代理",
@@ -35,12 +37,21 @@
         "directHttpSection": "2. HTTP (經由TUN,請先啟用TUN)",
         "proxyHttpSection": "3. HTTP (經由代理,連接埠:$p)",
         "tunNotEnabled": "TUN 未啟用",
-        "routeTableSection": "4. 路由表"
+        "routeTableSection": "4. 路由表",
+        "empty": "<空>",
+        "httpStatus": "HTTP 狀態: $p",
+        "os": "系統: $p"
     },
     "VersionUpdateScreen": {
         "versionReady": "新版本[$p]已就緒",
         "update": "重啟更新",
-        "cancel": "暫不更新"
+        "cancel": "暫不更新",
+        "installFailed": "安裝 $p 失敗 (結束代碼: $code)"
+    },
+    "InAppWebViewScreen": {
+        "androidVersionTooLow": "Android 版本過低，最低要求: >= 8.0",
+        "linuxNotSupported": "暫不支援 Linux 平台",
+        "notInitialized": "內建瀏覽器尚未初始化"
     },
     "loginScreen": {
         "login": "登入",
@@ -61,7 +72,9 @@
         "unsupportedProviderType": "不支援的@:{loginScreen.provider}類型",
         "unActivedProvider": "登入功能未啟用",
         "providerLoginSupportRequired": "編碼/別名請向@:{loginScreen.provider}索取\n@:{loginScreen.provider}接入請參考:$p",
-        "providerDisclaimer": "免責聲明:@:{loginScreen.provider}為第三方服務,與本App無關"
+        "providerDisclaimer": "免責聲明:@:{loginScreen.provider}為第三方服務,與本App無關",
+        "linuxWebLoginNotSupported": "Linux 平台暫不支援網頁登入",
+        "createSessionFailed": "建立工作階段失敗，請檢查服務商或帳號"
     },
     "main": {
         "tray": {
@@ -314,7 +327,36 @@
         "profileAddUrlOrContent": "新增設定連結",
         "profileUrlOrContent": "$p設定連結",
         "profileUrlOrContentHit": "[必填]，注意: 如果你的連結不是 @:{meta.profileUrlOrContent}（例如 V2Ray 或 Sing-box），請先使用 Clash 線上轉換工具將其轉換為 @:{meta.profileUrlOrContent}",
-        "profileUrlOrContentCannotEmpty": "設定連結不能為空"
+        "profileUrlOrContentCannotEmpty": "設定連結不能為空",
+        "cannotBeEmpty": "$p不能為空",
+        "alreadyExists": "$p已存在",
+        "unknownError": "未知錯誤",
+        "devMode": "開發者模式",
+        "icon": "圖示",
+        "format": "格式",
+        "behavior": "行為",
+        "unifiedDelay": "統一延遲",
+        "pprofAddress": "Pprof 位址",
+        "qrcodeControllerNotInitialized": "QR Code 掃描器尚未初始化",
+        "lanSyncPortFailed": "取得區域網路同步可用連接埠失敗",
+        "loadFileFailed": "載入 $p 失敗: $error",
+        "geoRuleSet": "Geo 規則集",
+        "usernamePasswordHint": "使用者名稱:密碼",
+        "currentProfileEmpty": "目前設定為空",
+        "serviceStartTimeout": "服務啟動逾時",
+        "serviceRestartTimeout": "服務重新啟動逾時",
+        "invalidFormatHtml": "無效格式: HTML",
+        "invalidClashYaml": "無效的 Clash YAML 檔案: 找不到 proxies 或 proxy-providers",
+        "hwidRequired": "伺服器已啟用 HWID 裝置限制，請開啟 \"X-HWID\" 後重試。",
+        "hwidLimitReached": "已達到 X-HWID 限制。",
+        "hwidMaxDevicesReached": "已達到 X-HWID 允許的最大裝置數量。",
+        "profileEncryptedNoPassword": "設定已加密，但未提供解密密碼",
+        "profileDecryptFailed": "解密設定失敗",
+        "backupZipEmpty": "備份壓縮檔為空",
+        "backupZipIncompatible": "備份壓縮檔不相容",
+        "unsupportedScheme": "不支援的協定方案: $p",
+        "addProfileRequestExists": "已有正在進行的新增設定請求",
+        "addProfileCanceled": "新增設定失敗或已被使用者取消"
     },
     "permission": {
         "camera": "相機",

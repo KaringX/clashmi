@@ -44,6 +44,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$UserAgreementScreen$ar UserAgreementScreen = _Translations$UserAgreementScreen$ar._(_root);
 	@override late final _Translations$NetCheckScreen$ar NetCheckScreen = _Translations$NetCheckScreen$ar._(_root);
 	@override late final _Translations$VersionUpdateScreen$ar VersionUpdateScreen = _Translations$VersionUpdateScreen$ar._(_root);
+	@override late final _Translations$InAppWebViewScreen$ar InAppWebViewScreen = _Translations$InAppWebViewScreen$ar._(_root);
 	@override late final _Translations$loginScreen$ar loginScreen = _Translations$loginScreen$ar._(_root);
 	@override late final _Translations$main$ar main = _Translations$main$ar._(_root);
 	@override late final _Translations$meta$ar meta = _Translations$meta$ar._(_root);
@@ -97,6 +98,8 @@ class _Translations$LaunchFailedScreen$ar implements Translations$LaunchFailedSc
 	@override String get invalidVersion => 'فشل بدء تشغيل التطبيق [إصدار غير صالح]، يرجى إعادة تثبيت التطبيق';
 	@override String get systemVersionLow => 'فشل بدء تشغيل التطبيق [إصدار النظام منخفض جدًا]';
 	@override String get invalidInstallPath => 'مسار التثبيت غير صالح، يرجى إعادة تثبيته في مسار صالح';
+	@override String systemVersionLowDesc({required Object current, required Object minimum}) => 'الحالي: ${current}\nالحد الأدنى المطلوب: ${minimum}';
+	@override String get exception => 'استثناء';
 }
 
 // Path: PerAppAndroidScreen
@@ -143,6 +146,9 @@ class _Translations$NetCheckScreen$ar implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (عبر الوكيل، المنفذ: ${p})';
 	@override String get tunNotEnabled => 'TUN غير مفعّل';
 	@override String get routeTableSection => '4. جدول التوجيه';
+	@override String get empty => '<فارغ>';
+	@override String httpStatus({required Object p}) => 'حالة HTTP: ${p}';
+	@override String os({required Object p}) => 'نظام التشغيل: ${p}';
 }
 
 // Path: VersionUpdateScreen
@@ -155,6 +161,19 @@ class _Translations$VersionUpdateScreen$ar implements Translations$VersionUpdate
 	@override String versionReady({required Object p}) => 'الإصدار الجديد [${p}] جاهز';
 	@override String get update => 'أعد التشغيل للتحديث';
 	@override String get cancel => 'ليس الآن';
+	@override String installFailed({required Object p, required Object code}) => 'فشل تثبيت ${p} (رمز الخروج: ${code})';
+}
+
+// Path: InAppWebViewScreen
+class _Translations$InAppWebViewScreen$ar implements Translations$InAppWebViewScreen$en {
+	_Translations$InAppWebViewScreen$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'إصدار Android منخفض جدًا، الحد الأدنى المطلوب: >= 8.0';
+	@override String get linuxNotSupported => 'نظام Linux غير مدعوم';
+	@override String get notInitialized => 'لم تتم تهيئة WebView داخل التطبيق';
 }
 
 // Path: loginScreen
@@ -183,6 +202,8 @@ class _Translations$loginScreen$ar implements Translations$loginScreen$en {
 	@override String get unActivedProvider => 'ميزة تسجيل الدخول غير مفعلة';
 	@override String providerLoginSupportRequired({required Object p}) => 'يرجى طلب رمز/اسم مستعار المزوّد من ${_root.loginScreen.provider}.\nللاطلاع على تكامل ${_root.loginScreen.provider}، راجع: ${p}';
 	@override String get providerDisclaimer => 'إخلاء المسؤولية: ${_root.loginScreen.provider} هو خدمة تابعة لطرف ثالث ولا علاقة له بهذا التطبيق';
+	@override String get linuxWebLoginNotSupported => 'لا تدعم منصات Linux حاليًا تسجيل الدخول عبر الويب';
+	@override String get createSessionFailed => 'فشل إنشاء الجلسة، يرجى التحقق من مزود الخدمة أو الحساب';
 }
 
 // Path: main
@@ -447,6 +468,35 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String profileUrlOrContent({required Object p}) => 'رابط ملف تعريف ${p}';
 	@override String profileUrlOrContentHit({required Object p}) => '[مطلوب]، ملاحظة: إذا لم يكن رابطك ${_root.meta.profileUrlOrContent(p: p)} (مثل V2Ray أو Sing-box)، فاستخدم أداة التحويل عبر الإنترنت لـ Clash لتحويله إلى ${_root.meta.profileUrlOrContent(p: p)}';
 	@override String get profileUrlOrContentCannotEmpty => 'لا يمكن أن يكون رابط ملف التعريف فارغًا';
+	@override String cannotBeEmpty({required Object p}) => 'لا يمكن أن يكون ${p} فارغًا';
+	@override String alreadyExists({required Object p}) => '${p} موجود بالفعل';
+	@override String get unknownError => 'خطأ غير معروف';
+	@override String get devMode => 'وضع المطور';
+	@override String get icon => 'أيقونة';
+	@override String get format => 'التنسيق';
+	@override String get behavior => 'السلوك';
+	@override String get unifiedDelay => 'تأخير موحّد';
+	@override String get pprofAddress => 'عنوان Pprof';
+	@override String get qrcodeControllerNotInitialized => 'لم تتم تهيئة ماسح رمز الاستجابة السريعة';
+	@override String get lanSyncPortFailed => 'فشل الحصول على منفذ متاح لمزامنة الشبكة المحلية';
+	@override String loadFileFailed({required Object p, required Object error}) => 'فشل تحميل ${p}: ${error}';
+	@override String get geoRuleSet => 'مجموعة قواعد Geo';
+	@override String get usernamePasswordHint => 'اسم المستخدم:كلمة المرور';
+	@override String get currentProfileEmpty => 'ملف التعريف الحالي فارغ';
+	@override String get serviceStartTimeout => 'انتهت مهلة بدء الخدمة';
+	@override String get serviceRestartTimeout => 'انتهت مهلة إعادة تشغيل الخدمة';
+	@override String get invalidFormatHtml => 'تنسيق غير صالح: HTML';
+	@override String get invalidClashYaml => 'ملف Clash YAML غير صالح: لم يتم العثور على proxies أو proxy-providers';
+	@override String get hwidRequired => 'فعّل الخادم قيود الأجهزة عبر HWID؛ يرجى تفعيل "X-HWID" والمحاولة مرة أخرى.';
+	@override String get hwidLimitReached => 'لقد وصلت إلى الحد الأقصى لـ X-HWID.';
+	@override String get hwidMaxDevicesReached => 'لقد وصلت إلى الحد الأقصى لعدد الأجهزة لـ X-HWID.';
+	@override String get profileEncryptedNoPassword => 'ملف التعريف مشفر، ولكن لم يتم إدخال كلمة مرور';
+	@override String get profileDecryptFailed => 'فشل فك تشفير ملف التعريف';
+	@override String get backupZipEmpty => 'ملف النسخة الاحتياطية المضغوط فارغ';
+	@override String get backupZipIncompatible => 'ملف النسخة الاحتياطية المضغوط غير متوافق';
+	@override String unsupportedScheme({required Object p}) => 'مخطط غير مدعوم: ${p}';
+	@override String get addProfileRequestExists => 'يوجد طلب إضافة ملف تعريف قيد التنفيذ بالفعل';
+	@override String get addProfileCanceled => 'فشل إضافة ملف التعريف أو تم إلغاؤه بواسطة المستخدم';
 }
 
 // Path: permission
@@ -584,6 +634,8 @@ extension on TranslationsAr {
 			'LaunchFailedScreen.invalidVersion' => 'فشل بدء تشغيل التطبيق [إصدار غير صالح]، يرجى إعادة تثبيت التطبيق',
 			'LaunchFailedScreen.systemVersionLow' => 'فشل بدء تشغيل التطبيق [إصدار النظام منخفض جدًا]',
 			'LaunchFailedScreen.invalidInstallPath' => 'مسار التثبيت غير صالح، يرجى إعادة تثبيته في مسار صالح',
+			'LaunchFailedScreen.systemVersionLowDesc' => ({required Object current, required Object minimum}) => 'الحالي: ${current}\nالحد الأدنى المطلوب: ${minimum}',
+			'LaunchFailedScreen.exception' => 'استثناء',
 			'PerAppAndroidScreen.title' => 'وكيل لكل تطبيق',
 			'PerAppAndroidScreen.whiteListMode' => 'وضع القائمة البيضاء',
 			'PerAppAndroidScreen.whiteListModeTip' => 'عند التفعيل: تمر فقط التطبيقات المحددة عبر الوكيل؛ وعند التعطيل: تمر فقط التطبيقات غير المحددة عبر الوكيل',
@@ -603,9 +655,16 @@ extension on TranslationsAr {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (عبر الوكيل، المنفذ: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN غير مفعّل',
 			'NetCheckScreen.routeTableSection' => '4. جدول التوجيه',
+			'NetCheckScreen.empty' => '<فارغ>',
+			'NetCheckScreen.httpStatus' => ({required Object p}) => 'حالة HTTP: ${p}',
+			'NetCheckScreen.os' => ({required Object p}) => 'نظام التشغيل: ${p}',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'الإصدار الجديد [${p}] جاهز',
 			'VersionUpdateScreen.update' => 'أعد التشغيل للتحديث',
 			'VersionUpdateScreen.cancel' => 'ليس الآن',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => 'فشل تثبيت ${p} (رمز الخروج: ${code})',
+			'InAppWebViewScreen.androidVersionTooLow' => 'إصدار Android منخفض جدًا، الحد الأدنى المطلوب: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'نظام Linux غير مدعوم',
+			'InAppWebViewScreen.notInitialized' => 'لم تتم تهيئة WebView داخل التطبيق',
 			'loginScreen.login' => 'دخول',
 			'loginScreen.register' => 'إنشاء حساب',
 			'loginScreen.forgotPassword' => 'هل نسيت كلمة المرور',
@@ -625,6 +684,8 @@ extension on TranslationsAr {
 			'loginScreen.unActivedProvider' => 'ميزة تسجيل الدخول غير مفعلة',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'يرجى طلب رمز/اسم مستعار المزوّد من ${_root.loginScreen.provider}.\nللاطلاع على تكامل ${_root.loginScreen.provider}، راجع: ${p}',
 			'loginScreen.providerDisclaimer' => 'إخلاء المسؤولية: ${_root.loginScreen.provider} هو خدمة تابعة لطرف ثالث ولا علاقة له بهذا التطبيق',
+			'loginScreen.linuxWebLoginNotSupported' => 'لا تدعم منصات Linux حاليًا تسجيل الدخول عبر الويب',
+			'loginScreen.createSessionFailed' => 'فشل إنشاء الجلسة، يرجى التحقق من مزود الخدمة أو الحساب',
 			'main.tray.menuOpen' => 'فتح',
 			'main.tray.menuExit' => 'خروج',
 			'meta.enable' => 'تفعيل',
@@ -872,6 +933,35 @@ extension on TranslationsAr {
 			'meta.profileUrlOrContent' => ({required Object p}) => 'رابط ملف تعريف ${p}',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[مطلوب]، ملاحظة: إذا لم يكن رابطك ${_root.meta.profileUrlOrContent(p: p)} (مثل V2Ray أو Sing-box)، فاستخدم أداة التحويل عبر الإنترنت لـ Clash لتحويله إلى ${_root.meta.profileUrlOrContent(p: p)}',
 			'meta.profileUrlOrContentCannotEmpty' => 'لا يمكن أن يكون رابط ملف التعريف فارغًا',
+			'meta.cannotBeEmpty' => ({required Object p}) => 'لا يمكن أن يكون ${p} فارغًا',
+			'meta.alreadyExists' => ({required Object p}) => '${p} موجود بالفعل',
+			'meta.unknownError' => 'خطأ غير معروف',
+			'meta.devMode' => 'وضع المطور',
+			'meta.icon' => 'أيقونة',
+			'meta.format' => 'التنسيق',
+			'meta.behavior' => 'السلوك',
+			'meta.unifiedDelay' => 'تأخير موحّد',
+			'meta.pprofAddress' => 'عنوان Pprof',
+			'meta.qrcodeControllerNotInitialized' => 'لم تتم تهيئة ماسح رمز الاستجابة السريعة',
+			'meta.lanSyncPortFailed' => 'فشل الحصول على منفذ متاح لمزامنة الشبكة المحلية',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => 'فشل تحميل ${p}: ${error}',
+			'meta.geoRuleSet' => 'مجموعة قواعد Geo',
+			'meta.usernamePasswordHint' => 'اسم المستخدم:كلمة المرور',
+			'meta.currentProfileEmpty' => 'ملف التعريف الحالي فارغ',
+			'meta.serviceStartTimeout' => 'انتهت مهلة بدء الخدمة',
+			'meta.serviceRestartTimeout' => 'انتهت مهلة إعادة تشغيل الخدمة',
+			'meta.invalidFormatHtml' => 'تنسيق غير صالح: HTML',
+			'meta.invalidClashYaml' => 'ملف Clash YAML غير صالح: لم يتم العثور على proxies أو proxy-providers',
+			'meta.hwidRequired' => 'فعّل الخادم قيود الأجهزة عبر HWID؛ يرجى تفعيل "X-HWID" والمحاولة مرة أخرى.',
+			'meta.hwidLimitReached' => 'لقد وصلت إلى الحد الأقصى لـ X-HWID.',
+			'meta.hwidMaxDevicesReached' => 'لقد وصلت إلى الحد الأقصى لعدد الأجهزة لـ X-HWID.',
+			'meta.profileEncryptedNoPassword' => 'ملف التعريف مشفر، ولكن لم يتم إدخال كلمة مرور',
+			'meta.profileDecryptFailed' => 'فشل فك تشفير ملف التعريف',
+			'meta.backupZipEmpty' => 'ملف النسخة الاحتياطية المضغوط فارغ',
+			'meta.backupZipIncompatible' => 'ملف النسخة الاحتياطية المضغوط غير متوافق',
+			'meta.unsupportedScheme' => ({required Object p}) => 'مخطط غير مدعوم: ${p}',
+			'meta.addProfileRequestExists' => 'يوجد طلب إضافة ملف تعريف قيد التنفيذ بالفعل',
+			'meta.addProfileCanceled' => 'فشل إضافة ملف التعريف أو تم إلغاؤه بواسطة المستخدم',
 			'permission.camera' => 'الكاميرا',
 			'permission.screen' => 'تسجيل الشاشة',
 			'permission.appQuery' => 'الحصول على قائمة التطبيقات',

@@ -44,6 +44,7 @@ class TranslationsKo with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$UserAgreementScreen$ko UserAgreementScreen = _Translations$UserAgreementScreen$ko._(_root);
 	@override late final _Translations$NetCheckScreen$ko NetCheckScreen = _Translations$NetCheckScreen$ko._(_root);
 	@override late final _Translations$VersionUpdateScreen$ko VersionUpdateScreen = _Translations$VersionUpdateScreen$ko._(_root);
+	@override late final _Translations$InAppWebViewScreen$ko InAppWebViewScreen = _Translations$InAppWebViewScreen$ko._(_root);
 	@override late final _Translations$loginScreen$ko loginScreen = _Translations$loginScreen$ko._(_root);
 	@override late final _Translations$main$ko main = _Translations$main$ko._(_root);
 	@override late final _Translations$meta$ko meta = _Translations$meta$ko._(_root);
@@ -97,6 +98,8 @@ class _Translations$LaunchFailedScreen$ko implements Translations$LaunchFailedSc
 	@override String get invalidVersion => '앱 시작 실패 [유효하지 않은 버전], 앱을 다시 설치하세요';
 	@override String get systemVersionLow => '앱 시작 실패 [시스템 버전이 너무 낮음]';
 	@override String get invalidInstallPath => '설치 경로가 유효하지 않습니다. 유효한 경로에 다시 설치하세요';
+	@override String systemVersionLowDesc({required Object current, required Object minimum}) => '현재: ${current}\n최소 요구 사항: ${minimum}';
+	@override String get exception => '예외 오류';
 }
 
 // Path: PerAppAndroidScreen
@@ -143,6 +146,9 @@ class _Translations$NetCheckScreen$ko implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (프록시 경유, 포트: ${p})';
 	@override String get tunNotEnabled => 'TUN이 활성화되지 않았습니다';
 	@override String get routeTableSection => '4. 라우팅 테이블';
+	@override String get empty => '<비어 있음>';
+	@override String httpStatus({required Object p}) => 'HTTP 상태: ${p}';
+	@override String os({required Object p}) => 'OS: ${p}';
 }
 
 // Path: VersionUpdateScreen
@@ -155,6 +161,19 @@ class _Translations$VersionUpdateScreen$ko implements Translations$VersionUpdate
 	@override String versionReady({required Object p}) => '새 버전 [${p}]이 준비되었습니다';
 	@override String get update => '업데이트를 위해 재시작';
 	@override String get cancel => '나중에';
+	@override String installFailed({required Object p, required Object code}) => '${p} 설치에 실패했습니다 (종료 코드: ${code})';
+}
+
+// Path: InAppWebViewScreen
+class _Translations$InAppWebViewScreen$ko implements Translations$InAppWebViewScreen$en {
+	_Translations$InAppWebViewScreen$ko._(this._root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'Android 버전이 너무 낮습니다. 최소 요구 사항: >= 8.0';
+	@override String get linuxNotSupported => 'Linux 플랫폼은 지원되지 않습니다';
+	@override String get notInitialized => '앱 내 WebView가 초기화되지 않았습니다';
 }
 
 // Path: loginScreen
@@ -183,6 +202,8 @@ class _Translations$loginScreen$ko implements Translations$loginScreen$en {
 	@override String get unActivedProvider => '로그인 기능이 활성화되어 있지 않습니다';
 	@override String providerLoginSupportRequired({required Object p}) => '공급자 코드/별칭은 ${_root.loginScreen.provider}에 문의해 주세요.\n${_root.loginScreen.provider} 연동은 다음을 참고하세요: ${p}';
 	@override String get providerDisclaimer => '면책 조항: ${_root.loginScreen.provider}는 제3자 서비스이며, 본 앱과는 무관합니다';
+	@override String get linuxWebLoginNotSupported => 'Linux 플랫폼에서는 현재 웹 로그인을 지원하지 않습니다';
+	@override String get createSessionFailed => '세션 생성에 실패했습니다. 서비스 제공자 또는 계정을 확인하세요';
 }
 
 // Path: main
@@ -447,6 +468,35 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String profileUrlOrContent({required Object p}) => '${p} 프로필 링크';
 	@override String profileUrlOrContentHit({required Object p}) => '[필수], 주의: 링크가 ${_root.meta.profileUrlOrContent(p: p)}가 아닌 경우(V2Ray 또는 Sing-box 등) 먼저 Clash 온라인 변환 도구를 사용하여 ${_root.meta.profileUrlOrContent(p: p)}로 변환하세요';
 	@override String get profileUrlOrContentCannotEmpty => '프로필 링크는 비워둘 수 없습니다';
+	@override String cannotBeEmpty({required Object p}) => '${p}은(는) 비워둘 수 없습니다';
+	@override String alreadyExists({required Object p}) => '${p}이(가) 이미 존재합니다';
+	@override String get unknownError => '알 수 없는 오류';
+	@override String get devMode => '개발자 모드';
+	@override String get icon => '아이콘';
+	@override String get format => '형식';
+	@override String get behavior => '동작';
+	@override String get unifiedDelay => '통합 지연';
+	@override String get pprofAddress => 'Pprof 주소';
+	@override String get qrcodeControllerNotInitialized => 'QR 코드 스캐너가 초기화되지 않았습니다';
+	@override String get lanSyncPortFailed => 'LAN 동기화에 사용할 수 있는 포트를 가져오지 못했습니다';
+	@override String loadFileFailed({required Object p, required Object error}) => '${p} 로드에 실패했습니다: ${error}';
+	@override String get geoRuleSet => 'Geo 규칙 세트';
+	@override String get usernamePasswordHint => '사용자 이름:비밀번호';
+	@override String get currentProfileEmpty => '현재 프로필이 비어 있습니다';
+	@override String get serviceStartTimeout => '서비스 시작 시간이 초과되었습니다';
+	@override String get serviceRestartTimeout => '서비스 재시작 시간이 초과되었습니다';
+	@override String get invalidFormatHtml => '유효하지 않은 형식: HTML';
+	@override String get invalidClashYaml => '유효하지 않은 Clash YAML 파일: proxies 또는 proxy-providers를 찾을 수 없습니다';
+	@override String get hwidRequired => '서버에서 HWID 기기 제한이 활성화되어 있습니다. "X-HWID"를 활성화한 후 다시 시도하세요.';
+	@override String get hwidLimitReached => 'X-HWID 한도에 도달했습니다.';
+	@override String get hwidMaxDevicesReached => 'X-HWID의 최대 기기 수에 도달했습니다.';
+	@override String get profileEncryptedNoPassword => '프로필이 암호화되어 있지만 비밀번호가 입력되지 않았습니다';
+	@override String get profileDecryptFailed => '프로필 복호화에 실패했습니다';
+	@override String get backupZipEmpty => '백업 ZIP 파일이 비어 있습니다';
+	@override String get backupZipIncompatible => '백업 ZIP 파일이 호환되지 않습니다';
+	@override String unsupportedScheme({required Object p}) => '지원되지 않는 스킴: ${p}';
+	@override String get addProfileRequestExists => '프로필 추가 요청이 이미 진행 중입니다';
+	@override String get addProfileCanceled => '프로필 추가에 실패했거나 사용자가 취소했습니다';
 }
 
 // Path: permission
@@ -584,6 +634,8 @@ extension on TranslationsKo {
 			'LaunchFailedScreen.invalidVersion' => '앱 시작 실패 [유효하지 않은 버전], 앱을 다시 설치하세요',
 			'LaunchFailedScreen.systemVersionLow' => '앱 시작 실패 [시스템 버전이 너무 낮음]',
 			'LaunchFailedScreen.invalidInstallPath' => '설치 경로가 유효하지 않습니다. 유효한 경로에 다시 설치하세요',
+			'LaunchFailedScreen.systemVersionLowDesc' => ({required Object current, required Object minimum}) => '현재: ${current}\n최소 요구 사항: ${minimum}',
+			'LaunchFailedScreen.exception' => '예외 오류',
 			'PerAppAndroidScreen.title' => '앱별 프록시',
 			'PerAppAndroidScreen.whiteListMode' => '화이트리스트 모드',
 			'PerAppAndroidScreen.whiteListModeTip' => '활성화 시: 체크된 앱만 프록시됩니다. 비활성화 시: 체크되지 않은 앱만 프록시됩니다',
@@ -603,9 +655,16 @@ extension on TranslationsKo {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (프록시 경유, 포트: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN이 활성화되지 않았습니다',
 			'NetCheckScreen.routeTableSection' => '4. 라우팅 테이블',
+			'NetCheckScreen.empty' => '<비어 있음>',
+			'NetCheckScreen.httpStatus' => ({required Object p}) => 'HTTP 상태: ${p}',
+			'NetCheckScreen.os' => ({required Object p}) => 'OS: ${p}',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => '새 버전 [${p}]이 준비되었습니다',
 			'VersionUpdateScreen.update' => '업데이트를 위해 재시작',
 			'VersionUpdateScreen.cancel' => '나중에',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => '${p} 설치에 실패했습니다 (종료 코드: ${code})',
+			'InAppWebViewScreen.androidVersionTooLow' => 'Android 버전이 너무 낮습니다. 최소 요구 사항: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'Linux 플랫폼은 지원되지 않습니다',
+			'InAppWebViewScreen.notInitialized' => '앱 내 WebView가 초기화되지 않았습니다',
 			'loginScreen.login' => '로그인',
 			'loginScreen.register' => '계정 가입',
 			'loginScreen.forgotPassword' => '비밀번호 찾기',
@@ -625,6 +684,8 @@ extension on TranslationsKo {
 			'loginScreen.unActivedProvider' => '로그인 기능이 활성화되어 있지 않습니다',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => '공급자 코드/별칭은 ${_root.loginScreen.provider}에 문의해 주세요.\n${_root.loginScreen.provider} 연동은 다음을 참고하세요: ${p}',
 			'loginScreen.providerDisclaimer' => '면책 조항: ${_root.loginScreen.provider}는 제3자 서비스이며, 본 앱과는 무관합니다',
+			'loginScreen.linuxWebLoginNotSupported' => 'Linux 플랫폼에서는 현재 웹 로그인을 지원하지 않습니다',
+			'loginScreen.createSessionFailed' => '세션 생성에 실패했습니다. 서비스 제공자 또는 계정을 확인하세요',
 			'main.tray.menuOpen' => '열기',
 			'main.tray.menuExit' => '종료',
 			'meta.enable' => '활성화',
@@ -872,6 +933,35 @@ extension on TranslationsKo {
 			'meta.profileUrlOrContent' => ({required Object p}) => '${p} 프로필 링크',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[필수], 주의: 링크가 ${_root.meta.profileUrlOrContent(p: p)}가 아닌 경우(V2Ray 또는 Sing-box 등) 먼저 Clash 온라인 변환 도구를 사용하여 ${_root.meta.profileUrlOrContent(p: p)}로 변환하세요',
 			'meta.profileUrlOrContentCannotEmpty' => '프로필 링크는 비워둘 수 없습니다',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p}은(는) 비워둘 수 없습니다',
+			'meta.alreadyExists' => ({required Object p}) => '${p}이(가) 이미 존재합니다',
+			'meta.unknownError' => '알 수 없는 오류',
+			'meta.devMode' => '개발자 모드',
+			'meta.icon' => '아이콘',
+			'meta.format' => '형식',
+			'meta.behavior' => '동작',
+			'meta.unifiedDelay' => '통합 지연',
+			'meta.pprofAddress' => 'Pprof 주소',
+			'meta.qrcodeControllerNotInitialized' => 'QR 코드 스캐너가 초기화되지 않았습니다',
+			'meta.lanSyncPortFailed' => 'LAN 동기화에 사용할 수 있는 포트를 가져오지 못했습니다',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => '${p} 로드에 실패했습니다: ${error}',
+			'meta.geoRuleSet' => 'Geo 규칙 세트',
+			'meta.usernamePasswordHint' => '사용자 이름:비밀번호',
+			'meta.currentProfileEmpty' => '현재 프로필이 비어 있습니다',
+			'meta.serviceStartTimeout' => '서비스 시작 시간이 초과되었습니다',
+			'meta.serviceRestartTimeout' => '서비스 재시작 시간이 초과되었습니다',
+			'meta.invalidFormatHtml' => '유효하지 않은 형식: HTML',
+			'meta.invalidClashYaml' => '유효하지 않은 Clash YAML 파일: proxies 또는 proxy-providers를 찾을 수 없습니다',
+			'meta.hwidRequired' => '서버에서 HWID 기기 제한이 활성화되어 있습니다. "X-HWID"를 활성화한 후 다시 시도하세요.',
+			'meta.hwidLimitReached' => 'X-HWID 한도에 도달했습니다.',
+			'meta.hwidMaxDevicesReached' => 'X-HWID의 최대 기기 수에 도달했습니다.',
+			'meta.profileEncryptedNoPassword' => '프로필이 암호화되어 있지만 비밀번호가 입력되지 않았습니다',
+			'meta.profileDecryptFailed' => '프로필 복호화에 실패했습니다',
+			'meta.backupZipEmpty' => '백업 ZIP 파일이 비어 있습니다',
+			'meta.backupZipIncompatible' => '백업 ZIP 파일이 호환되지 않습니다',
+			'meta.unsupportedScheme' => ({required Object p}) => '지원되지 않는 스킴: ${p}',
+			'meta.addProfileRequestExists' => '프로필 추가 요청이 이미 진행 중입니다',
+			'meta.addProfileCanceled' => '프로필 추가에 실패했거나 사용자가 취소했습니다',
 			'permission.camera' => '카메라',
 			'permission.screen' => '화면 녹화',
 			'permission.appQuery' => '애플리케이션 목록 가져오기',

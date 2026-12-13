@@ -396,7 +396,7 @@ class ProfilePatchManager {
         if (profile.isRemote()) {
           return await update(profile.id);
         }
-        return ReturnResultError("file not exist: $filePath");
+        return ReturnResultError(t.meta.fileNotExist(p: filePath));
       }
       return await validFileContentFormat(filePath);
     } catch (err) {
@@ -486,7 +486,7 @@ class ProfilePatchManager {
     final savePath = path.join(await PathUtils.profilePatchsDir(), id);
     final file = File(filePath);
     if (!await file.exists()) {
-      return ReturnResultError("file not exist: $filePath");
+      return ReturnResultError(t.meta.fileNotExist(p: filePath));
     }
     try {
       await file.copy(savePath);
@@ -526,7 +526,7 @@ class ProfilePatchManager {
       if (content.startsWith("<!DOCTYPE html>") ||
           content.startsWith("<html")) {
         return ReturnResultError(
-          "$filename:invalid content format:\n\n$content",
+          "$filename: ${t.meta.invalidFormatHtml}\n\n$content",
         );
       }
     }
@@ -540,7 +540,7 @@ class ProfilePatchManager {
   }) async {
     final uri = Uri.tryParse(url);
     if (uri == null) {
-      return ReturnResult(error: ReturnResultError("invalid url"));
+      return ReturnResult(error: ReturnResultError(t.meta.urlInvalid));
     }
     final id = type == ProfilePatchFileType.yaml
         ? "${url.hashCode}.yaml"

@@ -44,6 +44,7 @@ class TranslationsRu with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$UserAgreementScreen$ru UserAgreementScreen = _Translations$UserAgreementScreen$ru._(_root);
 	@override late final _Translations$NetCheckScreen$ru NetCheckScreen = _Translations$NetCheckScreen$ru._(_root);
 	@override late final _Translations$VersionUpdateScreen$ru VersionUpdateScreen = _Translations$VersionUpdateScreen$ru._(_root);
+	@override late final _Translations$InAppWebViewScreen$ru InAppWebViewScreen = _Translations$InAppWebViewScreen$ru._(_root);
 	@override late final _Translations$loginScreen$ru loginScreen = _Translations$loginScreen$ru._(_root);
 	@override late final _Translations$main$ru main = _Translations$main$ru._(_root);
 	@override late final _Translations$meta$ru meta = _Translations$meta$ru._(_root);
@@ -97,6 +98,8 @@ class _Translations$LaunchFailedScreen$ru implements Translations$LaunchFailedSc
 	@override String get invalidVersion => 'Не удалось запустить приложение [Неверная версия], переустановите приложение';
 	@override String get systemVersionLow => 'Не удалось запустить приложение [Слишком низкая версия системы]';
 	@override String get invalidInstallPath => 'Путь установки недействителен, переустановите его по допустимому пути';
+	@override String systemVersionLowDesc({required Object current, required Object minimum}) => 'Текущая: ${current}\nМинимально требуется: ${minimum}';
+	@override String get exception => 'Исключение';
 }
 
 // Path: PerAppAndroidScreen
@@ -143,6 +146,9 @@ class _Translations$NetCheckScreen$ru implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (через прокси, порт: ${p})';
 	@override String get tunNotEnabled => 'TUN не включён';
 	@override String get routeTableSection => '4. Таблица маршрутов';
+	@override String get empty => '<пусто>';
+	@override String httpStatus({required Object p}) => 'Статус HTTP: ${p}';
+	@override String os({required Object p}) => 'ОС: ${p}';
 }
 
 // Path: VersionUpdateScreen
@@ -155,6 +161,19 @@ class _Translations$VersionUpdateScreen$ru implements Translations$VersionUpdate
 	@override String versionReady({required Object p}) => 'Новая версия [${p}] доступна';
 	@override String get update => 'Перезапустить';
 	@override String get cancel => 'Не сейчас';
+	@override String installFailed({required Object p, required Object code}) => 'Не удалось установить ${p} (код выхода: ${code})';
+}
+
+// Path: InAppWebViewScreen
+class _Translations$InAppWebViewScreen$ru implements Translations$InAppWebViewScreen$en {
+	_Translations$InAppWebViewScreen$ru._(this._root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'Версия Android слишком низкая, минимальные требования: >= 8.0';
+	@override String get linuxNotSupported => 'Платформа Linux не поддерживается';
+	@override String get notInitialized => 'Встроенный WebView не инициализирован';
 }
 
 // Path: loginScreen
@@ -183,6 +202,8 @@ class _Translations$loginScreen$ru implements Translations$loginScreen$en {
 	@override String get unActivedProvider => 'Функция входа не активирована';
 	@override String providerLoginSupportRequired({required Object p}) => 'Запросите код/алиас у вашего провайдера.\nИнструкцию по интеграции провайдера смотрите: ${p}';
 	@override String get providerDisclaimer => 'Отказ от ответственности: ${_root.loginScreen.provider} — это сторонний сервис и не связан с этим приложением';
+	@override String get linuxWebLoginNotSupported => 'Платформы Linux в настоящее время не поддерживают вход через веб-страницу';
+	@override String get createSessionFailed => 'Не удалось создать сессию, проверьте провайдера или аккаунт';
 }
 
 // Path: main
@@ -447,6 +468,35 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String profileUrlOrContent({required Object p}) => 'Ссылка на профиль ${p}';
 	@override String profileUrlOrContentHit({required Object p}) => '[Обязательно]. Внимание: если ваша ссылка не является ссылкой на профиль ${p} (например, V2Ray или Sing-box), сначала воспользуйтесь онлайн-конвертером Clash, чтобы преобразовать её в ссылку на профиль ${p}';
 	@override String get profileUrlOrContentCannotEmpty => 'Ссылка на подписку не может быть пустой';
+	@override String cannotBeEmpty({required Object p}) => 'Поле «${p}» не может быть пустым';
+	@override String alreadyExists({required Object p}) => '${p} уже существует';
+	@override String get unknownError => 'Неизвестная ошибка';
+	@override String get devMode => 'Режим разработчика';
+	@override String get icon => 'Значок';
+	@override String get format => 'Формат';
+	@override String get behavior => 'Поведение';
+	@override String get unifiedDelay => 'Единая задержка';
+	@override String get pprofAddress => 'Адрес Pprof';
+	@override String get qrcodeControllerNotInitialized => 'Сканер QR-кодов не инициализирован';
+	@override String get lanSyncPortFailed => 'Не удалось получить доступный порт для синхронизации по локальной сети';
+	@override String loadFileFailed({required Object p, required Object error}) => 'Не удалось загрузить ${p}: ${error}';
+	@override String get geoRuleSet => 'Набор Geo-правил';
+	@override String get usernamePasswordHint => 'имя_пользователя:пароль';
+	@override String get currentProfileEmpty => 'Текущий профиль пуст';
+	@override String get serviceStartTimeout => 'Превышено время ожидания запуска службы';
+	@override String get serviceRestartTimeout => 'Превышено время ожидания перезапуска службы';
+	@override String get invalidFormatHtml => 'Недопустимый формат: HTML';
+	@override String get invalidClashYaml => 'Недопустимый YAML-файл Clash: не найдены proxies или proxy-providers';
+	@override String get hwidRequired => 'Сервер включил ограничения устройств по HWID; включите "X-HWID" и повторите попытку.';
+	@override String get hwidLimitReached => 'Вы достигли лимита X-HWID.';
+	@override String get hwidMaxDevicesReached => 'Вы достигли максимального количества устройств для X-HWID.';
+	@override String get profileEncryptedNoPassword => 'Профиль зашифрован, но пароль не указан';
+	@override String get profileDecryptFailed => 'Не удалось расшифровать профиль';
+	@override String get backupZipEmpty => 'ZIP-архив резервной копии пуст';
+	@override String get backupZipIncompatible => 'ZIP-архив резервной копии несовместим';
+	@override String unsupportedScheme({required Object p}) => 'Неподдерживаемая схема: ${p}';
+	@override String get addProfileRequestExists => 'Запрос на добавление профиля уже выполняется';
+	@override String get addProfileCanceled => 'Добавление профиля не удалось или было отменено пользователем';
 }
 
 // Path: permission
@@ -584,6 +634,8 @@ extension on TranslationsRu {
 			'LaunchFailedScreen.invalidVersion' => 'Не удалось запустить приложение [Неверная версия], переустановите приложение',
 			'LaunchFailedScreen.systemVersionLow' => 'Не удалось запустить приложение [Слишком низкая версия системы]',
 			'LaunchFailedScreen.invalidInstallPath' => 'Путь установки недействителен, переустановите его по допустимому пути',
+			'LaunchFailedScreen.systemVersionLowDesc' => ({required Object current, required Object minimum}) => 'Текущая: ${current}\nМинимально требуется: ${minimum}',
+			'LaunchFailedScreen.exception' => 'Исключение',
 			'PerAppAndroidScreen.title' => 'Проксируемые приложения',
 			'PerAppAndroidScreen.whiteListMode' => 'Режим белого списка',
 			'PerAppAndroidScreen.whiteListModeTip' => 'Если включено: перенаправляются через прокси-сервер только те приложения, которые были отмечены. Если выключено: перенаправляются через прокси-сервер только те приложения, которые не были отмечены.',
@@ -603,9 +655,16 @@ extension on TranslationsRu {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (через прокси, порт: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN не включён',
 			'NetCheckScreen.routeTableSection' => '4. Таблица маршрутов',
+			'NetCheckScreen.empty' => '<пусто>',
+			'NetCheckScreen.httpStatus' => ({required Object p}) => 'Статус HTTP: ${p}',
+			'NetCheckScreen.os' => ({required Object p}) => 'ОС: ${p}',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'Новая версия [${p}] доступна',
 			'VersionUpdateScreen.update' => 'Перезапустить',
 			'VersionUpdateScreen.cancel' => 'Не сейчас',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => 'Не удалось установить ${p} (код выхода: ${code})',
+			'InAppWebViewScreen.androidVersionTooLow' => 'Версия Android слишком низкая, минимальные требования: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'Платформа Linux не поддерживается',
+			'InAppWebViewScreen.notInitialized' => 'Встроенный WebView не инициализирован',
 			'loginScreen.login' => 'Вход',
 			'loginScreen.register' => 'Зарегистрировать аккаунт',
 			'loginScreen.forgotPassword' => 'Забыли пароль',
@@ -625,6 +684,8 @@ extension on TranslationsRu {
 			'loginScreen.unActivedProvider' => 'Функция входа не активирована',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Запросите код/алиас у вашего провайдера.\nИнструкцию по интеграции провайдера смотрите: ${p}',
 			'loginScreen.providerDisclaimer' => 'Отказ от ответственности: ${_root.loginScreen.provider} — это сторонний сервис и не связан с этим приложением',
+			'loginScreen.linuxWebLoginNotSupported' => 'Платформы Linux в настоящее время не поддерживают вход через веб-страницу',
+			'loginScreen.createSessionFailed' => 'Не удалось создать сессию, проверьте провайдера или аккаунт',
 			'main.tray.menuOpen' => 'Открыть',
 			'main.tray.menuExit' => 'Выйти',
 			'meta.enable' => 'Включить',
@@ -872,6 +933,35 @@ extension on TranslationsRu {
 			'meta.profileUrlOrContent' => ({required Object p}) => 'Ссылка на профиль ${p}',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[Обязательно]. Внимание: если ваша ссылка не является ссылкой на профиль ${p} (например, V2Ray или Sing-box), сначала воспользуйтесь онлайн-конвертером Clash, чтобы преобразовать её в ссылку на профиль ${p}',
 			'meta.profileUrlOrContentCannotEmpty' => 'Ссылка на подписку не может быть пустой',
+			'meta.cannotBeEmpty' => ({required Object p}) => 'Поле «${p}» не может быть пустым',
+			'meta.alreadyExists' => ({required Object p}) => '${p} уже существует',
+			'meta.unknownError' => 'Неизвестная ошибка',
+			'meta.devMode' => 'Режим разработчика',
+			'meta.icon' => 'Значок',
+			'meta.format' => 'Формат',
+			'meta.behavior' => 'Поведение',
+			'meta.unifiedDelay' => 'Единая задержка',
+			'meta.pprofAddress' => 'Адрес Pprof',
+			'meta.qrcodeControllerNotInitialized' => 'Сканер QR-кодов не инициализирован',
+			'meta.lanSyncPortFailed' => 'Не удалось получить доступный порт для синхронизации по локальной сети',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => 'Не удалось загрузить ${p}: ${error}',
+			'meta.geoRuleSet' => 'Набор Geo-правил',
+			'meta.usernamePasswordHint' => 'имя_пользователя:пароль',
+			'meta.currentProfileEmpty' => 'Текущий профиль пуст',
+			'meta.serviceStartTimeout' => 'Превышено время ожидания запуска службы',
+			'meta.serviceRestartTimeout' => 'Превышено время ожидания перезапуска службы',
+			'meta.invalidFormatHtml' => 'Недопустимый формат: HTML',
+			'meta.invalidClashYaml' => 'Недопустимый YAML-файл Clash: не найдены proxies или proxy-providers',
+			'meta.hwidRequired' => 'Сервер включил ограничения устройств по HWID; включите "X-HWID" и повторите попытку.',
+			'meta.hwidLimitReached' => 'Вы достигли лимита X-HWID.',
+			'meta.hwidMaxDevicesReached' => 'Вы достигли максимального количества устройств для X-HWID.',
+			'meta.profileEncryptedNoPassword' => 'Профиль зашифрован, но пароль не указан',
+			'meta.profileDecryptFailed' => 'Не удалось расшифровать профиль',
+			'meta.backupZipEmpty' => 'ZIP-архив резервной копии пуст',
+			'meta.backupZipIncompatible' => 'ZIP-архив резервной копии несовместим',
+			'meta.unsupportedScheme' => ({required Object p}) => 'Неподдерживаемая схема: ${p}',
+			'meta.addProfileRequestExists' => 'Запрос на добавление профиля уже выполняется',
+			'meta.addProfileCanceled' => 'Добавление профиля не удалось или было отменено пользователем',
 			'permission.camera' => 'Камера',
 			'permission.screen' => 'Запись экрана',
 			'permission.appQuery' => 'Получить список приложений',

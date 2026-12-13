@@ -22,6 +22,7 @@ import 'package:clashmi/app/utils/log.dart';
 import 'package:clashmi/app/utils/path_utils.dart';
 import 'package:clashmi/app/utils/platform_utils.dart';
 import 'package:clashmi/app/utils/profile_decrypt_utils.dart';
+import 'package:clashmi/i18n/strings.g.dart';
 import 'package:intl/intl.dart';
 
 import 'package:libclash_vpn_service/state.dart';
@@ -483,7 +484,7 @@ class ProfileManager {
         if (profile.isRemote()) {
           return await update(profile.id);
         }
-        return ReturnResultError("file not exist: $filePath");
+        return ReturnResultError(t.meta.fileNotExist(p: filePath));
       }
       return await validFileContentFormat(filePath);
     } catch (err) {
@@ -527,7 +528,7 @@ class ProfileManager {
     final savePath = path.join(await PathUtils.profilesDir(), id);
     final file = File(filePath);
     if (!await file.exists()) {
-      return ReturnResultError("file not exist: $filePath");
+      return ReturnResultError(t.meta.fileNotExist(p: filePath));
     }
     try {
       await file.copy(savePath);
@@ -566,20 +567,18 @@ class ProfileManager {
   ) async {
     var file = File(filepath);
     if (!await file.exists()) {
-      return ReturnResultError("$file not exists:\n\n$filepath");
+      return ReturnResultError(t.meta.fileNotExist(p: filepath));
     }
     String content = await file.readAsString();
     content = content.trimLeft();
     if (content.startsWith("<!DOCTYPE html>") || content.startsWith("<html")) {
-      return ReturnResultError("Invalid format: html");
+      return ReturnResultError(t.meta.invalidFormatHtml);
     }
     if (content.startsWith(kArmorHeader) && content.contains(kArmorFooter)) {
       return null;
     }
     if (!content.contains("proxies") && !content.contains("proxy-providers")) {
-      return ReturnResultError(
-        "Invalid Clash Yaml file: proxies and proxy-providers not found",
-      );
+      return ReturnResultError(t.meta.invalidClashYaml);
     }
     return null;
   }
@@ -598,7 +597,7 @@ class ProfileManager {
   }) async {
     final uri = Uri.tryParse(url);
     if (uri == null) {
-      return ReturnResult(error: ReturnResultError("invalid url"));
+      return ReturnResult(error: ReturnResultError(t.meta.urlInvalid));
     }
     final id = "${url.hashCode}.yaml";
     final savePath = path.join(await PathUtils.profilesDir(), id);
@@ -966,17 +965,13 @@ class ProfileManager {
     final xHwidLimit = headers.value("x-hwid-limit");
     final xHwidMaxDevicesReached = headers.value("x-hwid-max-devices-reached");
     if (xHwidActive == "true" && xHwidNotSupported == "true") {
-      return ReturnResultError(
-        "The server has enabled HWID device restrictions; please enable your \"X-HWID\" and try again.",
-      );
+      return ReturnResultError(t.meta.hwidRequired);
     }
     if (xHwidLimit == "true") {
-      return ReturnResultError("You have reached the X-HWID limit.");
+      return ReturnResultError(t.meta.hwidLimitReached);
     }
     if (xHwidMaxDevicesReached == "true") {
-      return ReturnResultError(
-        "You have reached the maximum number of devices for X-HWID.",
-      );
+      return ReturnResultError(t.meta.hwidMaxDevicesReached);
     }
     return null;
   }
@@ -1138,7 +1133,7 @@ class ProfileManager {
       return null;
     }
     if (passwordAES.isEmpty) {
-      return ReturnResultError("profile is encrypted but no password provided");
+      return ReturnResultError(t.meta.profileEncryptedNoPassword);
     }
     final file = File(filePath);
     if (!await file.exists()) {
@@ -1147,7 +1142,7 @@ class ProfileManager {
     final content = await file.readAsString();
     final decodedContent = ProfileDecryptUtils.aesDecrypt(passwordAES, content);
     if (decodedContent == null) {
-      return ReturnResultError("decrypt profile failed");
+      return ReturnResultError(t.meta.profileDecryptFailed);
     }
 
     await file.writeAsString(decodedContent);
