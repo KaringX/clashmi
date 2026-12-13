@@ -49,6 +49,7 @@ class MyAppState extends State<MyApp>
   bool _windowVisibleForMac = false;
   bool linuxRotate180Fix = false;
   Tray? _tray;
+  StreamSubscription<AppLocale>? _localeSub;
   String _trafficOld = "";
   String _speedOld = "";
   @override
@@ -100,7 +101,9 @@ class MyAppState extends State<MyApp>
       });
     }
     AppLifecycleStateNofity.init();
-    //LocaleSettings.getLocaleStream().listen((event) {});
+    _localeSub = LocaleSettings.getLocaleStream().listen((_) {
+      _tray?.reloadMenu();
+    });
     String launchStartupArg = widget.args.firstWhere(
       (element) => element == AppArgs.launchStartup,
       orElse: () => '',
@@ -113,6 +116,8 @@ class MyAppState extends State<MyApp>
 
   @override
   void dispose() {
+    _localeSub?.cancel();
+    _localeSub = null;
     AppLifecycleStateNofity.uninit();
     WidgetsBinding.instance.removeObserver(this);
     if (PlatformUtils.isPC()) {
@@ -173,9 +178,8 @@ class MyAppState extends State<MyApp>
       providers: [ChangeNotifierProvider.value(value: Themes())],
       child: Consumer<Themes>(
         builder: (context, appTheme, _) {
-          Provider.of<Themes>(
-            context,
-          ).setTheme(SettingManager.getConfig().ui.theme, false);
+          Provider.of<Themes>(context)
+              .setTheme(SettingManager.getConfig().ui.theme, false);
           Widget app = Shortcuts(
             shortcuts: const {
               SingleActivator(LogicalKeyboardKey.select):
@@ -241,9 +245,8 @@ class MyAppState extends State<MyApp>
               builder: SettingManager.getConfig().ui.disableFontScaler
                   ? (context, widget) {
                       return MediaQuery(
-                        data: MediaQuery.of(
-                          context,
-                        ).copyWith(textScaler: TextScaler.noScaling),
+                        data: MediaQuery.of(context)
+                            .copyWith(textScaler: TextScaler.noScaling),
                         child: widget!,
                       );
                     }

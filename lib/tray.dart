@@ -11,7 +11,9 @@ import 'package:clashmi/i18n/strings.g.dart';
 import 'package:tray_manager/tray_manager.dart';
 
 class TrayMenuMode {
-  static List<MenuItem> getModeItem() {
+  void Function()? _onModeChanged;
+
+  List<MenuItem> init() {
     var menuItemRule = MenuItem.createWithLabelAndType(
       t.meta.rule,
       MenuItemType.checkbox,
@@ -64,10 +66,18 @@ class TrayMenuMode {
     }
 
     updateMenu();
-    ClashSettingManager.onEventModeChanged.add(() async {
+    _onModeChanged = () {
       updateMenu();
-    });
+    };
+    ClashSettingManager.onEventModeChanged.add(_onModeChanged!);
     return [menuItemRule, menuItemGlobal, menuItemDirect];
+  }
+
+  void uninit() {
+    if (_onModeChanged != null) {
+      ClashSettingManager.onEventModeChanged.remove(_onModeChanged);
+      _onModeChanged = null;
+    }
   }
 }
 
@@ -75,6 +85,7 @@ class TrayMenuConnected {
   Future<void> Function()? onDisconnect;
   Future<void> Function()? onOpen;
   Future<void> Function()? onExit;
+  final TrayMenuMode _menuMode = TrayMenuMode();
   MenuItem? _menuItemTUN;
   Menu? _menu;
 
@@ -153,7 +164,7 @@ class TrayMenuConnected {
         _menu!.addSeparator();
       }
 
-      final items = TrayMenuMode.getModeItem();
+      final items = _menuMode.init();
       for (var item in items) {
         _menu!.addItem(item);
       }
@@ -165,7 +176,10 @@ class TrayMenuConnected {
   }
 
   void uninit() {
+    _menuMode.uninit();
     _menu?.dispose();
+    _menu = null;
+    _menuItemTUN = null;
   }
 
   Menu? getMenu() {
@@ -188,6 +202,7 @@ class TrayMenuDisconnected {
   Future<void> Function()? onConnect;
   Future<void> Function()? onOpen;
   Future<void> Function()? onExit;
+  final TrayMenuMode _menuMode = TrayMenuMode();
   Menu? _menu;
 
   void init({
@@ -240,7 +255,7 @@ class TrayMenuDisconnected {
     if (!openExitOnly) {
       _menu!.addItem(menuItemConnect);
       _menu!.addSeparator();
-      final items = TrayMenuMode.getModeItem();
+      final items = _menuMode.init();
       for (var item in items) {
         _menu!.addItem(item);
       }
@@ -252,7 +267,9 @@ class TrayMenuDisconnected {
   }
 
   void uninit() {
+    _menuMode.uninit();
     _menu?.dispose();
+    _menu = null;
   }
 
   Menu? getMenu() {
@@ -265,6 +282,9 @@ class Tray {
   final TrayMenuConnected _trayConnected = TrayMenuConnected();
   final TrayMenuDisconnected _trayDisconnected = TrayMenuDisconnected();
   bool _isConnected = false;
+  bool _openExitOnly = false;
+  Future<void> Function()? _onOpen;
+  Future<void> Function()? _onExit;
 
   void init({
     bool openExitOnly = false,
@@ -274,6 +294,9 @@ class Tray {
     if (!PlatformUtils.isPC()) {
       return;
     }
+    _openExitOnly = openExitOnly;
+    _onOpen = onOpen;
+    _onExit = onExit;
 
     try {
       _trayIcon = TrayIcon.create();
@@ -300,27 +323,41 @@ class Tray {
       Log.e("Tray Icon initialization exception: $e");
     }
 
-    _trayConnected.init(
-      openExitOnly: openExitOnly,
-      onOpen: onOpen,
-      onExit: onExit,
-      onDisconnect: () async {
-        VpnActionHandler.vpnDisconnect?.call("menu", false);
-      },
-    );
-    _trayDisconnected.init(
-      openExitOnly: openExitOnly,
-      onOpen: onOpen,
-      onExit: onExit,
-      onConnect: () async {
-        VpnActionHandler.vpnConnect?.call("menu", false);
-      },
-    );
+    _initMenus();
     if (Platform.isLinux) {
       _updateContextMenu();
       _trayIcon!.setContextMenuTrigger(ContextMenuTrigger.clicked);
       _trayIcon!.setContextMenuTrigger(ContextMenuTrigger.rightClicked);
     }
+  }
+
+  void _initMenus() {
+    _trayConnected.init(
+      openExitOnly: _openExitOnly,
+      onOpen: _onOpen,
+      onExit: _onExit,
+      onDisconnect: () async {
+        VpnActionHandler.vpnDisconnect?.call("menu", false);
+      },
+    );
+    _trayDisconnected.init(
+      openExitOnly: _openExitOnly,
+      onOpen: _onOpen,
+      onExit: _onExit,
+      onConnect: () async {
+        VpnActionHandler.vpnConnect?.call("menu", false);
+      },
+    );
+  }
+
+  void reloadMenu() {
+    if (_trayIcon == null) {
+      return;
+    }
+    _trayConnected.uninit();
+    _trayDisconnected.uninit();
+    _initMenus();
+    _updateContextMenu();
   }
 
   void dispose() {

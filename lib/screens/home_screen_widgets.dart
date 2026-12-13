@@ -75,6 +75,7 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
   Timer? _timerConnectToCore;
   QuickActions? _quickActions;
   bool _quickActionWorking = false;
+  StreamSubscription<AppLocale>? _localeSub;
 
   //final ValueNotifier<String> _memory = ValueNotifier<String>(_kNoMemory);
   final ValueNotifier<String> _trafficSpeed = ValueNotifier<String>(_kNoSpeed);
@@ -115,6 +116,8 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
 
   @override
   void dispose() {
+    _localeSub?.cancel();
+    _localeSub = null;
     VPNService.onEventStateChanged.remove(_onStateChanged);
     AppLifecycleStateNofity.onStateResumed(hashCode, null);
     AppLifecycleStateNofity.onStatePaused(hashCode, null);
@@ -167,16 +170,35 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
         _quickActionWorking = false;
       });
 
+      await _updateQuickActionItems();
+      _localeSub?.cancel();
+      _localeSub = LocaleSettings.getLocaleStream().listen((_) {
+        _updateQuickActionItems();
+      });
+    } catch (err, stacktrace) {
+      Log.w("initQuickAction exception ${err.toString()}");
+    }
+  }
+
+  Future<void> _updateQuickActionItems() async {
+    if (_quickActions == null || (!Platform.isIOS && !Platform.isAndroid)) {
+      return;
+    }
+    try {
       await _quickActions!.setShortcutItems(<ShortcutItem>[
-        ShortcutItem(type: connect, localizedTitle: 'ON', icon: 'ic_launcher'),
         ShortcutItem(
-          type: disconnect,
-          localizedTitle: 'OFF',
+          type: AppSchemeActions.connectAction(),
+          localizedTitle: t.meta.connect,
+          icon: 'ic_launcher',
+        ),
+        ShortcutItem(
+          type: AppSchemeActions.disconnectAction(),
+          localizedTitle: t.meta.disconnect,
           icon: 'ic_launcher',
         ),
       ]);
     } catch (err, stacktrace) {
-      Log.w("initQuickAction exception ${err.toString()}");
+      Log.w("updateQuickActionItems exception ${err.toString()}");
     }
   }
 
