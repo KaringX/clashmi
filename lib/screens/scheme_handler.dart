@@ -6,6 +6,7 @@ import 'package:clashmi/app/utils/url_launcher_utils.dart';
 import 'package:clashmi/screens/add_profile_by_url_screen.dart';
 import 'package:clashmi/screens/dialog_utils.dart';
 import 'package:clashmi/app/utils/vpn_action_handler.dart';
+import 'package:clashmi/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -20,7 +21,7 @@ class SchemeHandler {
     //clash://reconnect
     Uri? uri = Uri.tryParse(url);
     if (uri == null) {
-      return ReturnResultError("parse url failed: $url");
+      return ReturnResultError("${t.meta.urlInvalid}: $url");
     }
     if (uri.isScheme(SystemSchemeUtils.getClashScheme()) ||
         uri.isScheme(SystemSchemeUtils.getClashMiScheme())) {
@@ -56,7 +57,7 @@ class SchemeHandler {
       }
     }
 
-    return ReturnResultError("unsupport scheme: ${uri.scheme}");
+    return ReturnResultError(t.meta.unsupportedScheme(p: uri.scheme));
   }
 
   static Future<ReturnResultError?> _installConfig(
@@ -110,7 +111,7 @@ class SchemeHandler {
     }
 
     if (url == null || url.isEmpty) {
-      return ReturnResultError("url empty");
+      return ReturnResultError(t.meta.urlCannotEmpty);
     }
 
     if (!context.mounted) {
@@ -136,7 +137,7 @@ class SchemeHandler {
   ) async {
     int kMaxPush = 1;
     if (AddProfileByUrlScreen.pushed >= kMaxPush) {
-      return ReturnResultError("addprofile request already exists");
+      return ReturnResultError(t.meta.addProfileRequestExists);
     }
     UrlLauncherUtils.closeWebview();
     if (!context.mounted) {
@@ -156,7 +157,7 @@ class SchemeHandler {
       ),
     );
     if (ok != true) {
-      return ReturnResultError("addprofile failed or canceled by user");
+      return ReturnResultError(t.meta.addProfileCanceled);
     }
     return null;
   }

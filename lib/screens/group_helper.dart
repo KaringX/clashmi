@@ -1715,7 +1715,7 @@ class GroupHelper {
         ],
         GroupItemOptions(
           textFormFieldOptions: GroupItemTextFieldOptions(
-            name: "Pprof Address",
+            name: tcontext.meta.pprofAddress,
             text: extensions.PprofAddr,
             hint: "127.0.0.1:4578",
             textWidthPercent: 0.5,
@@ -1743,7 +1743,7 @@ class GroupHelper {
       List<GroupItemOptions> options2 = [
         GroupItemOptions(
           stringPickerOptions: GroupItemStringPickerOptions(
-            name: "Unified Delay",
+            name: tcontext.meta.unifiedDelay,
             tips: "unified-delay",
             selected: unifiedDelaySelected,
             tupleStrings: unifiedDelayTuple,
@@ -1793,7 +1793,7 @@ class GroupHelper {
         ),
         GroupItemOptions(
           pushOptions: GroupItemPushOptions(
-            name: "Geo RuleSet",
+            name: tcontext.meta.geoRuleSet,
             tips: Platform.isIOS
                 ? "${tcontext.meta.geoRulesetTips}\n${tcontext.meta.asnNotSupportInIosTips}"
                 : tcontext.meta.geoRulesetTips,
@@ -2068,7 +2068,7 @@ class GroupHelper {
             name: tcontext.meta.authentication,
             tips: "authentication",
             text: setting.Authentication?.first,
-            hint: "username:password",
+            hint: tcontext.meta.usernamePasswordHint,
             readOnly: setting.AllowLan != true,
             textWidthPercent: 0.5,
             onChanged: setting.AllowLan != true
@@ -3149,8 +3149,10 @@ class GroupHelper {
       context,
       MaterialPageRoute(
         settings: GroupScreen.routeSettings("geo"),
-        builder: (context) =>
-            GroupScreen(title: "Geo RuleSet", getOptions: getOptions),
+        builder: (context) => GroupScreen(
+          title: tcontext.meta.geoRuleSet,
+          getOptions: getOptions,
+        ),
       ),
     );
   }

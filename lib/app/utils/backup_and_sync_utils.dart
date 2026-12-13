@@ -9,6 +9,7 @@ import 'package:clashmi/app/runtime/return_result.dart';
 import 'package:clashmi/app/utils/app_utils.dart';
 import 'package:clashmi/app/utils/path_utils.dart';
 import 'package:clashmi/app/utils/zip_utils.dart';
+import 'package:clashmi/i18n/strings.g.dart';
 import 'package:path/path.dart' as path;
 import 'package:tuple/tuple.dart';
 
@@ -61,7 +62,7 @@ class BackupAndSyncUtils {
       return result.error;
     }
     if (result.data!.isEmpty) {
-      return ReturnResultError('backup zip file is empty');
+      return ReturnResultError(t.meta.backupZipEmpty);
     }
 
     final expectedFileNames = getFileNamesFromList(getZipFileNameList());
@@ -71,7 +72,7 @@ class BackupAndSyncUtils {
     );
 
     if (intersection.isEmpty) {
-      return ReturnResultError('backup zip file is not compatible');
+      return ReturnResultError(t.meta.backupZipIncompatible);
     }
     return null;
   }

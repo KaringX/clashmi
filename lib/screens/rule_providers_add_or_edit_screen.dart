@@ -131,7 +131,7 @@ class _RuleProvidersAddOrEditScreenState
     if (_data.name.isEmpty) {
       DialogUtils.showAlertDialog(
         context,
-        "${tcontext.meta.name} can not be empty",
+        tcontext.meta.cannotBeEmpty(p: tcontext.meta.name),
       );
       return;
     }
@@ -141,7 +141,9 @@ class _RuleProvidersAddOrEditScreenState
       if (names.contains(_data.name)) {
         DialogUtils.showAlertDialog(
           context,
-          "${tcontext.meta.name}:${_data.name} already exists",
+          tcontext.meta.alreadyExists(
+            p: "${tcontext.meta.name}: ${_data.name}",
+          ),
         );
         return;
       }
@@ -149,21 +151,23 @@ class _RuleProvidersAddOrEditScreenState
       if ((widget.name != _data.name) && names.contains(_data.name)) {
         DialogUtils.showAlertDialog(
           context,
-          "${tcontext.meta.name}:${_data.name} already exists",
+          tcontext.meta.alreadyExists(
+            p: "${tcontext.meta.name}: ${_data.name}",
+          ),
         );
         return;
       }
     }
     if (_data.http != null) {
       if (_data.http!.url.isEmpty) {
-        DialogUtils.showAlertDialog(context, "url can not be empty");
+        DialogUtils.showAlertDialog(context, tcontext.meta.urlCannotEmpty);
         return;
       }
       final url = Uri.tryParse(_data.http!.url);
       if (url == null) {
         DialogUtils.showAlertDialog(
           context,
-          "url:${_data.http!.url} is invalid",
+          "${tcontext.meta.urlInvalid}: ${_data.http!.url}",
         );
         return;
       }
@@ -200,7 +204,7 @@ class _RuleProvidersAddOrEditScreenState
       ),
       GroupItemOptions(
         stringPickerOptions: GroupItemStringPickerOptions(
-          name: "Type",
+          name: tcontext.meta.type,
           tips: "type",
           selected: _data.type,
           strings: RuleProvider.getTypes(),
@@ -214,7 +218,7 @@ class _RuleProvidersAddOrEditScreenState
       if (_data.http != null) ...[
         GroupItemOptions(
           textFormFieldOptions: GroupItemTextFieldOptions(
-            name: "url",
+            name: tcontext.meta.url,
             tips: "url",
             text: _data.http!.url,
             hint: "https://e.com/rule.mrs[${tcontext.meta.required}]",
@@ -226,7 +230,7 @@ class _RuleProvidersAddOrEditScreenState
         ),
         GroupItemOptions(
           stringPickerOptions: GroupItemStringPickerOptions(
-            name: "Format",
+            name: tcontext.meta.format,
             tips: "format",
             selected: _data.http!.format,
             strings: RuleProviderHttp.getFormats(),
@@ -239,7 +243,7 @@ class _RuleProvidersAddOrEditScreenState
         ),
         GroupItemOptions(
           stringPickerOptions: GroupItemStringPickerOptions(
-            name: "Behavior",
+            name: tcontext.meta.behavior,
             tips: "behavior",
             selected: _data.http!.behavior,
             strings: RuleProviderHttp.getBehaviors(),

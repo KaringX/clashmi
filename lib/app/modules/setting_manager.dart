@@ -399,14 +399,37 @@ class SettingManager {
         }
       }
     } else {
-      String planguageTag = [
-        PlatformDispatcher.instance.locale.languageCode,
-        PlatformDispatcher.instance.locale.countryCode ?? "",
-      ].join("-");
-      for (var locale in AppLocale.values) {
-        if (locale.languageTag == planguageTag) {
-          languageTag = locale.languageTag;
-          break;
+      final platformLocale = PlatformDispatcher.instance.locale;
+      final langCode = platformLocale.languageCode.toLowerCase();
+      final scriptCode = (platformLocale.scriptCode ?? "").toLowerCase();
+      final countryCode = (platformLocale.countryCode ?? "").toUpperCase();
+
+      if (langCode == "zh") {
+        if (scriptCode == "hant" ||
+            countryCode == "TW" ||
+            countryCode == "HK" ||
+            countryCode == "MO") {
+          languageTag = AppLocale.zhTw.languageTag;
+        } else {
+          languageTag = AppLocale.zhCn.languageTag;
+        }
+      } else {
+        final planguageTag = countryCode.isNotEmpty
+            ? "$langCode-$countryCode"
+            : langCode;
+        for (var locale in AppLocale.values) {
+          if (locale.languageTag.toLowerCase() == planguageTag.toLowerCase()) {
+            languageTag = locale.languageTag;
+            break;
+          }
+        }
+        if (languageTag == "en" && langCode != "en") {
+          for (var locale in AppLocale.values) {
+            if (locale.languageCode.toLowerCase() == langCode) {
+              languageTag = locale.languageTag;
+              break;
+            }
+          }
         }
       }
     }

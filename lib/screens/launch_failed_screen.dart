@@ -91,7 +91,7 @@ class _LaunchFailedScreenState extends LasyRenderingState<LaunchFailedScreen> {
         StartFailedReason.invalidInstallPath) {
       error = tcontext.LaunchFailedScreen.invalidInstallPath;
     } else if (widget.startFailedReason == StartFailedReason.exception) {
-      error = "Exception";
+      error = tcontext.LaunchFailedScreen.exception;
     }
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),

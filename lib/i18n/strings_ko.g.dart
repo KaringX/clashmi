@@ -44,6 +44,7 @@ class TranslationsKo with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$UserAgreementScreen$ko UserAgreementScreen = _Translations$UserAgreementScreen$ko._(_root);
 	@override late final _Translations$NetCheckScreen$ko NetCheckScreen = _Translations$NetCheckScreen$ko._(_root);
 	@override late final _Translations$VersionUpdateScreen$ko VersionUpdateScreen = _Translations$VersionUpdateScreen$ko._(_root);
+	@override late final _Translations$InAppWebViewScreen$ko InAppWebViewScreen = _Translations$InAppWebViewScreen$ko._(_root);
 	@override late final _Translations$loginScreen$ko loginScreen = _Translations$loginScreen$ko._(_root);
 	@override late final _Translations$main$ko main = _Translations$main$ko._(_root);
 	@override late final _Translations$meta$ko meta = _Translations$meta$ko._(_root);
@@ -56,16 +57,16 @@ class TranslationsKo with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$overwriteMode$ko overwriteMode = _Translations$overwriteMode$ko._(_root);
 	@override String get protocolSniff => '프로토콜 스니핑';
 	@override String get protocolSniffOverrideDestination => '스니핑된 도메인 이름으로 연결 대상 주소 덮어쓰기';
-	@override String sendOrReceiveNotMatch({required Object p}) => '[${p}]를 사용하십시오';
-	@override String targetConnectFailed({required Object p}) => '[${p}] 연결 실패. 장치가 동일한 LAN에 있는지 확인하십시오';
-	@override String get edgeRuntimeNotInstalled => '현재 장치에 Edge WebView2 런타임이 설치되어 있지 않아 페이지를 표시할 수 없습니다. Edge WebView2 런타임(x64)을 다운로드하여 설치하고 앱을 다시 시작한 후 다시 시도하십시오。';
+	@override String sendOrReceiveNotMatch({required Object p}) => '[${p}]을(를) 사용하세요';
+	@override String targetConnectFailed({required Object p}) => '[${p}] 연결 실패. 장치가 동일한 LAN에 있는지 확인하세요';
+	@override String get edgeRuntimeNotInstalled => '현재 장치에 Edge WebView2 런타임이 설치되어 있지 않아 페이지를 표시할 수 없습니다. Edge WebView2 런타임(x64)을 다운로드하여 설치하고 앱을 다시 시작한 후 다시 시도하세요.';
 	@override Map<String, String> get locales => {
 		'en': 'English',
 		'zh-CN': '简体中文',
 		'zh-TW': '繁體中文',
 		'ja': '日本語',
 		'ko': '한국어',
-		'ar': 'عربي',
+		'ar': 'العربية',
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
@@ -92,11 +93,13 @@ class _Translations$LaunchFailedScreen$ko implements Translations$LaunchFailedSc
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get invalidProcess => '앱 시작 실패 [유효하지 않은 프로세스 이름], 앱을 별도의 디렉토리에 다시 설치하십시오';
-	@override String get invalidProfile => '앱 시작 실패 [프로필 액세스 실패], 앱을 다시 설치하십시오';
-	@override String get invalidVersion => '앱 시작 실패 [유효하지 않은 버전], 앱을 다시 설치하십시오';
+	@override String get invalidProcess => '앱 시작 실패 [유효하지 않은 프로세스 이름], 앱을 별도의 디렉토리에 다시 설치하세요';
+	@override String get invalidProfile => '앱 시작 실패 [프로필 액세스 실패], 앱을 다시 설치하세요';
+	@override String get invalidVersion => '앱 시작 실패 [유효하지 않은 버전], 앱을 다시 설치하세요';
 	@override String get systemVersionLow => '앱 시작 실패 [시스템 버전이 너무 낮음]';
-	@override String get invalidInstallPath => '설치 경로가 유효하지 않습니다. 유효한 경로에 다시 설치하십시오';
+	@override String get invalidInstallPath => '설치 경로가 유효하지 않습니다. 유효한 경로에 다시 설치하세요';
+	@override String systemVersionLowDesc({required Object current, required Object minimum}) => '현재: ${current}\n최소 요구 사항: ${minimum}';
+	@override String get exception => '예외 오류';
 }
 
 // Path: PerAppAndroidScreen
@@ -143,6 +146,9 @@ class _Translations$NetCheckScreen$ko implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (프록시 경유, 포트: ${p})';
 	@override String get tunNotEnabled => 'TUN이 활성화되지 않았습니다';
 	@override String get routeTableSection => '4. 라우팅 테이블';
+	@override String get empty => '<비어 있음>';
+	@override String httpStatus({required Object p}) => 'HTTP 상태: ${p}';
+	@override String os({required Object p}) => 'OS: ${p}';
 }
 
 // Path: VersionUpdateScreen
@@ -155,6 +161,19 @@ class _Translations$VersionUpdateScreen$ko implements Translations$VersionUpdate
 	@override String versionReady({required Object p}) => '새 버전 [${p}]이 준비되었습니다';
 	@override String get update => '업데이트를 위해 재시작';
 	@override String get cancel => '나중에';
+	@override String installFailed({required Object p, required Object code}) => '${p} 설치에 실패했습니다 (종료 코드: ${code})';
+}
+
+// Path: InAppWebViewScreen
+class _Translations$InAppWebViewScreen$ko implements Translations$InAppWebViewScreen$en {
+	_Translations$InAppWebViewScreen$ko._(this._root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'Android 버전이 너무 낮습니다. 최소 요구 사항: >= 8.0';
+	@override String get linuxNotSupported => 'Linux 플랫폼은 지원되지 않습니다';
+	@override String get notInitialized => '앱 내 WebView가 초기화되지 않았습니다';
 }
 
 // Path: loginScreen
@@ -183,6 +202,8 @@ class _Translations$loginScreen$ko implements Translations$loginScreen$en {
 	@override String get unActivedProvider => '로그인 기능이 활성화되어 있지 않습니다';
 	@override String providerLoginSupportRequired({required Object p}) => '공급자 코드/별칭은 ${_root.loginScreen.provider}에 문의해 주세요.\n${_root.loginScreen.provider} 연동은 다음을 참고하세요: ${p}';
 	@override String get providerDisclaimer => '면책 조항: ${_root.loginScreen.provider}는 제3자 서비스이며, 본 앱과는 무관합니다';
+	@override String get linuxWebLoginNotSupported => 'Linux 플랫폼에서는 현재 웹 로그인을 지원하지 않습니다';
+	@override String get createSessionFailed => '세션 생성에 실패했습니다. 서비스 제공자 또는 계정을 확인하세요';
 }
 
 // Path: main
@@ -221,8 +242,8 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get tips => '정보';
 	@override String get selectAll => '전체 선택';
 	@override String get copy => '복사';
-	@override String get paste => '반죽';
-	@override String get cut => '자르다';
+	@override String get paste => '붙여넣기';
+	@override String get cut => '잘라내기';
 	@override String get save => '저장';
 	@override String get ok => '확인';
 	@override String get cancel => '취소';
@@ -246,7 +267,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get connecting => '연결 중';
 	@override String get connectTimeout => '연결 시간 초과';
 	@override String get timeout => '시간 초과';
-	@override String get timeoutDuration => '시간 초과 기간';
+	@override String get timeoutDuration => '시간 초과 시간';
 	@override String get latency => '지연 시간';
 	@override String get latencyTest => '지연 시간 확인';
 	@override String get networkCheck => '네트워크 점검';
@@ -290,7 +311,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get overwriteTips => '원본 프로필 <- 사용자 정의 덮어쓰기 <- 앱 덮어쓰기';
 	@override String get noOverwrite => '덮어쓰지 않음';
 	@override String get overwriteSettings => '덮어쓰기 설정';
-	@override String get diversionTemplates => '전환 템플릿';
+	@override String get diversionTemplates => '라우팅 템플릿';
 	@override String get ruleProviders => '규칙 공급자';
 	@override String get ruleTemplates => '규칙 템플릿';
 	@override String get proxyGroupsTemplates => '프록시 그룹 템플릿';
@@ -318,10 +339,10 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get sniffer => '스니퍼';
 	@override String get userAgent => 'UserAgent';
 	@override String get launchAtStartup => '시작 시 실행';
-	@override String get launchAtStartupRunAsAdmin => 'Clash Mi를 관리자 권한으로 다시 시작하십시오';
-	@override String get needRunAsAdmin => '이 기능은 시스템 관리자 권한이 필요합니다. 관리자 권한으로 앱을 다시 시작하십시오';
+	@override String get launchAtStartupRunAsAdmin => 'Clash Mi를 관리자 권한으로 다시 시작하세요';
+	@override String get needRunAsAdmin => '이 기능은 시스템 관리자 권한이 필요합니다. 관리자 권한으로 앱을 다시 시작하세요';
 	@override String get portableMode => '포터블 모드';
-	@override String get portableModeDisableTips => '포터블 모드를 종료해야 하는 경우 [clashmi]를 종료하고 [clashmi.exe]와 동일한 디렉토리에 있는 [portable] 폴더를 수동으로 삭제하십시오';
+	@override String get portableModeDisableTips => '포터블 모드를 종료해야 하는 경우 [clashmi]를 종료하고 [clashmi.exe]와 동일한 디렉토리에 있는 [portable] 폴더를 수동으로 삭제하세요';
 	@override String get systemProxy => '시스템 프록시';
 	@override String get autoConnectAfterLaunch => '실행 후 자동 연결';
 	@override String get autoConnectAtBoot => '시스템 시작 후 자동 연결';
@@ -348,7 +369,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get qrcodeScan => 'QR 코드 스캔';
 	@override String get qrcodeScanResult => '스캔 결과';
 	@override String get qrcodeScanFromImage => '이미지에서 스캔';
-	@override String get qrcodeScanResultFailed => '이미지 분석 실패. 스크린샷이 유효한 QR 코드인지 확인하십시오';
+	@override String get qrcodeScanResultFailed => '이미지 분석 실패. 스크린샷이 유효한 QR 코드인지 확인하세요';
 	@override String get qrcodeScanResultEmpty => '스캔 결과가 비어 있습니다';
 	@override String get screenshot => '스크린샷';
 	@override String get backupAndSync => '백업 및 동기화';
@@ -360,7 +381,7 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get export => '내보내기';
 	@override String get send => '보내기';
 	@override String get receive => '받기';
-	@override String get sendConfirm => '보내기를 확인하시겠습니까?';
+	@override String get sendConfirm => '전송하시겠습니까?';
 	@override String get continueConnectConfirm => '계속 연결하시겠습니까?';
 	@override String get termOfUse => '서비스 약관';
 	@override String get privacyPolicy => '개인정보 보호정책';
@@ -379,10 +400,10 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get restartTakesEffect => '재시작 후 적용';
 	@override String get reconnectTakesEffect => '다시 연결 후 적용';
 	@override String get runtimeProfile => '런타임 프로필';
-	@override String get willCompleteAfterRebootInstall => '시스템 확장 설치를 완료하려면 장치를 재시작하십시오';
-	@override String get willCompleteAfterRebootUninstall => '시스템 확장 제거를 완료하려면 장치를 재시작하십시오';
-	@override String get requestNeedsUserApproval => '1. [시스템 설정]-[개인정보 보호 및 보안]에서 Clash Mi의 시스템 확장 설치를 [허용]하십시오\n2. [시스템 설정]-[일반]-[로그인 항목 및 확장 프로그램]-[네트워크 확장 프로그램]에서 [clashmiServiceSE]를 활성화하십시오\n완료 후 다시 연결하십시오';
-	@override String get FullDiskAccessPermissionRequired => '[시스템 설정]-[개인정보 보호 및 보안]-[전체 디스크 액세스]에서 clashmiServiceSE 권한을 활성화하고 다시 연결하십시오.';
+	@override String get willCompleteAfterRebootInstall => '시스템 확장 설치를 완료하려면 장치를 재시작하세요';
+	@override String get willCompleteAfterRebootUninstall => '시스템 확장 제거를 완료하려면 장치를 재시작하세요';
+	@override String get requestNeedsUserApproval => '1. [시스템 설정]-[개인정보 보호 및 보안]에서 Clash Mi의 시스템 확장 설치를 [허용]하세요\n2. [시스템 설정]-[일반]-[로그인 항목 및 확장 프로그램]-[네트워크 확장 프로그램]에서 [clashmiServiceSE]를 활성화하세요\n완료 후 다시 연결하세요';
+	@override String get FullDiskAccessPermissionRequired => '[시스템 설정]-[개인정보 보호 및 보안]-[전체 디스크 액세스]에서 clashmiServiceSE 권한을 활성화하고 다시 연결하세요.';
 	@override String get proxy => '프록시';
 	@override String get homeScreen => '홈 화면';
 	@override String get theme => '테마';
@@ -418,9 +439,9 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get settingApp => '앱 설정';
 	@override String get coreOverwrite => '코어 덮어쓰기';
 	@override String get iCloud => 'iCloud';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'LAN 동기화';
-	@override String get lanSyncNotQuitTips => '동기화가 완료될 때까지 이 화면을 종료하지 마십시오';
+	@override String get lanSyncNotQuitTips => '동기화가 완료될 때까지 이 화면을 종료하지 마세요';
 	@override String get deviceNoSpace => '디스크 공간 부족';
 	@override String get hideSystemApp => '시스템 앱 숨기기';
 	@override String get hideAppIcon => '앱 아이콘 숨기기';
@@ -444,9 +465,38 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get profileRulesAppendProxyTips => '규칙은 원본 설정의 [proxy-groups]에서 [url-test] 또는 [select] 유형의 첫 번째 프록시로 자동 설정됩니다';
 	@override String get profileImport => '프로필 파일 가져오기';
 	@override String get profileAddUrlOrContent => '프로필 링크 추가';
-	@override String profileUrlOrContent({required Object p}) => '${p} 설정 링크';
+	@override String profileUrlOrContent({required Object p}) => '${p} 프로필 링크';
 	@override String profileUrlOrContentHit({required Object p}) => '[필수], 주의: 링크가 ${_root.meta.profileUrlOrContent(p: p)}가 아닌 경우(V2Ray 또는 Sing-box 등) 먼저 Clash 온라인 변환 도구를 사용하여 ${_root.meta.profileUrlOrContent(p: p)}로 변환하세요';
 	@override String get profileUrlOrContentCannotEmpty => '프로필 링크는 비워둘 수 없습니다';
+	@override String cannotBeEmpty({required Object p}) => '${p}은(는) 비워둘 수 없습니다';
+	@override String alreadyExists({required Object p}) => '${p}이(가) 이미 존재합니다';
+	@override String get unknownError => '알 수 없는 오류';
+	@override String get devMode => '개발자 모드';
+	@override String get icon => '아이콘';
+	@override String get format => '형식';
+	@override String get behavior => '동작';
+	@override String get unifiedDelay => '통합 지연';
+	@override String get pprofAddress => 'Pprof 주소';
+	@override String get qrcodeControllerNotInitialized => 'QR 코드 스캐너가 초기화되지 않았습니다';
+	@override String get lanSyncPortFailed => 'LAN 동기화에 사용할 수 있는 포트를 가져오지 못했습니다';
+	@override String loadFileFailed({required Object p, required Object error}) => '${p} 로드에 실패했습니다: ${error}';
+	@override String get geoRuleSet => 'Geo 규칙 세트';
+	@override String get usernamePasswordHint => '사용자 이름:비밀번호';
+	@override String get currentProfileEmpty => '현재 프로필이 비어 있습니다';
+	@override String get serviceStartTimeout => '서비스 시작 시간이 초과되었습니다';
+	@override String get serviceRestartTimeout => '서비스 재시작 시간이 초과되었습니다';
+	@override String get invalidFormatHtml => '유효하지 않은 형식: HTML';
+	@override String get invalidClashYaml => '유효하지 않은 Clash YAML 파일: proxies 또는 proxy-providers를 찾을 수 없습니다';
+	@override String get hwidRequired => '서버에서 HWID 기기 제한이 활성화되어 있습니다. "X-HWID"를 활성화한 후 다시 시도하세요.';
+	@override String get hwidLimitReached => 'X-HWID 한도에 도달했습니다.';
+	@override String get hwidMaxDevicesReached => 'X-HWID의 최대 기기 수에 도달했습니다.';
+	@override String get profileEncryptedNoPassword => '프로필이 암호화되어 있지만 비밀번호가 입력되지 않았습니다';
+	@override String get profileDecryptFailed => '프로필 복호화에 실패했습니다';
+	@override String get backupZipEmpty => '백업 ZIP 파일이 비어 있습니다';
+	@override String get backupZipIncompatible => '백업 ZIP 파일이 호환되지 않습니다';
+	@override String unsupportedScheme({required Object p}) => '지원되지 않는 스킴: ${p}';
+	@override String get addProfileRequestExists => '프로필 추가 요청이 이미 진행 중입니다';
+	@override String get addProfileCanceled => '프로필 추가에 실패했거나 사용자가 취소했습니다';
 }
 
 // Path: permission
@@ -460,7 +510,7 @@ class _Translations$permission$ko implements Translations$permission$en {
 	@override String get screen => '화면 녹화';
 	@override String get appQuery => '애플리케이션 목록 가져오기';
 	@override String request({required Object p}) => '[${p}] 권한 켜기';
-	@override String requestNeed({required Object p}) => '[${p}] 권한을 켜주십시오';
+	@override String requestNeed({required Object p}) => '[${p}] 권한을 켜주세요';
 }
 
 // Path: tls
@@ -487,7 +537,7 @@ class _Translations$tun$ko implements Translations$tun$en {
 	@override String get stack => '네트워크 스택';
 	@override String get inet4Address => 'IPv4 주소 범위';
 	@override String get inet6Address => 'IPv6 주소 범위';
-	@override String get dnsHijack => 'DNS 하이제킹';
+	@override String get dnsHijack => 'DNS 하이재킹';
 	@override String get strictRoute => '엄격한 경로';
 	@override String get tunDefaultRoute => '기본 경로';
 	@override String get icmpForward => 'ICMP 전달';
@@ -503,7 +553,7 @@ class _Translations$dns$ko implements Translations$dns$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get listen => '청취 연설';
+	@override String get listen => '수신 대기 주소';
 	@override String get fakeIp => 'fake-ip';
 	@override String get fallback => '폴백(Fallback)';
 	@override String get preferH3 => 'DoH H3 우선';
@@ -579,11 +629,13 @@ extension on TranslationsKo {
 			'BackupAndSyncWebdavScreen.webdavRequired' => '비워둘 수 없습니다',
 			'BackupAndSyncWebdavScreen.webdavLoginFailed' => '로그인 실패:',
 			'BackupAndSyncWebdavScreen.webdavListFailed' => '파일 목록을 가져오지 못했습니다:',
-			'LaunchFailedScreen.invalidProcess' => '앱 시작 실패 [유효하지 않은 프로세스 이름], 앱을 별도의 디렉토리에 다시 설치하십시오',
-			'LaunchFailedScreen.invalidProfile' => '앱 시작 실패 [프로필 액세스 실패], 앱을 다시 설치하십시오',
-			'LaunchFailedScreen.invalidVersion' => '앱 시작 실패 [유효하지 않은 버전], 앱을 다시 설치하십시오',
+			'LaunchFailedScreen.invalidProcess' => '앱 시작 실패 [유효하지 않은 프로세스 이름], 앱을 별도의 디렉토리에 다시 설치하세요',
+			'LaunchFailedScreen.invalidProfile' => '앱 시작 실패 [프로필 액세스 실패], 앱을 다시 설치하세요',
+			'LaunchFailedScreen.invalidVersion' => '앱 시작 실패 [유효하지 않은 버전], 앱을 다시 설치하세요',
 			'LaunchFailedScreen.systemVersionLow' => '앱 시작 실패 [시스템 버전이 너무 낮음]',
-			'LaunchFailedScreen.invalidInstallPath' => '설치 경로가 유효하지 않습니다. 유효한 경로에 다시 설치하십시오',
+			'LaunchFailedScreen.invalidInstallPath' => '설치 경로가 유효하지 않습니다. 유효한 경로에 다시 설치하세요',
+			'LaunchFailedScreen.systemVersionLowDesc' => ({required Object current, required Object minimum}) => '현재: ${current}\n최소 요구 사항: ${minimum}',
+			'LaunchFailedScreen.exception' => '예외 오류',
 			'PerAppAndroidScreen.title' => '앱별 프록시',
 			'PerAppAndroidScreen.whiteListMode' => '화이트리스트 모드',
 			'PerAppAndroidScreen.whiteListModeTip' => '활성화 시: 체크된 앱만 프록시됩니다. 비활성화 시: 체크되지 않은 앱만 프록시됩니다',
@@ -603,9 +655,16 @@ extension on TranslationsKo {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (프록시 경유, 포트: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN이 활성화되지 않았습니다',
 			'NetCheckScreen.routeTableSection' => '4. 라우팅 테이블',
+			'NetCheckScreen.empty' => '<비어 있음>',
+			'NetCheckScreen.httpStatus' => ({required Object p}) => 'HTTP 상태: ${p}',
+			'NetCheckScreen.os' => ({required Object p}) => 'OS: ${p}',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => '새 버전 [${p}]이 준비되었습니다',
 			'VersionUpdateScreen.update' => '업데이트를 위해 재시작',
 			'VersionUpdateScreen.cancel' => '나중에',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => '${p} 설치에 실패했습니다 (종료 코드: ${code})',
+			'InAppWebViewScreen.androidVersionTooLow' => 'Android 버전이 너무 낮습니다. 최소 요구 사항: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'Linux 플랫폼은 지원되지 않습니다',
+			'InAppWebViewScreen.notInitialized' => '앱 내 WebView가 초기화되지 않았습니다',
 			'loginScreen.login' => '로그인',
 			'loginScreen.register' => '계정 가입',
 			'loginScreen.forgotPassword' => '비밀번호 찾기',
@@ -625,6 +684,8 @@ extension on TranslationsKo {
 			'loginScreen.unActivedProvider' => '로그인 기능이 활성화되어 있지 않습니다',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => '공급자 코드/별칭은 ${_root.loginScreen.provider}에 문의해 주세요.\n${_root.loginScreen.provider} 연동은 다음을 참고하세요: ${p}',
 			'loginScreen.providerDisclaimer' => '면책 조항: ${_root.loginScreen.provider}는 제3자 서비스이며, 본 앱과는 무관합니다',
+			'loginScreen.linuxWebLoginNotSupported' => 'Linux 플랫폼에서는 현재 웹 로그인을 지원하지 않습니다',
+			'loginScreen.createSessionFailed' => '세션 생성에 실패했습니다. 서비스 제공자 또는 계정을 확인하세요',
 			'main.tray.menuOpen' => '열기',
 			'main.tray.menuExit' => '종료',
 			'meta.enable' => '활성화',
@@ -646,8 +707,8 @@ extension on TranslationsKo {
 			'meta.tips' => '정보',
 			'meta.selectAll' => '전체 선택',
 			'meta.copy' => '복사',
-			'meta.paste' => '반죽',
-			'meta.cut' => '자르다',
+			'meta.paste' => '붙여넣기',
+			'meta.cut' => '잘라내기',
 			'meta.save' => '저장',
 			'meta.ok' => '확인',
 			'meta.cancel' => '취소',
@@ -671,7 +732,7 @@ extension on TranslationsKo {
 			'meta.connecting' => '연결 중',
 			'meta.connectTimeout' => '연결 시간 초과',
 			'meta.timeout' => '시간 초과',
-			'meta.timeoutDuration' => '시간 초과 기간',
+			'meta.timeoutDuration' => '시간 초과 시간',
 			'meta.latency' => '지연 시간',
 			'meta.latencyTest' => '지연 시간 확인',
 			'meta.networkCheck' => '네트워크 점검',
@@ -715,7 +776,7 @@ extension on TranslationsKo {
 			'meta.overwriteTips' => '원본 프로필 <- 사용자 정의 덮어쓰기 <- 앱 덮어쓰기',
 			'meta.noOverwrite' => '덮어쓰지 않음',
 			'meta.overwriteSettings' => '덮어쓰기 설정',
-			'meta.diversionTemplates' => '전환 템플릿',
+			'meta.diversionTemplates' => '라우팅 템플릿',
 			'meta.ruleProviders' => '규칙 공급자',
 			'meta.ruleTemplates' => '규칙 템플릿',
 			'meta.proxyGroupsTemplates' => '프록시 그룹 템플릿',
@@ -743,10 +804,10 @@ extension on TranslationsKo {
 			'meta.sniffer' => '스니퍼',
 			'meta.userAgent' => 'UserAgent',
 			'meta.launchAtStartup' => '시작 시 실행',
-			'meta.launchAtStartupRunAsAdmin' => 'Clash Mi를 관리자 권한으로 다시 시작하십시오',
-			'meta.needRunAsAdmin' => '이 기능은 시스템 관리자 권한이 필요합니다. 관리자 권한으로 앱을 다시 시작하십시오',
+			'meta.launchAtStartupRunAsAdmin' => 'Clash Mi를 관리자 권한으로 다시 시작하세요',
+			'meta.needRunAsAdmin' => '이 기능은 시스템 관리자 권한이 필요합니다. 관리자 권한으로 앱을 다시 시작하세요',
 			'meta.portableMode' => '포터블 모드',
-			'meta.portableModeDisableTips' => '포터블 모드를 종료해야 하는 경우 [clashmi]를 종료하고 [clashmi.exe]와 동일한 디렉토리에 있는 [portable] 폴더를 수동으로 삭제하십시오',
+			'meta.portableModeDisableTips' => '포터블 모드를 종료해야 하는 경우 [clashmi]를 종료하고 [clashmi.exe]와 동일한 디렉토리에 있는 [portable] 폴더를 수동으로 삭제하세요',
 			'meta.systemProxy' => '시스템 프록시',
 			'meta.autoConnectAfterLaunch' => '실행 후 자동 연결',
 			'meta.autoConnectAtBoot' => '시스템 시작 후 자동 연결',
@@ -773,7 +834,7 @@ extension on TranslationsKo {
 			'meta.qrcodeScan' => 'QR 코드 스캔',
 			'meta.qrcodeScanResult' => '스캔 결과',
 			'meta.qrcodeScanFromImage' => '이미지에서 스캔',
-			'meta.qrcodeScanResultFailed' => '이미지 분석 실패. 스크린샷이 유효한 QR 코드인지 확인하십시오',
+			'meta.qrcodeScanResultFailed' => '이미지 분석 실패. 스크린샷이 유효한 QR 코드인지 확인하세요',
 			'meta.qrcodeScanResultEmpty' => '스캔 결과가 비어 있습니다',
 			'meta.screenshot' => '스크린샷',
 			'meta.backupAndSync' => '백업 및 동기화',
@@ -785,7 +846,7 @@ extension on TranslationsKo {
 			'meta.export' => '내보내기',
 			'meta.send' => '보내기',
 			'meta.receive' => '받기',
-			'meta.sendConfirm' => '보내기를 확인하시겠습니까?',
+			'meta.sendConfirm' => '전송하시겠습니까?',
 			'meta.continueConnectConfirm' => '계속 연결하시겠습니까?',
 			'meta.termOfUse' => '서비스 약관',
 			'meta.privacyPolicy' => '개인정보 보호정책',
@@ -804,10 +865,10 @@ extension on TranslationsKo {
 			'meta.restartTakesEffect' => '재시작 후 적용',
 			'meta.reconnectTakesEffect' => '다시 연결 후 적용',
 			'meta.runtimeProfile' => '런타임 프로필',
-			'meta.willCompleteAfterRebootInstall' => '시스템 확장 설치를 완료하려면 장치를 재시작하십시오',
-			'meta.willCompleteAfterRebootUninstall' => '시스템 확장 제거를 완료하려면 장치를 재시작하십시오',
-			'meta.requestNeedsUserApproval' => '1. [시스템 설정]-[개인정보 보호 및 보안]에서 Clash Mi의 시스템 확장 설치를 [허용]하십시오\n2. [시스템 설정]-[일반]-[로그인 항목 및 확장 프로그램]-[네트워크 확장 프로그램]에서 [clashmiServiceSE]를 활성화하십시오\n완료 후 다시 연결하십시오',
-			'meta.FullDiskAccessPermissionRequired' => '[시스템 설정]-[개인정보 보호 및 보안]-[전체 디스크 액세스]에서 clashmiServiceSE 권한을 활성화하고 다시 연결하십시오.',
+			'meta.willCompleteAfterRebootInstall' => '시스템 확장 설치를 완료하려면 장치를 재시작하세요',
+			'meta.willCompleteAfterRebootUninstall' => '시스템 확장 제거를 완료하려면 장치를 재시작하세요',
+			'meta.requestNeedsUserApproval' => '1. [시스템 설정]-[개인정보 보호 및 보안]에서 Clash Mi의 시스템 확장 설치를 [허용]하세요\n2. [시스템 설정]-[일반]-[로그인 항목 및 확장 프로그램]-[네트워크 확장 프로그램]에서 [clashmiServiceSE]를 활성화하세요\n완료 후 다시 연결하세요',
+			'meta.FullDiskAccessPermissionRequired' => '[시스템 설정]-[개인정보 보호 및 보안]-[전체 디스크 액세스]에서 clashmiServiceSE 권한을 활성화하고 다시 연결하세요.',
 			'meta.proxy' => '프록시',
 			'meta.homeScreen' => '홈 화면',
 			'meta.theme' => '테마',
@@ -843,9 +904,9 @@ extension on TranslationsKo {
 			'meta.settingApp' => '앱 설정',
 			'meta.coreOverwrite' => '코어 덮어쓰기',
 			'meta.iCloud' => 'iCloud',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'LAN 동기화',
-			'meta.lanSyncNotQuitTips' => '동기화가 완료될 때까지 이 화면을 종료하지 마십시오',
+			'meta.lanSyncNotQuitTips' => '동기화가 완료될 때까지 이 화면을 종료하지 마세요',
 			'meta.deviceNoSpace' => '디스크 공간 부족',
 			'meta.hideSystemApp' => '시스템 앱 숨기기',
 			'meta.hideAppIcon' => '앱 아이콘 숨기기',
@@ -869,14 +930,43 @@ extension on TranslationsKo {
 			'meta.profileRulesAppendProxyTips' => '규칙은 원본 설정의 [proxy-groups]에서 [url-test] 또는 [select] 유형의 첫 번째 프록시로 자동 설정됩니다',
 			'meta.profileImport' => '프로필 파일 가져오기',
 			'meta.profileAddUrlOrContent' => '프로필 링크 추가',
-			'meta.profileUrlOrContent' => ({required Object p}) => '${p} 설정 링크',
+			'meta.profileUrlOrContent' => ({required Object p}) => '${p} 프로필 링크',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[필수], 주의: 링크가 ${_root.meta.profileUrlOrContent(p: p)}가 아닌 경우(V2Ray 또는 Sing-box 등) 먼저 Clash 온라인 변환 도구를 사용하여 ${_root.meta.profileUrlOrContent(p: p)}로 변환하세요',
 			'meta.profileUrlOrContentCannotEmpty' => '프로필 링크는 비워둘 수 없습니다',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p}은(는) 비워둘 수 없습니다',
+			'meta.alreadyExists' => ({required Object p}) => '${p}이(가) 이미 존재합니다',
+			'meta.unknownError' => '알 수 없는 오류',
+			'meta.devMode' => '개발자 모드',
+			'meta.icon' => '아이콘',
+			'meta.format' => '형식',
+			'meta.behavior' => '동작',
+			'meta.unifiedDelay' => '통합 지연',
+			'meta.pprofAddress' => 'Pprof 주소',
+			'meta.qrcodeControllerNotInitialized' => 'QR 코드 스캐너가 초기화되지 않았습니다',
+			'meta.lanSyncPortFailed' => 'LAN 동기화에 사용할 수 있는 포트를 가져오지 못했습니다',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => '${p} 로드에 실패했습니다: ${error}',
+			'meta.geoRuleSet' => 'Geo 규칙 세트',
+			'meta.usernamePasswordHint' => '사용자 이름:비밀번호',
+			'meta.currentProfileEmpty' => '현재 프로필이 비어 있습니다',
+			'meta.serviceStartTimeout' => '서비스 시작 시간이 초과되었습니다',
+			'meta.serviceRestartTimeout' => '서비스 재시작 시간이 초과되었습니다',
+			'meta.invalidFormatHtml' => '유효하지 않은 형식: HTML',
+			'meta.invalidClashYaml' => '유효하지 않은 Clash YAML 파일: proxies 또는 proxy-providers를 찾을 수 없습니다',
+			'meta.hwidRequired' => '서버에서 HWID 기기 제한이 활성화되어 있습니다. "X-HWID"를 활성화한 후 다시 시도하세요.',
+			'meta.hwidLimitReached' => 'X-HWID 한도에 도달했습니다.',
+			'meta.hwidMaxDevicesReached' => 'X-HWID의 최대 기기 수에 도달했습니다.',
+			'meta.profileEncryptedNoPassword' => '프로필이 암호화되어 있지만 비밀번호가 입력되지 않았습니다',
+			'meta.profileDecryptFailed' => '프로필 복호화에 실패했습니다',
+			'meta.backupZipEmpty' => '백업 ZIP 파일이 비어 있습니다',
+			'meta.backupZipIncompatible' => '백업 ZIP 파일이 호환되지 않습니다',
+			'meta.unsupportedScheme' => ({required Object p}) => '지원되지 않는 스킴: ${p}',
+			'meta.addProfileRequestExists' => '프로필 추가 요청이 이미 진행 중입니다',
+			'meta.addProfileCanceled' => '프로필 추가에 실패했거나 사용자가 취소했습니다',
 			'permission.camera' => '카메라',
 			'permission.screen' => '화면 녹화',
 			'permission.appQuery' => '애플리케이션 목록 가져오기',
 			'permission.request' => ({required Object p}) => '[${p}] 권한 켜기',
-			'permission.requestNeed' => ({required Object p}) => '[${p}] 권한을 켜주십시오',
+			'permission.requestNeed' => ({required Object p}) => '[${p}] 권한을 켜주세요',
 			'tls.insecure' => '인증서 검증 건너뛰기',
 			'tls.ignoreBadCertificate' => '인증서 오류 무시',
 			'tls.certificate' => '인증서',
@@ -885,14 +975,14 @@ extension on TranslationsKo {
 			'tun.stack' => '네트워크 스택',
 			'tun.inet4Address' => 'IPv4 주소 범위',
 			'tun.inet6Address' => 'IPv6 주소 범위',
-			'tun.dnsHijack' => 'DNS 하이제킹',
+			'tun.dnsHijack' => 'DNS 하이재킹',
 			'tun.strictRoute' => '엄격한 경로',
 			'tun.tunDefaultRoute' => '기본 경로',
 			'tun.icmpForward' => 'ICMP 전달',
 			'tun.allowBypass' => '앱이 VPN을 우회하도록 허용',
 			'tun.appendHttpProxy' => 'VPN에 HTTP 프록시 추가',
 			'tun.bypassHttpProxyDomain' => 'HTTP 프록시를 우회하도록 허용된 도메인',
-			'dns.listen' => '청취 연설',
+			'dns.listen' => '수신 대기 주소',
 			'dns.fakeIp' => 'fake-ip',
 			'dns.fallback' => '폴백(Fallback)',
 			'dns.preferH3' => 'DoH H3 우선',
@@ -918,15 +1008,15 @@ extension on TranslationsKo {
 			'overwriteMode.overwriteAppendToHead' => '덮어쓰기 - 맨 앞에 삽입',
 			'protocolSniff' => '프로토콜 스니핑',
 			'protocolSniffOverrideDestination' => '스니핑된 도메인 이름으로 연결 대상 주소 덮어쓰기',
-			'sendOrReceiveNotMatch' => ({required Object p}) => '[${p}]를 사용하십시오',
-			'targetConnectFailed' => ({required Object p}) => '[${p}] 연결 실패. 장치가 동일한 LAN에 있는지 확인하십시오',
-			'edgeRuntimeNotInstalled' => '현재 장치에 Edge WebView2 런타임이 설치되어 있지 않아 페이지를 표시할 수 없습니다. Edge WebView2 런타임(x64)을 다운로드하여 설치하고 앱을 다시 시작한 후 다시 시도하십시오。',
+			'sendOrReceiveNotMatch' => ({required Object p}) => '[${p}]을(를) 사용하세요',
+			'targetConnectFailed' => ({required Object p}) => '[${p}] 연결 실패. 장치가 동일한 LAN에 있는지 확인하세요',
+			'edgeRuntimeNotInstalled' => '현재 장치에 Edge WebView2 런타임이 설치되어 있지 않아 페이지를 표시할 수 없습니다. Edge WebView2 런타임(x64)을 다운로드하여 설치하고 앱을 다시 시작한 후 다시 시도하세요.',
 			'locales.en' => 'English',
 			'locales.zh-CN' => '简体中文',
 			'locales.zh-TW' => '繁體中文',
 			'locales.ja' => '日本語',
 			'locales.ko' => '한국어',
-			'locales.ar' => 'عربي',
+			'locales.ar' => 'العربية',
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',

@@ -47,6 +47,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$UserAgreementScreen$en UserAgreementScreen = Translations$UserAgreementScreen$en._(_root);
 	late final Translations$VersionUpdateScreen$en VersionUpdateScreen = Translations$VersionUpdateScreen$en._(_root);
 	late final Translations$NetCheckScreen$en NetCheckScreen = Translations$NetCheckScreen$en._(_root);
+	late final Translations$InAppWebViewScreen$en InAppWebViewScreen = Translations$InAppWebViewScreen$en._(_root);
 	late final Translations$loginScreen$en loginScreen = Translations$loginScreen$en._(_root);
 	late final Translations$main$en main = Translations$main$en._(_root);
 	late final Translations$meta$en meta = Translations$meta$en._(_root);
@@ -61,8 +62,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	/// en: 'Protocol Sniff'
 	String get protocolSniff => 'Protocol Sniff';
 
-	/// en: 'The Sniff domain name override the connection target address'
-	String get protocolSniffOverrideDestination => 'The Sniff domain name override the connection target address';
+	/// en: 'The sniffed domain name overrides the connection target address'
+	String get protocolSniffOverrideDestination => 'The sniffed domain name overrides the connection target address';
 
 	/// en: 'Please use [$p]'
 	String sendOrReceiveNotMatch({required Object p}) => 'Please use [${p}]';
@@ -79,7 +80,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 		'zh-TW': '繁體中文',
 		'ja': '日本語',
 		'ko': '한국어',
-		'ar': 'عربي',
+		'ar': 'العربية',
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
@@ -94,11 +95,11 @@ class Translations$BackupAndSyncWebdavScreen$en {
 
 	// Translations
 
-	/// en: 'Server Url'
-	String get webdavServerUrl => 'Server Url';
+	/// en: 'Server URL'
+	String get webdavServerUrl => 'Server URL';
 
-	/// en: 'Can not be empty'
-	String get webdavRequired => 'Can not be empty';
+	/// en: 'Cannot be empty'
+	String get webdavRequired => 'Cannot be empty';
 
 	/// en: 'Login failed:'
 	String get webdavLoginFailed => 'Login failed:';
@@ -129,6 +130,12 @@ class Translations$LaunchFailedScreen$en {
 
 	/// en: 'The installation path is invalid, please reinstall it to a valid path'
 	String get invalidInstallPath => 'The installation path is invalid, please reinstall it to a valid path';
+
+	/// en: 'Current: $current Minimum required: $minimum'
+	String systemVersionLowDesc({required Object current, required Object minimum}) => 'Current: ${current}\nMinimum required: ${minimum}';
+
+	/// en: 'Exception'
+	String get exception => 'Exception';
 }
 
 // Path: PerAppAndroidScreen
@@ -145,8 +152,8 @@ class Translations$PerAppAndroidScreen$en {
 	/// en: 'Whitelist Mode'
 	String get whiteListMode => 'Whitelist Mode';
 
-	/// en: 'When enabled: only the apps that have been checked are proxies; when not enabled: only the apps that are not checked are proxies'
-	String get whiteListModeTip => 'When enabled: only the apps that have been checked are proxies; when not enabled: only the apps that are not checked are proxies';
+	/// en: 'When enabled: only the apps that have been checked are proxied; when not enabled: only the apps that are not checked are proxied'
+	String get whiteListModeTip => 'When enabled: only the apps that have been checked are proxied; when not enabled: only the apps that are not checked are proxied';
 }
 
 // Path: UserAgreementScreen
@@ -180,6 +187,9 @@ class Translations$VersionUpdateScreen$en {
 
 	/// en: 'Not Now'
 	String get cancel => 'Not Now';
+
+	/// en: 'Failed to install $p (exit code: $code)'
+	String installFailed({required Object p, required Object code}) => 'Failed to install ${p} (exit code: ${code})';
 }
 
 // Path: NetCheckScreen
@@ -231,6 +241,33 @@ class Translations$NetCheckScreen$en {
 
 	/// en: '4. Route Table'
 	String get routeTableSection => '4. Route Table';
+
+	/// en: '<empty>'
+	String get empty => '<empty>';
+
+	/// en: 'HTTP Status: $p'
+	String httpStatus({required Object p}) => 'HTTP Status: ${p}';
+
+	/// en: 'OS: $p'
+	String os({required Object p}) => 'OS: ${p}';
+}
+
+// Path: InAppWebViewScreen
+class Translations$InAppWebViewScreen$en {
+	Translations$InAppWebViewScreen$en._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Android version is too low, minimum required: >= 8.0'
+	String get androidVersionTooLow => 'Android version is too low, minimum required: >= 8.0';
+
+	/// en: 'Linux is not supported'
+	String get linuxNotSupported => 'Linux is not supported';
+
+	/// en: 'In-app WebView is not initialized'
+	String get notInitialized => 'In-app WebView is not initialized';
 }
 
 // Path: loginScreen
@@ -280,8 +317,8 @@ class Translations$loginScreen$en {
 	/// en: 'Please enter valid email address'
 	String get validEmailRequired => 'Please enter valid email address';
 
-	/// en: 'Password length at least $minLength characters'
-	String passwordMinLength({required Object minLength}) => 'Password length at least ${minLength} characters';
+	/// en: 'Password must be at least $minLength characters'
+	String passwordMinLength({required Object minLength}) => 'Password must be at least ${minLength} characters';
 
 	/// en: 'Unsupported Provider'
 	String get unsupportedProvider => 'Unsupported ${_root.loginScreen.provider}';
@@ -297,6 +334,12 @@ class Translations$loginScreen$en {
 
 	/// en: 'Disclaimer: Provider is a third-party service and is not affiliated with this app'
 	String get providerDisclaimer => 'Disclaimer: ${_root.loginScreen.provider} is a third-party service and is not affiliated with this app';
+
+	/// en: 'Linux platforms do not currently support web-based login'
+	String get linuxWebLoginNotSupported => 'Linux platforms do not currently support web-based login';
+
+	/// en: 'Failed to create session, please check provider or account'
+	String get createSessionFailed => 'Failed to create session, please check provider or account';
 }
 
 // Path: main
@@ -338,14 +381,14 @@ class Translations$meta$en {
 	/// en: 'Added successfully'
 	String get addSuccess => 'Added successfully';
 
-	/// en: 'Add failed:$p'
-	String addFailed({required Object p}) => 'Add failed:${p}';
+	/// en: 'Add failed: $p'
+	String addFailed({required Object p}) => 'Add failed: ${p}';
 
 	/// en: 'Remove'
 	String get remove => 'Remove';
 
-	/// en: 'Are you sure to delete?'
-	String get removeConfirm => 'Are you sure to delete?';
+	/// en: 'Are you sure you want to delete?'
+	String get removeConfirm => 'Are you sure you want to delete?';
 
 	/// en: 'Edit'
 	String get edit => 'Edit';
@@ -383,8 +426,8 @@ class Translations$meta$en {
 	/// en: 'Save'
 	String get save => 'Save';
 
-	/// en: 'Ok'
-	String get ok => 'Ok';
+	/// en: 'OK'
+	String get ok => 'OK';
 
 	/// en: 'Cancel'
 	String get cancel => 'Cancel';
@@ -485,8 +528,8 @@ class Translations$meta$en {
 	/// en: 'Update interval'
 	String get updateInterval => 'Update interval';
 
-	/// en: 'Update failed:$p'
-	String updateFailed({required Object p}) => 'Update failed:${p}';
+	/// en: 'Update failed: $p'
+	String updateFailed({required Object p}) => 'Update failed: ${p}';
 
 	/// en: 'Minimum: 5m'
 	String get updateInterval5mTips => 'Minimum: 5m';
@@ -542,8 +585,8 @@ class Translations$meta$en {
 	/// en: 'Invalid URL'
 	String get urlInvalid => 'Invalid URL';
 
-	/// en: 'Link can not be empty'
-	String get urlCannotEmpty => 'Link can not be empty';
+	/// en: 'Link cannot be empty'
+	String get urlCannotEmpty => 'Link cannot be empty';
 
 	/// en: 'URL is too long (>8182)'
 	String get urlTooLong => 'URL is too long (>8182)';
@@ -596,8 +639,8 @@ class Translations$meta$en {
 	/// en: 'Proxy Group'
 	String get proxyGroups => 'Proxy Group';
 
-	/// en: 'Proxy Node list'
-	String get proxyNodeList => 'Proxy Node list';
+	/// en: 'Proxy Node List'
+	String get proxyNodeList => 'Proxy Node List';
 
 	/// en: 'The following proxy nodes have expired and have been automatically removed: $p'
 	String proxyNodeFailure({required Object p}) => 'The following proxy nodes have expired and have been automatically removed: ${p}';
@@ -632,8 +675,8 @@ class Translations$meta$en {
 	/// en: 'Delay Test URL'
 	String get delayTestUrl => 'Delay Test URL';
 
-	/// en: 'Delay Test Timeout(ms)'
-	String get delayTestTimeout => 'Delay Test Timeout(ms)';
+	/// en: 'Delay Test Timeout (ms)'
+	String get delayTestTimeout => 'Delay Test Timeout (ms)';
 
 	/// en: 'TUN'
 	String get tun => 'TUN';
@@ -647,8 +690,8 @@ class Translations$meta$en {
 	/// en: 'GEO'
 	String get geo => 'GEO';
 
-	/// en: 'Downloading Geo RuleSet by proxy'
-	String get geoDownloadByProxy => 'Downloading Geo RuleSet by proxy';
+	/// en: 'Download Geo RuleSet via proxy'
+	String get geoDownloadByProxy => 'Download Geo RuleSet via proxy';
 
 	/// en: 'Geosite/Geoip will be converted into the corresponding RuleSet'
 	String get geoRulesetTips => 'Geosite/Geoip will be converted into the corresponding RuleSet';
@@ -680,11 +723,11 @@ class Translations$meta$en {
 	/// en: 'System Proxy'
 	String get systemProxy => 'System Proxy';
 
-	/// en: 'Auto Connection after Launch'
-	String get autoConnectAfterLaunch => 'Auto Connection after Launch';
+	/// en: 'Auto Connect after Launch'
+	String get autoConnectAfterLaunch => 'Auto Connect after Launch';
 
-	/// en: 'Auto Connection after System Startup'
-	String get autoConnectAtBoot => 'Auto Connection after System Startup';
+	/// en: 'Auto Connect after System Startup'
+	String get autoConnectAtBoot => 'Auto Connect after System Startup';
 
 	/// en: 'System support is required; some systems may also require [auto-start] to be enabled.'
 	String get autoConnectAtBootTips => 'System support is required; some systems may also require [auto-start] to be enabled.';
@@ -800,8 +843,8 @@ class Translations$meta$en {
 	/// en: 'Terms of Service'
 	String get termOfUse => 'Terms of Service';
 
-	/// en: 'Privacy & Policy'
-	String get privacyPolicy => 'Privacy & Policy';
+	/// en: 'Privacy Policy'
+	String get privacyPolicy => 'Privacy Policy';
 
 	/// en: 'Log'
 	String get log => 'Log';
@@ -833,8 +876,8 @@ class Translations$meta$en {
 	/// en: 'Always-on Connection'
 	String get alwayOnVPN => 'Always-on Connection';
 
-	/// en: 'Disable Font scaling(Restart takes effect)'
-	String get disableFontScaler => 'Disable Font scaling(Restart takes effect)';
+	/// en: 'Disable Font Scaling (Restart takes effect)'
+	String get disableFontScaler => 'Disable Font Scaling (Restart takes effect)';
 
 	/// en: 'Rotate with the screen'
 	String get autoOrientation => 'Rotate with the screen';
@@ -851,11 +894,11 @@ class Translations$meta$en {
 	/// en: 'Please restart your device to complete the system extension installation'
 	String get willCompleteAfterRebootInstall => 'Please restart your device to complete the system extension installation';
 
-	/// en: 'Please restart your device to complete the the system extension uninstallation'
-	String get willCompleteAfterRebootUninstall => 'Please restart your device to complete the the system extension uninstallation';
+	/// en: 'Please restart your device to complete the system extension uninstallation'
+	String get willCompleteAfterRebootUninstall => 'Please restart your device to complete the system extension uninstallation';
 
-	/// en: '1. Please [Allow] Clash Mi to install system extensions in [System Settings]-[Privacy and Security] 2. [System Settings]-[General]-[Login Items Extensions]-[Network Extension] enable [clashmiServiceSE] reconnect after completion'
-	String get requestNeedsUserApproval => '1. Please [Allow] Clash Mi to install system extensions in [System Settings]-[Privacy and Security]\n2. [System Settings]-[General]-[Login Items Extensions]-[Network Extension] enable [clashmiServiceSE]\nreconnect after completion';
+	/// en: '1. Please [Allow] Clash Mi to install system extensions in [System Settings]-[Privacy and Security] 2. [System Settings]-[General]-[Login Items & Extensions]-[Network Extension] enable [clashmiServiceSE] Reconnect after completion'
+	String get requestNeedsUserApproval => '1. Please [Allow] Clash Mi to install system extensions in [System Settings]-[Privacy and Security]\n2. [System Settings]-[General]-[Login Items & Extensions]-[Network Extension] enable [clashmiServiceSE]\nReconnect after completion';
 
 	/// en: 'Please enable clashmiServiceSE permission in [System Settings]-[Privacy and Security]-[Full Disk Access] and reconnect.'
 	String get FullDiskAccessPermissionRequired => 'Please enable clashmiServiceSE permission in [System Settings]-[Privacy and Security]-[Full Disk Access] and reconnect.';
@@ -926,17 +969,17 @@ class Translations$meta$en {
 	/// en: 'Reorder'
 	String get sort => 'Reorder';
 
-	/// en: 'Recommend'
-	String get recommended => 'Recommend';
+	/// en: 'Recommended'
+	String get recommended => 'Recommended';
 
-	/// en: 'Inner Error:$p'
-	String innerError({required Object p}) => 'Inner Error:${p}';
+	/// en: 'Internal Error: $p'
+	String innerError({required Object p}) => 'Internal Error: ${p}';
 
 	/// en: 'Share'
 	String get share => 'Share';
 
-	/// en: 'Import From Clipboard'
-	String get importFromClipboard => 'Import From Clipboard';
+	/// en: 'Import from Clipboard'
+	String get importFromClipboard => 'Import from Clipboard';
 
 	/// en: 'Export to Clipboard'
 	String get exportToClipboard => 'Export to Clipboard';
@@ -965,8 +1008,8 @@ class Translations$meta$en {
 	/// en: 'iCloud'
 	String get iCloud => 'iCloud';
 
-	/// en: 'Webdav'
-	String get webdav => 'Webdav';
+	/// en: 'WebDAV'
+	String get webdav => 'WebDAV';
 
 	/// en: 'LAN Sync'
 	String get lanSync => 'LAN Sync';
@@ -992,14 +1035,14 @@ class Translations$meta$en {
 	/// en: 'Select File'
 	String get fileChoose => 'Select File';
 
-	/// en: 'The file path can not be empty'
-	String get filePathCannotEmpty => 'The file path can not be empty';
+	/// en: 'The file path cannot be empty'
+	String get filePathCannotEmpty => 'The file path cannot be empty';
 
-	/// en: 'File does not exist:$p'
-	String fileNotExist({required Object p}) => 'File does not exist:${p}';
+	/// en: 'File does not exist: $p'
+	String fileNotExist({required Object p}) => 'File does not exist: ${p}';
 
-	/// en: 'Invalid file type:$p'
-	String fileTypeInvalid({required Object p}) => 'Invalid file type:${p}';
+	/// en: 'Invalid file type: $p'
+	String fileTypeInvalid({required Object p}) => 'Invalid file type: ${p}';
 
 	/// en: 'UWP Network Isolation Exemptions'
 	String get uwpExemption => 'UWP Network Isolation Exemptions';
@@ -1049,8 +1092,95 @@ class Translations$meta$en {
 	/// en: '[Required]. Note: If your link is not a $p Profile Link (for example, V2Ray or Sing-box), use the Clash online conversion tool to convert it to a $p Profile Link'
 	String profileUrlOrContentHit({required Object p}) => '[Required]. Note: If your link is not a ${_root.meta.profileUrlOrContent(p: p)} (for example, V2Ray or Sing-box), use the Clash online conversion tool to convert it to a ${_root.meta.profileUrlOrContent(p: p)}';
 
-	/// en: 'Profile Link can not be empty'
-	String get profileUrlOrContentCannotEmpty => 'Profile Link can not be empty';
+	/// en: 'Profile Link cannot be empty'
+	String get profileUrlOrContentCannotEmpty => 'Profile Link cannot be empty';
+
+	/// en: '$p cannot be empty'
+	String cannotBeEmpty({required Object p}) => '${p} cannot be empty';
+
+	/// en: '$p already exists'
+	String alreadyExists({required Object p}) => '${p} already exists';
+
+	/// en: 'Unknown error'
+	String get unknownError => 'Unknown error';
+
+	/// en: 'Dev Mode'
+	String get devMode => 'Dev Mode';
+
+	/// en: 'Icon'
+	String get icon => 'Icon';
+
+	/// en: 'Format'
+	String get format => 'Format';
+
+	/// en: 'Behavior'
+	String get behavior => 'Behavior';
+
+	/// en: 'Unified Delay'
+	String get unifiedDelay => 'Unified Delay';
+
+	/// en: 'Pprof Address'
+	String get pprofAddress => 'Pprof Address';
+
+	/// en: 'QR code scanner is not initialized'
+	String get qrcodeControllerNotInitialized => 'QR code scanner is not initialized';
+
+	/// en: 'Failed to get an available port for LAN Sync'
+	String get lanSyncPortFailed => 'Failed to get an available port for LAN Sync';
+
+	/// en: 'Failed to load $p: $error'
+	String loadFileFailed({required Object p, required Object error}) => 'Failed to load ${p}: ${error}';
+
+	/// en: 'Geo RuleSet'
+	String get geoRuleSet => 'Geo RuleSet';
+
+	/// en: 'username:password'
+	String get usernamePasswordHint => 'username:password';
+
+	/// en: 'Current profile is empty'
+	String get currentProfileEmpty => 'Current profile is empty';
+
+	/// en: 'Service start timeout'
+	String get serviceStartTimeout => 'Service start timeout';
+
+	/// en: 'Service restart timeout'
+	String get serviceRestartTimeout => 'Service restart timeout';
+
+	/// en: 'Invalid format: HTML'
+	String get invalidFormatHtml => 'Invalid format: HTML';
+
+	/// en: 'Invalid Clash YAML file: proxies and proxy-providers not found'
+	String get invalidClashYaml => 'Invalid Clash YAML file: proxies and proxy-providers not found';
+
+	/// en: 'The server has enabled HWID device restrictions; please enable your "X-HWID" and try again.'
+	String get hwidRequired => 'The server has enabled HWID device restrictions; please enable your "X-HWID" and try again.';
+
+	/// en: 'You have reached the X-HWID limit.'
+	String get hwidLimitReached => 'You have reached the X-HWID limit.';
+
+	/// en: 'You have reached the maximum number of devices for X-HWID.'
+	String get hwidMaxDevicesReached => 'You have reached the maximum number of devices for X-HWID.';
+
+	/// en: 'Profile is encrypted, but no password was provided'
+	String get profileEncryptedNoPassword => 'Profile is encrypted, but no password was provided';
+
+	/// en: 'Failed to decrypt profile'
+	String get profileDecryptFailed => 'Failed to decrypt profile';
+
+	/// en: 'Backup zip file is empty'
+	String get backupZipEmpty => 'Backup zip file is empty';
+
+	/// en: 'Backup zip file is not compatible'
+	String get backupZipIncompatible => 'Backup zip file is not compatible';
+
+	/// en: 'Unsupported scheme: $p'
+	String unsupportedScheme({required Object p}) => 'Unsupported scheme: ${p}';
+
+	/// en: 'An add-profile request is already in progress'
+	String get addProfileRequestExists => 'An add-profile request is already in progress';
+
+	/// en: 'Add profile failed or canceled by user'
+	String get addProfileCanceled => 'Add profile failed or canceled by user';
 }
 
 // Path: permission
@@ -1073,8 +1203,8 @@ class Translations$permission$en {
 	/// en: 'Turn on [$p] permission'
 	String request({required Object p}) => 'Turn on [${p}] permission';
 
-	/// en: 'Please Turn on [$p] permission'
-	String requestNeed({required Object p}) => 'Please Turn on [${p}] permission';
+	/// en: 'Please turn on [$p] permission'
+	String requestNeed({required Object p}) => 'Please turn on [${p}] permission';
 }
 
 // Path: tls
@@ -1097,8 +1227,8 @@ class Translations$tls$en {
 	/// en: 'Private Key'
 	String get privateKey => 'Private Key';
 
-	/// en: 'Custom Certifactes'
-	String get customTrustCert => 'Custom Certifactes';
+	/// en: 'Custom Certificates'
+	String get customTrustCert => 'Custom Certificates';
 }
 
 // Path: tun
@@ -1173,7 +1303,7 @@ class Translations$dns$en {
 	String get fakeIPFilterMode => '${_root.dns.fakeIp} Filter Mode';
 
 	/// en: 'fake-ip Filter'
-	String get fakeIPFilter => 'fake-ip Filter';
+	String get fakeIPFilter => '${_root.dns.fakeIp} Filter';
 
 	/// en: 'Respect Rules'
 	String get respectRules => 'Respect Rules';
@@ -1226,8 +1356,8 @@ class Translations$profilePatchMode$en {
 	/// en: 'Built-in Overwrite'
 	String get overwrite => 'Built-in Overwrite';
 
-	/// en: 'Built-in - no Overwrite'
-	String get noOverwrite => 'Built-in - no Overwrite';
+	/// en: 'Built-in - No Overwrite'
+	String get noOverwrite => 'Built-in - No Overwrite';
 }
 
 // Path: overwriteMode
@@ -1271,8 +1401,8 @@ class Translations$main$tray$en {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'BackupAndSyncWebdavScreen.webdavServerUrl' => 'Server Url',
-			'BackupAndSyncWebdavScreen.webdavRequired' => 'Can not be empty',
+			'BackupAndSyncWebdavScreen.webdavServerUrl' => 'Server URL',
+			'BackupAndSyncWebdavScreen.webdavRequired' => 'Cannot be empty',
 			'BackupAndSyncWebdavScreen.webdavLoginFailed' => 'Login failed:',
 			'BackupAndSyncWebdavScreen.webdavListFailed' => 'Failed to get file list:',
 			'LaunchFailedScreen.invalidProcess' => 'The app failed to start [Invalid process name], please reinstall the app to a separate directory',
@@ -1280,14 +1410,17 @@ extension on Translations {
 			'LaunchFailedScreen.invalidVersion' => 'The app failed to start [Invalid version], please reinstall the app',
 			'LaunchFailedScreen.systemVersionLow' => 'The app failed to start [system version too low]',
 			'LaunchFailedScreen.invalidInstallPath' => 'The installation path is invalid, please reinstall it to a valid path',
+			'LaunchFailedScreen.systemVersionLowDesc' => ({required Object current, required Object minimum}) => 'Current: ${current}\nMinimum required: ${minimum}',
+			'LaunchFailedScreen.exception' => 'Exception',
 			'PerAppAndroidScreen.title' => 'Per-App Proxy',
 			'PerAppAndroidScreen.whiteListMode' => 'Whitelist Mode',
-			'PerAppAndroidScreen.whiteListModeTip' => 'When enabled: only the apps that have been checked are proxies; when not enabled: only the apps that are not checked are proxies',
+			'PerAppAndroidScreen.whiteListModeTip' => 'When enabled: only the apps that have been checked are proxied; when not enabled: only the apps that are not checked are proxied',
 			'UserAgreementScreen.privacyFirst' => 'Your Privacy Comes First',
 			'UserAgreementScreen.agreeAndContinue' => 'Accept & Continue',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'The new version[${p}] is ready',
 			'VersionUpdateScreen.update' => 'Restart To Update',
 			'VersionUpdateScreen.cancel' => 'Not Now',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => 'Failed to install ${p} (exit code: ${code})',
 			'NetCheckScreen.enterDomain' => 'Please enter a domain',
 			'NetCheckScreen.checking' => 'Checking...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'A query failed: ${p}',
@@ -1302,6 +1435,12 @@ extension on Translations {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (via Proxy, port: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN is not enabled',
 			'NetCheckScreen.routeTableSection' => '4. Route Table',
+			'NetCheckScreen.empty' => '<empty>',
+			'NetCheckScreen.httpStatus' => ({required Object p}) => 'HTTP Status: ${p}',
+			'NetCheckScreen.os' => ({required Object p}) => 'OS: ${p}',
+			'InAppWebViewScreen.androidVersionTooLow' => 'Android version is too low, minimum required: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'Linux is not supported',
+			'InAppWebViewScreen.notInitialized' => 'In-app WebView is not initialized',
 			'loginScreen.login' => 'Login',
 			'loginScreen.register' => 'Register Account',
 			'loginScreen.forgotPassword' => 'Forgot Password',
@@ -1315,12 +1454,14 @@ extension on Translations {
 			'loginScreen.password' => 'Password',
 			'loginScreen.passwordRequired' => 'Please enter password',
 			'loginScreen.validEmailRequired' => 'Please enter valid email address',
-			'loginScreen.passwordMinLength' => ({required Object minLength}) => 'Password length at least ${minLength} characters',
+			'loginScreen.passwordMinLength' => ({required Object minLength}) => 'Password must be at least ${minLength} characters',
 			'loginScreen.unsupportedProvider' => 'Unsupported ${_root.loginScreen.provider}',
 			'loginScreen.unsupportedProviderType' => 'Unsupported ${_root.loginScreen.provider} type',
 			'loginScreen.unActivedProvider' => 'Login feature is not activated',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Please request the provider code/alias from your ${_root.loginScreen.provider}.\nFor ${_root.loginScreen.provider} integration, please refer to: ${p}',
 			'loginScreen.providerDisclaimer' => 'Disclaimer: ${_root.loginScreen.provider} is a third-party service and is not affiliated with this app',
+			'loginScreen.linuxWebLoginNotSupported' => 'Linux platforms do not currently support web-based login',
+			'loginScreen.createSessionFailed' => 'Failed to create session, please check provider or account',
 			'main.tray.menuOpen' => 'Open',
 			'main.tray.menuExit' => 'Exit',
 			'meta.enable' => 'Enable',
@@ -1330,9 +1471,9 @@ extension on Translations {
 			'meta.quit' => 'Quit',
 			'meta.add' => 'Add',
 			'meta.addSuccess' => 'Added successfully',
-			'meta.addFailed' => ({required Object p}) => 'Add failed:${p}',
+			'meta.addFailed' => ({required Object p}) => 'Add failed: ${p}',
 			'meta.remove' => 'Remove',
-			'meta.removeConfirm' => 'Are you sure to delete?',
+			'meta.removeConfirm' => 'Are you sure you want to delete?',
 			'meta.edit' => 'Edit',
 			'meta.view' => 'View',
 			'meta.remark' => 'Remark',
@@ -1345,7 +1486,7 @@ extension on Translations {
 			'meta.paste' => 'Paste',
 			'meta.cut' => 'Cut',
 			'meta.save' => 'Save',
-			'meta.ok' => 'Ok',
+			'meta.ok' => 'OK',
 			'meta.cancel' => 'Cancel',
 			'meta.faq' => 'FAQ',
 			'meta.doc' => 'Document',
@@ -1379,7 +1520,7 @@ extension on Translations {
 			'meta.retry' => 'Retry?',
 			'meta.update' => 'Update',
 			'meta.updateInterval' => 'Update interval',
-			'meta.updateFailed' => ({required Object p}) => 'Update failed:${p}',
+			'meta.updateFailed' => ({required Object p}) => 'Update failed: ${p}',
 			'meta.updateInterval5mTips' => 'Minimum: 5m',
 			'meta.updateIntervalPreferByProfile' => 'Prefer provider settings',
 			'meta.none' => 'None',
@@ -1398,7 +1539,7 @@ extension on Translations {
 			'meta.dns' => 'DNS',
 			'meta.url' => 'URL',
 			'meta.urlInvalid' => 'Invalid URL',
-			'meta.urlCannotEmpty' => 'Link can not be empty',
+			'meta.urlCannotEmpty' => 'Link cannot be empty',
 			'meta.urlTooLong' => 'URL is too long (>8182)',
 			'meta.copyUrl' => 'Copy Link',
 			'meta.openUrl' => 'Open Link',
@@ -1416,7 +1557,7 @@ extension on Translations {
 			'meta.ruleTemplates' => 'Rule Templates',
 			'meta.proxyGroupsTemplates' => 'Proxy Group Template',
 			'meta.proxyGroups' => 'Proxy Group',
-			'meta.proxyNodeList' => 'Proxy Node list',
+			'meta.proxyNodeList' => 'Proxy Node List',
 			'meta.proxyNodeFailure' => ({required Object p}) => 'The following proxy nodes have expired and have been automatically removed: ${p}',
 			'meta.externalController' => 'External Controller',
 			'meta.secret' => 'Secret',
@@ -1428,12 +1569,12 @@ extension on Translations {
 			'meta.findProcessMode' => 'Find Process Mode',
 			'meta.tcpkeepAliveInterval' => 'TCP Keep-alive Interval',
 			'meta.delayTestUrl' => 'Delay Test URL',
-			'meta.delayTestTimeout' => 'Delay Test Timeout(ms)',
+			'meta.delayTestTimeout' => 'Delay Test Timeout (ms)',
 			'meta.tun' => 'TUN',
 			'meta.ntp' => 'NTP',
 			'meta.tls' => 'TLS',
 			'meta.geo' => 'GEO',
-			'meta.geoDownloadByProxy' => 'Downloading Geo RuleSet by proxy',
+			'meta.geoDownloadByProxy' => 'Download Geo RuleSet via proxy',
 			'meta.geoRulesetTips' => 'Geosite/Geoip will be converted into the corresponding RuleSet',
 			'meta.asnNotSupportInIosTips' => 'Due to iOS system memory limitations, IP-ASN and SRC-IP-ASN rules will be ignored on iOS.',
 			'meta.sniffer' => 'Sniffer',
@@ -1444,8 +1585,8 @@ extension on Translations {
 			'meta.portableMode' => 'Portable Mode',
 			'meta.portableModeDisableTips' => 'If you need to exit portable mode, please exit [clashmi] and manually delete the [portable] folder in the same directory as [clashmi.exe]',
 			'meta.systemProxy' => 'System Proxy',
-			'meta.autoConnectAfterLaunch' => 'Auto Connection after Launch',
-			'meta.autoConnectAtBoot' => 'Auto Connection after System Startup',
+			'meta.autoConnectAfterLaunch' => 'Auto Connect after Launch',
+			'meta.autoConnectAtBoot' => 'Auto Connect after System Startup',
 			'meta.autoConnectAtBootTips' => 'System support is required; some systems may also require [auto-start] to be enabled.',
 			'meta.hideAfterLaunch' => 'Hide window after startup',
 			'meta.autoSetSystemProxy' => 'Auto Set System Proxy when Connected',
@@ -1484,7 +1625,7 @@ extension on Translations {
 			'meta.sendConfirm' => 'Confirm to send?',
 			'meta.continueConnectConfirm' => 'Continue to connect?',
 			'meta.termOfUse' => 'Terms of Service',
-			'meta.privacyPolicy' => 'Privacy & Policy',
+			'meta.privacyPolicy' => 'Privacy Policy',
 			'meta.log' => 'Log',
 			'meta.coreLog' => 'Core Log',
 			'meta.core' => 'Core',
@@ -1495,14 +1636,14 @@ extension on Translations {
 			'meta.boardOnlineUrl' => 'Online Board URL',
 			'meta.boardLocalPort' => 'Local Board Port',
 			'meta.alwayOnVPN' => 'Always-on Connection',
-			'meta.disableFontScaler' => 'Disable Font scaling(Restart takes effect)',
+			'meta.disableFontScaler' => 'Disable Font Scaling (Restart takes effect)',
 			'meta.autoOrientation' => 'Rotate with the screen',
 			'meta.restartTakesEffect' => 'Restart takes effect',
 			'meta.reconnectTakesEffect' => 'Reconnect takes effect',
 			'meta.runtimeProfile' => 'Runtime Profile',
 			'meta.willCompleteAfterRebootInstall' => 'Please restart your device to complete the system extension installation',
-			'meta.willCompleteAfterRebootUninstall' => 'Please restart your device to complete the the system extension uninstallation',
-			'meta.requestNeedsUserApproval' => '1. Please [Allow] Clash Mi to install system extensions in [System Settings]-[Privacy and Security]\n2. [System Settings]-[General]-[Login Items Extensions]-[Network Extension] enable [clashmiServiceSE]\nreconnect after completion',
+			'meta.willCompleteAfterRebootUninstall' => 'Please restart your device to complete the system extension uninstallation',
+			'meta.requestNeedsUserApproval' => '1. Please [Allow] Clash Mi to install system extensions in [System Settings]-[Privacy and Security]\n2. [System Settings]-[General]-[Login Items & Extensions]-[Network Extension] enable [clashmiServiceSE]\nReconnect after completion',
 			'meta.FullDiskAccessPermissionRequired' => 'Please enable clashmiServiceSE permission in [System Settings]-[Privacy and Security]-[Full Disk Access] and reconnect.',
 			'meta.proxy' => 'Proxy',
 			'meta.homeScreen' => 'Home Screen',
@@ -1526,10 +1667,10 @@ extension on Translations {
 			'meta.version' => 'Version',
 			'meta.notice' => 'Notice',
 			'meta.sort' => 'Reorder',
-			'meta.recommended' => 'Recommend',
-			'meta.innerError' => ({required Object p}) => 'Inner Error:${p}',
+			'meta.recommended' => 'Recommended',
+			'meta.innerError' => ({required Object p}) => 'Internal Error: ${p}',
 			'meta.share' => 'Share',
-			'meta.importFromClipboard' => 'Import From Clipboard',
+			'meta.importFromClipboard' => 'Import from Clipboard',
 			'meta.exportToClipboard' => 'Export to Clipboard',
 			'meta.server' => 'Server',
 			'meta.port' => 'Port',
@@ -1539,7 +1680,7 @@ extension on Translations {
 			'meta.settingApp' => 'App Settings',
 			'meta.coreOverwrite' => 'Core Overwrite',
 			'meta.iCloud' => 'iCloud',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'LAN Sync',
 			'meta.lanSyncNotQuitTips' => 'Do not exit this interface before synchronization is completed',
 			'meta.deviceNoSpace' => 'Not enough disk space',
@@ -1548,9 +1689,9 @@ extension on Translations {
 			'meta.openDir' => 'Open File Directory',
 			'meta.type' => 'Type',
 			'meta.fileChoose' => 'Select File',
-			'meta.filePathCannotEmpty' => 'The file path can not be empty',
-			'meta.fileNotExist' => ({required Object p}) => 'File does not exist:${p}',
-			'meta.fileTypeInvalid' => ({required Object p}) => 'Invalid file type:${p}',
+			'meta.filePathCannotEmpty' => 'The file path cannot be empty',
+			'meta.fileNotExist' => ({required Object p}) => 'File does not exist: ${p}',
+			'meta.fileTypeInvalid' => ({required Object p}) => 'Invalid file type: ${p}',
 			'meta.uwpExemption' => 'UWP Network Isolation Exemptions',
 			'meta.getProfile' => 'Get Profile',
 			'meta.buyProfile' => 'Buy Profile',
@@ -1567,17 +1708,46 @@ extension on Translations {
 			'meta.profileAddUrlOrContent' => 'Add Profile Link',
 			'meta.profileUrlOrContent' => ({required Object p}) => '${p} Profile Link',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[Required]. Note: If your link is not a ${_root.meta.profileUrlOrContent(p: p)} (for example, V2Ray or Sing-box), use the Clash online conversion tool to convert it to a ${_root.meta.profileUrlOrContent(p: p)}',
-			'meta.profileUrlOrContentCannotEmpty' => 'Profile Link can not be empty',
+			'meta.profileUrlOrContentCannotEmpty' => 'Profile Link cannot be empty',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p} cannot be empty',
+			'meta.alreadyExists' => ({required Object p}) => '${p} already exists',
+			'meta.unknownError' => 'Unknown error',
+			'meta.devMode' => 'Dev Mode',
+			'meta.icon' => 'Icon',
+			'meta.format' => 'Format',
+			'meta.behavior' => 'Behavior',
+			'meta.unifiedDelay' => 'Unified Delay',
+			'meta.pprofAddress' => 'Pprof Address',
+			'meta.qrcodeControllerNotInitialized' => 'QR code scanner is not initialized',
+			'meta.lanSyncPortFailed' => 'Failed to get an available port for LAN Sync',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => 'Failed to load ${p}: ${error}',
+			'meta.geoRuleSet' => 'Geo RuleSet',
+			'meta.usernamePasswordHint' => 'username:password',
+			'meta.currentProfileEmpty' => 'Current profile is empty',
+			'meta.serviceStartTimeout' => 'Service start timeout',
+			'meta.serviceRestartTimeout' => 'Service restart timeout',
+			'meta.invalidFormatHtml' => 'Invalid format: HTML',
+			'meta.invalidClashYaml' => 'Invalid Clash YAML file: proxies and proxy-providers not found',
+			'meta.hwidRequired' => 'The server has enabled HWID device restrictions; please enable your "X-HWID" and try again.',
+			'meta.hwidLimitReached' => 'You have reached the X-HWID limit.',
+			'meta.hwidMaxDevicesReached' => 'You have reached the maximum number of devices for X-HWID.',
+			'meta.profileEncryptedNoPassword' => 'Profile is encrypted, but no password was provided',
+			'meta.profileDecryptFailed' => 'Failed to decrypt profile',
+			'meta.backupZipEmpty' => 'Backup zip file is empty',
+			'meta.backupZipIncompatible' => 'Backup zip file is not compatible',
+			'meta.unsupportedScheme' => ({required Object p}) => 'Unsupported scheme: ${p}',
+			'meta.addProfileRequestExists' => 'An add-profile request is already in progress',
+			'meta.addProfileCanceled' => 'Add profile failed or canceled by user',
 			'permission.camera' => 'Camera',
 			'permission.screen' => 'Screen Recording',
 			'permission.appQuery' => 'Get Application List',
 			'permission.request' => ({required Object p}) => 'Turn on [${p}] permission',
-			'permission.requestNeed' => ({required Object p}) => 'Please Turn on [${p}] permission',
+			'permission.requestNeed' => ({required Object p}) => 'Please turn on [${p}] permission',
 			'tls.insecure' => 'Skip Certificate Verification',
 			'tls.ignoreBadCertificate' => 'Ignore Certificate Errors',
 			'tls.certificate' => 'Certificate',
 			'tls.privateKey' => 'Private Key',
-			'tls.customTrustCert' => 'Custom Certifactes',
+			'tls.customTrustCert' => 'Custom Certificates',
 			'tun.stack' => 'Network stack',
 			'tun.inet4Address' => 'IPv4 Gateway Address',
 			'tun.inet6Address' => 'IPv6 Gateway Address',
@@ -1596,7 +1766,7 @@ extension on Translations {
 			'dns.useSystemHosts' => 'Use System Hosts',
 			'dns.enhancedMode' => 'Enhanced Mode',
 			'dns.fakeIPFilterMode' => '${_root.dns.fakeIp} Filter Mode',
-			'dns.fakeIPFilter' => 'fake-ip Filter',
+			'dns.fakeIPFilter' => '${_root.dns.fakeIp} Filter',
 			'dns.respectRules' => 'Respect Rules',
 			'dns.nameServer' => 'NameServer',
 			'dns.defaultNameServer' => '${_root.meta.byDefault} ${_root.dns.nameServer}',
@@ -1608,12 +1778,12 @@ extension on Translations {
 			'sniffer.overrideDest' => 'Override',
 			'profilePatchMode.currentSelected' => 'Current Selected',
 			'profilePatchMode.overwrite' => 'Built-in Overwrite',
-			'profilePatchMode.noOverwrite' => 'Built-in - no Overwrite',
+			'profilePatchMode.noOverwrite' => 'Built-in - No Overwrite',
 			'overwriteMode.overwrite' => 'Overwrite',
 			'overwriteMode.noOverwrite' => 'Do not overwrite',
 			'overwriteMode.overwriteAppendToHead' => 'Overwrite - Insert at Beginning',
 			'protocolSniff' => 'Protocol Sniff',
-			'protocolSniffOverrideDestination' => 'The Sniff domain name override the connection target address',
+			'protocolSniffOverrideDestination' => 'The sniffed domain name overrides the connection target address',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'Please use [${p}]',
 			'targetConnectFailed' => ({required Object p}) => 'Failed to connect to [${p}]. Please make sure the devices are in the same LAN',
 			'edgeRuntimeNotInstalled' => 'The current device has not installed the Edge WebView2 runtime, so the page cannot be displayed. Please download and install the Edge WebView2 runtime (x64), restart the App and try again.',
@@ -1622,7 +1792,7 @@ extension on Translations {
 			'locales.zh-TW' => '繁體中文',
 			'locales.ja' => '日本語',
 			'locales.ko' => '한국어',
-			'locales.ar' => 'عربي',
+			'locales.ar' => 'العربية',
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',

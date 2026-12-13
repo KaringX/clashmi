@@ -44,6 +44,7 @@ class TranslationsRu with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$UserAgreementScreen$ru UserAgreementScreen = _Translations$UserAgreementScreen$ru._(_root);
 	@override late final _Translations$NetCheckScreen$ru NetCheckScreen = _Translations$NetCheckScreen$ru._(_root);
 	@override late final _Translations$VersionUpdateScreen$ru VersionUpdateScreen = _Translations$VersionUpdateScreen$ru._(_root);
+	@override late final _Translations$InAppWebViewScreen$ru InAppWebViewScreen = _Translations$InAppWebViewScreen$ru._(_root);
 	@override late final _Translations$loginScreen$ru loginScreen = _Translations$loginScreen$ru._(_root);
 	@override late final _Translations$main$ru main = _Translations$main$ru._(_root);
 	@override late final _Translations$meta$ru meta = _Translations$meta$ru._(_root);
@@ -58,14 +59,14 @@ class TranslationsRu with BaseTranslations<AppLocale, Translations> implements T
 	@override String get protocolSniffOverrideDestination => 'Обнаруженное имя домена перезаписывает целевой адрес подключения.';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'Пожалуйста, используйте [${p}]';
 	@override String targetConnectFailed({required Object p}) => 'Не удалось подключиться к [${p}]. Убедитесь, что устройство находится в той же локальной сети.';
-	@override String get edgeRuntimeNotInstalled => 'Среда выполнения Edge WebView2 не установлена ​​на текущем устройстве, и страница не может быть отображена. Загрузите и установите среду выполнения Edge WebView2 (x64), перезапустите приложение и повторите попытку.';
+	@override String get edgeRuntimeNotInstalled => 'Среда выполнения Edge WebView2 не установлена на текущем устройстве, и страница не может быть отображена. Загрузите и установите среду выполнения Edge WebView2 (x64), перезапустите приложение и повторите попытку.';
 	@override Map<String, String> get locales => {
 		'en': 'English',
 		'zh-CN': '简体中文',
 		'zh-TW': '繁體中文',
 		'ja': '日本語',
 		'ko': '한국어',
-		'ar': 'عربي',
+		'ar': 'العربية',
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
@@ -97,6 +98,8 @@ class _Translations$LaunchFailedScreen$ru implements Translations$LaunchFailedSc
 	@override String get invalidVersion => 'Не удалось запустить приложение [Неверная версия], переустановите приложение';
 	@override String get systemVersionLow => 'Не удалось запустить приложение [Слишком низкая версия системы]';
 	@override String get invalidInstallPath => 'Путь установки недействителен, переустановите его по допустимому пути';
+	@override String systemVersionLowDesc({required Object current, required Object minimum}) => 'Текущая: ${current}\nМинимально требуется: ${minimum}';
+	@override String get exception => 'Исключение';
 }
 
 // Path: PerAppAndroidScreen
@@ -143,6 +146,9 @@ class _Translations$NetCheckScreen$ru implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (через прокси, порт: ${p})';
 	@override String get tunNotEnabled => 'TUN не включён';
 	@override String get routeTableSection => '4. Таблица маршрутов';
+	@override String get empty => '<пусто>';
+	@override String httpStatus({required Object p}) => 'Статус HTTP: ${p}';
+	@override String os({required Object p}) => 'ОС: ${p}';
 }
 
 // Path: VersionUpdateScreen
@@ -155,6 +161,19 @@ class _Translations$VersionUpdateScreen$ru implements Translations$VersionUpdate
 	@override String versionReady({required Object p}) => 'Новая версия [${p}] доступна';
 	@override String get update => 'Перезапустить';
 	@override String get cancel => 'Не сейчас';
+	@override String installFailed({required Object p, required Object code}) => 'Не удалось установить ${p} (код выхода: ${code})';
+}
+
+// Path: InAppWebViewScreen
+class _Translations$InAppWebViewScreen$ru implements Translations$InAppWebViewScreen$en {
+	_Translations$InAppWebViewScreen$ru._(this._root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'Версия Android слишком низкая, минимальные требования: >= 8.0';
+	@override String get linuxNotSupported => 'Платформа Linux не поддерживается';
+	@override String get notInitialized => 'Встроенный WebView не инициализирован';
 }
 
 // Path: loginScreen
@@ -168,8 +187,8 @@ class _Translations$loginScreen$ru implements Translations$loginScreen$en {
 	@override String get register => 'Зарегистрировать аккаунт';
 	@override String get forgotPassword => 'Забыли пароль';
 	@override String get provider => 'Провайдер';
-	@override String get providerName => 'Код/алиас/URL ${_root.loginScreen.provider}';
-	@override String get providerNameRequired => 'Пожалуйста, введите код/алиас/URL ${_root.loginScreen.provider}';
+	@override String get providerName => 'Код/алиас/URL провайдера';
+	@override String get providerNameRequired => 'Пожалуйста, введите код/алиас/URL провайдера';
 	@override String get account => 'Аккаунт';
 	@override String get accountRequired => 'Пожалуйста, введите аккаунт';
 	@override String get email => 'Электронная почта';
@@ -179,10 +198,12 @@ class _Translations$loginScreen$ru implements Translations$loginScreen$en {
 	@override String get validEmailRequired => 'Пожалуйста, введите действительный адрес электронной почты';
 	@override String passwordMinLength({required Object minLength}) => 'Длина пароля должна быть не менее ${minLength} символов';
 	@override String get unsupportedProvider => 'Неподдерживаемый ${_root.loginScreen.provider}';
-	@override String get unsupportedProviderType => 'Неподдерживаемый тип ${_root.loginScreen.provider}';
+	@override String get unsupportedProviderType => 'Неподдерживаемый тип провайдера';
 	@override String get unActivedProvider => 'Функция входа не активирована';
-	@override String providerLoginSupportRequired({required Object p}) => 'Запросите код/алиас провайдера у вашего ${_root.loginScreen.provider}.\nИнструкцию по интеграции с ${_root.loginScreen.provider} смотрите: ${p}';
+	@override String providerLoginSupportRequired({required Object p}) => 'Запросите код/алиас у вашего провайдера.\nИнструкцию по интеграции провайдера смотрите: ${p}';
 	@override String get providerDisclaimer => 'Отказ от ответственности: ${_root.loginScreen.provider} — это сторонний сервис и не связан с этим приложением';
+	@override String get linuxWebLoginNotSupported => 'Платформы Linux в настоящее время не поддерживают вход через веб-страницу';
+	@override String get createSessionFailed => 'Не удалось создать сессию, проверьте провайдера или аккаунт';
 }
 
 // Path: main
@@ -203,20 +224,20 @@ class _Translations$meta$ru implements Translations$meta$en {
 
 	// Translations
 	@override String get enable => 'Включить';
-	@override String get disable => 'Запретить';
+	@override String get disable => 'Отключить';
 	@override String get open => 'Открыть';
 	@override String get close => 'Закрыть';
 	@override String get quit => 'Выйти';
 	@override String get add => 'Добавить';
 	@override String get addSuccess => 'Добавлено успешно';
-	@override String addFailed({required Object p}) => 'Ошибка при добавлении:${p}';
+	@override String addFailed({required Object p}) => 'Ошибка при добавлении: ${p}';
 	@override String get remove => 'Удалить';
 	@override String get removeConfirm => 'Подтверждаете удаление?';
 	@override String get edit => 'Редактировать';
 	@override String get view => 'Просмотр';
 	@override String get remark => 'Примечание';
-	@override String get byDefault => 'по умолчанию';
-	@override String get editRemark => 'Заметки об изменениях';
+	@override String get byDefault => 'По умолчанию';
+	@override String get editRemark => 'Редактировать примечание';
 	@override String get more => 'Больше';
 	@override String get tips => 'Инфо';
 	@override String get selectAll => 'Выбрать все';
@@ -224,11 +245,11 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get paste => 'Вставить';
 	@override String get cut => 'Вырезать';
 	@override String get save => 'Сохранить';
-	@override String get ok => 'Ок';
-	@override String get cancel => 'Закрыть';
+	@override String get ok => 'ОК';
+	@override String get cancel => 'Отмена';
 	@override String get faq => 'Часто задаваемые вопросы (FAQ)';
-	@override String get doc => 'документ';
-	@override String get htmlTools => 'HTML Toolset';
+	@override String get doc => 'Документация';
+	@override String get htmlTools => 'Набор инструментов HTML';
 	@override String get download => 'Скачать';
 	@override String get loading => 'Загрузка...';
 	@override String get days => 'дни';
@@ -238,17 +259,17 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get milliseconds => 'миллисекунды';
 	@override String get protocol => 'Протокол';
 	@override String get search => 'Поиск';
-	@override String get custom => 'Настроить самостоятельно';
+	@override String get custom => 'Пользовательский';
 	@override String get connect => 'Соединить';
 	@override String get disconnect => 'Отключить';
 	@override String get connected => 'Подключено';
 	@override String get disconnected => 'Отключено';
 	@override String get connecting => 'Подключение';
-	@override String get connectTimeout => 'Таймаут при соединении';
+	@override String get connectTimeout => 'Тайм-аут подключения';
 	@override String get timeout => 'Тайм-аут';
 	@override String get timeoutDuration => 'Длительность тайм-аута';
-	@override String get latency => 'Задерживать';
-	@override String get latencyTest => 'Обнаружение задержки';
+	@override String get latency => 'Задержка';
+	@override String get latencyTest => 'Проверка задержки';
 	@override String get networkCheck => 'Проверка сети';
 	@override String get language => 'Язык';
 	@override String get next => 'Дальше';
@@ -258,18 +279,18 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get retry => 'Хотите попробовать еще раз?';
 	@override String get update => 'Обновить';
 	@override String get updateInterval => 'Интервал обновления';
-	@override String get updateInterval5mTips => 'Минимум: 5 м';
+	@override String get updateInterval5mTips => 'Минимум: 5 мин';
 	@override String get updateIntervalPreferByProfile => 'Приоритет настроек провайдера';
-	@override String updateFailed({required Object p}) => 'Не удалось обновить:${p}';
-	@override String get none => 'Ничего не делать';
-	@override String get reset => 'Перезагрузить';
+	@override String updateFailed({required Object p}) => 'Не удалось обновить: ${p}';
+	@override String get none => 'Нет';
+	@override String get reset => 'Сбросить';
 	@override String get authentication => 'Авторизация';
 	@override String get submit => 'Отправить';
 	@override String get user => 'Пользователь';
 	@override String get account => 'Аккаунт';
 	@override String get password => 'Пароль';
-	@override String get decryptPasswordAES => 'AES Пароль расшифровки';
-	@override String get decryptPasswordAGE => 'AGE Пароль расшифровки';
+	@override String get decryptPasswordAES => 'Пароль расшифровки AES';
+	@override String get decryptPasswordAGE => 'Пароль расшифровки AGE';
 	@override String get required => 'Необходимо';
 	@override String get go => 'Продолжить';
 	@override String get sudoPassword => 'Пароль sudo (требуется для режима TUN)';
@@ -283,25 +304,25 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get openUrl => 'Открыть ссылку';
 	@override String get shareUrl => 'Поделиться ссылкой';
 	@override String get coreSettingTips => 'Примечание: После изменения конфигурации необходимо повторно подключиться, чтобы изменения вступили в силу.';
-	@override String get overwrite => 'Переопределить';
-	@override String get overwriteMethod => 'Способ переопределения';
-	@override String get overwriteCustom => 'Пользовательские переопределения';
-	@override String get overwriteAppend => 'Дополнительное переопределение';
-	@override String get overwriteTips => 'Исходная конфигурация <- Пользовательское переопределение <- Переопределение приложения';
+	@override String get overwrite => 'Перезаписать';
+	@override String get overwriteMethod => 'Способ перезаписи';
+	@override String get overwriteCustom => 'Пользовательская перезапись';
+	@override String get overwriteAppend => 'Дополнительная перезапись';
+	@override String get overwriteTips => 'Исходная конфигурация <- Пользовательская перезапись <- Перезапись приложения';
 	@override String get noOverwrite => 'Не перезаписывать';
-	@override String get overwriteSettings => 'Переопределить настройки';
-	@override String get diversionTemplates => 'Шаблон сортировки пациентов';
+	@override String get overwriteSettings => 'Настройки перезаписи';
+	@override String get diversionTemplates => 'Шаблон маршрутизации';
 	@override String get ruleProviders => 'Поставщик правил';
 	@override String get ruleTemplates => 'Шаблон правила';
-	@override String get proxyGroupsTemplates => 'Шаблон группы агентов';
-	@override String get proxyGroups => 'Группа агентов';
+	@override String get proxyGroupsTemplates => 'Шаблон групп прокси';
+	@override String get proxyGroups => 'Группы прокси';
 	@override String get proxyNodeList => 'Список прокси-узлов';
 	@override String proxyNodeFailure({required Object p}) => 'Срок действия следующих прокси-узлов истек, и они были автоматически удалены: ${p}';
 	@override String get externalController => 'Внешнее управление';
 	@override String get secret => 'Пароль';
-	@override String get tcpConcurrent => 'Параллельное TCP-подтверждение';
-	@override String get globalClientFingerprint => 'Глобальный отпечаток пальца TLS';
-	@override String get allowLanAccess => 'Доступ к локальной сети устройства';
+	@override String get tcpConcurrent => 'Параллельное TCP-рукопожатие';
+	@override String get globalClientFingerprint => 'Глобальный TLS-отпечаток';
+	@override String get allowLanAccess => 'Доступ устройств из локальной сети';
 	@override String get mixedPort => 'Порт mixed-прокси';
 	@override String get logLevel => 'Уровень журнала';
 	@override String get findProcessMode => 'Режим поиска процесса';
@@ -347,13 +368,13 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get textToQrcode => 'Преобразование текста в QR-код';
 	@override String get qrcodeScan => 'Сканировать QR-код';
 	@override String get qrcodeScanResult => 'Результат сканирования';
-	@override String get qrcodeScanFromImage => 'Открыть';
+	@override String get qrcodeScanFromImage => 'Сканировать из изображения';
 	@override String get qrcodeScanResultFailed => 'Не удалось проанализировать изображение. Убедитесь, что снимок экрана представляет собой действительный QR-код.';
 	@override String get qrcodeScanResultEmpty => 'Пустой результат сканирования.';
 	@override String get screenshot => 'Скриншот';
 	@override String get backupAndSync => 'Резервное копирование и синхронизация';
 	@override String get importSuccess => 'Импорт выполнен успешно';
-	@override String get rewriteConfirm => 'Этот файл перезапишет существующую локальную профиль. Продолжить?';
+	@override String get rewriteConfirm => 'Этот файл перезапишет существующую локальную конфигурацию. Продолжить?';
 	@override String get importAndExport => 'Импорт и экспорт';
 	@override String get import => 'Импорт';
 	@override String get importFromUrl => 'Импорт из URL';
@@ -374,14 +395,14 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get boardOnlineUrl => 'URL-адрес онлайн-панели';
 	@override String get boardLocalPort => 'Порт локальной панели';
 	@override String get alwayOnVPN => 'VPN всегда включен';
-	@override String get disableFontScaler => 'Отключить масштабирование шрифта';
+	@override String get disableFontScaler => 'Отключить масштабирование шрифта (требуется перезапуск)';
 	@override String get autoOrientation => 'Следовать за поворотом экрана';
 	@override String get restartTakesEffect => 'Требуется перезапуск';
 	@override String get reconnectTakesEffect => 'Изменения вступят в силу после повторного подключения.';
 	@override String get runtimeProfile => 'Конфигурация времени выполнения';
 	@override String get willCompleteAfterRebootInstall => 'Пожалуйста, перезагрузите устройство, чтобы завершить установку расширения системы.';
 	@override String get willCompleteAfterRebootUninstall => 'Пожалуйста, перезагрузите устройство, чтобы завершить удаление системного расширения.';
-	@override String get requestNeedsUserApproval => '1. Пожалуйста, [разрешите] Clash Mi устанавливать системные расширения в [Системные настройки] - [Конфиденциальность и безопасность]. 2. : [Системные настройки] - [Основные] - [Элементы входа и расширения - Сетевые расширения] Включите [clashmiServiceSE]. После завершения подключитесь снова.';
+	@override String get requestNeedsUserApproval => '1. Пожалуйста, [разрешите] Clash Mi устанавливать системные расширения в [Системные настройки]-[Конфиденциальность и безопасность]\n2. В [Системные настройки]-[Основные]-[Объекты входа и расширения]-[Сетевые расширения] включите [clashmiServiceSE]\nПосле завершения переподключитесь';
 	@override String get FullDiskAccessPermissionRequired => 'Включите разрешение clashmiServiceSE в [Системные настройки]-[Конфиденциальность и безопасность]-[Полный доступ к диску] и переподключитесь.';
 	@override String get proxy => 'Прокси';
 	@override String get homeScreen => 'Оформление главного экрана';
@@ -389,9 +410,9 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get widgetsAlpha => 'Прозрачность виджетов';
 	@override String get widgetsEmpty => 'Нет доступных виджетов';
 	@override String get backgroundImage => 'Фоновое изображение';
-	@override String get path => 'путь';
-	@override String get local => 'локальный';
-	@override String get remote => 'удаленный';
+	@override String get path => 'Путь';
+	@override String get local => 'Локальный';
+	@override String get remote => 'Удалённый';
 	@override String get tvMode => 'Режим ТВ';
 	@override String get autoUpdate => 'Автоматические обновления';
 	@override String get updateChannel => 'Канал автоматического обновления';
@@ -406,7 +427,7 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get notice => 'Уведомления';
 	@override String get sort => 'Отсортировать';
 	@override String get recommended => 'Рекомендуемые';
-	@override String innerError({required Object p}) => 'Внутренняя ошибка:${p}';
+	@override String innerError({required Object p}) => 'Внутренняя ошибка: ${p}';
 	@override String get share => 'Поделиться';
 	@override String get importFromClipboard => 'Импорт из буфера обмена';
 	@override String get exportToClipboard => 'Экспорт в буфер обмена';
@@ -416,9 +437,9 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get setting => 'Настройки';
 	@override String get settingCore => 'Настройки ядра';
 	@override String get settingApp => 'Настройки приложения';
-	@override String get coreOverwrite => 'Переопределение ядра';
+	@override String get coreOverwrite => 'Перезапись ядра';
 	@override String get iCloud => 'iCloud';
-	@override String get webdav => 'Webdav';
+	@override String get webdav => 'WebDAV';
 	@override String get lanSync => 'Синхронизация по локальной сети';
 	@override String get lanSyncNotQuitTips => 'Не выходите из этого окна до завершения синхронизации.';
 	@override String get deviceNoSpace => 'Недостаточно места на диске';
@@ -428,13 +449,13 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get type => 'Тип';
 	@override String get fileChoose => 'Выбрать файл';
 	@override String get filePathCannotEmpty => 'Путь к файлу не может быть пустым';
-	@override String fileNotExist({required Object p}) => 'Файла не существует:${p}';
-	@override String fileTypeInvalid({required Object p}) => 'Неверный тип файла:${p}';
+	@override String fileNotExist({required Object p}) => 'Файла не существует: ${p}';
+	@override String fileTypeInvalid({required Object p}) => 'Неверный тип файла: ${p}';
 	@override String get uwpExemption => 'Исключение из изоляции сети UWP';
 	@override String get getProfile => 'Получить профиль';
 	@override String get buyProfile => 'Купить профиль';
 	@override String get addProfile => 'Добавить профиль';
-	@override String get myProfiles => 'Профили';
+	@override String get myProfiles => 'Мои профили';
 	@override String get profileEdit => 'Редактирование профилей';
 	@override String get profileNeedActive => 'Сначала сделайте этот профиль текущим, затем включите подключение/переподключитесь';
 	@override String get profileDownloadBackupChannel => 'Включить резервный канал загрузки';
@@ -445,8 +466,37 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get profileImport => 'Импорт файла конфигурации';
 	@override String get profileAddUrlOrContent => 'Добавление подписки';
 	@override String profileUrlOrContent({required Object p}) => 'Ссылка на профиль ${p}';
-	@override String profileUrlOrContentHit({required Object p}) => '[Обязательно]. Внимание: если ваша ссылка не является ${_root.meta.profileUrlOrContent(p: p)} (например, V2Ray или Sing-box), сначала воспользуйтесь онлайн-конвертером Clash, чтобы преобразовать ее в ${_root.meta.profileUrlOrContent(p: p)}';
+	@override String profileUrlOrContentHit({required Object p}) => '[Обязательно]. Внимание: если ваша ссылка не является ссылкой на профиль ${p} (например, V2Ray или Sing-box), сначала воспользуйтесь онлайн-конвертером Clash, чтобы преобразовать её в ссылку на профиль ${p}';
 	@override String get profileUrlOrContentCannotEmpty => 'Ссылка на подписку не может быть пустой';
+	@override String cannotBeEmpty({required Object p}) => 'Поле «${p}» не может быть пустым';
+	@override String alreadyExists({required Object p}) => '${p} уже существует';
+	@override String get unknownError => 'Неизвестная ошибка';
+	@override String get devMode => 'Режим разработчика';
+	@override String get icon => 'Значок';
+	@override String get format => 'Формат';
+	@override String get behavior => 'Поведение';
+	@override String get unifiedDelay => 'Единая задержка';
+	@override String get pprofAddress => 'Адрес Pprof';
+	@override String get qrcodeControllerNotInitialized => 'Сканер QR-кодов не инициализирован';
+	@override String get lanSyncPortFailed => 'Не удалось получить доступный порт для синхронизации по локальной сети';
+	@override String loadFileFailed({required Object p, required Object error}) => 'Не удалось загрузить ${p}: ${error}';
+	@override String get geoRuleSet => 'Набор Geo-правил';
+	@override String get usernamePasswordHint => 'имя_пользователя:пароль';
+	@override String get currentProfileEmpty => 'Текущий профиль пуст';
+	@override String get serviceStartTimeout => 'Превышено время ожидания запуска службы';
+	@override String get serviceRestartTimeout => 'Превышено время ожидания перезапуска службы';
+	@override String get invalidFormatHtml => 'Недопустимый формат: HTML';
+	@override String get invalidClashYaml => 'Недопустимый YAML-файл Clash: не найдены proxies или proxy-providers';
+	@override String get hwidRequired => 'Сервер включил ограничения устройств по HWID; включите "X-HWID" и повторите попытку.';
+	@override String get hwidLimitReached => 'Вы достигли лимита X-HWID.';
+	@override String get hwidMaxDevicesReached => 'Вы достигли максимального количества устройств для X-HWID.';
+	@override String get profileEncryptedNoPassword => 'Профиль зашифрован, но пароль не указан';
+	@override String get profileDecryptFailed => 'Не удалось расшифровать профиль';
+	@override String get backupZipEmpty => 'ZIP-архив резервной копии пуст';
+	@override String get backupZipIncompatible => 'ZIP-архив резервной копии несовместим';
+	@override String unsupportedScheme({required Object p}) => 'Неподдерживаемая схема: ${p}';
+	@override String get addProfileRequestExists => 'Запрос на добавление профиля уже выполняется';
+	@override String get addProfileCanceled => 'Добавление профиля не удалось или было отменено пользователем';
 }
 
 // Path: permission
@@ -474,7 +524,7 @@ class _Translations$tls$ru implements Translations$tls$en {
 	@override String get ignoreBadCertificate => 'Игнорировать ошибки сертификата';
 	@override String get certificate => 'Сертификат';
 	@override String get privateKey => 'Закрытый ключ';
-	@override String get customTrustCert => 'Индивидуальные сертификаты';
+	@override String get customTrustCert => 'Пользовательские сертификаты';
 }
 
 // Path: tun
@@ -492,7 +542,7 @@ class _Translations$tun$ru implements Translations$tun$en {
 	@override String get tunDefaultRoute => 'Маршрут по умолчанию';
 	@override String get icmpForward => 'Пересылка ICMP';
 	@override String get allowBypass => 'Разрешить приложениям обходить VPN';
-	@override String get appendHttpProxy => 'Подключите HTTP-прокси к VPN';
+	@override String get appendHttpProxy => 'Добавить HTTP-прокси к VPN';
 	@override String get bypassHttpProxyDomain => 'Домены, которым разрешено обходить HTTP-прокси';
 }
 
@@ -503,20 +553,20 @@ class _Translations$dns$ru implements Translations$dns$en {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get listen => 'Аудиторское обращение';
+	@override String get listen => 'Адрес прослушивания';
 	@override String get fakeIp => 'fake-ip';
 	@override String get fallback => 'Fallback';
 	@override String get preferH3 => 'Приоритет DoH H3';
 	@override String get useHosts => 'Использование хостов';
 	@override String get useSystemHosts => 'Использование системных хостов';
 	@override String get enhancedMode => 'Расширенный режим';
-	@override String get fakeIPFilterMode => '${_root.dns.fakeIp} режим фильтра';
-	@override String get fakeIPFilter => '${_root.dns.fakeIp} фильтрация';
-	@override String get respectRules => 'Соблюдайте правила.';
+	@override String get fakeIPFilterMode => 'Режим фильтра ${_root.dns.fakeIp}';
+	@override String get fakeIPFilter => 'Фильтр ${_root.dns.fakeIp}';
+	@override String get respectRules => 'Соблюдать правила';
 	@override String get nameServer => 'DNS-сервер';
-	@override String get defaultNameServer => '${_root.meta.byDefault} ${_root.dns.nameServer}';
+	@override String get defaultNameServer => '${_root.dns.nameServer} по умолчанию';
 	@override String get proxyNameServer => '${_root.meta.proxy} ${_root.dns.nameServer}';
-	@override String get directNameServer => '${_root.meta.direct} ${_root.dns.nameServer}';
+	@override String get directNameServer => '${_root.dns.nameServer} (${_root.meta.direct})';
 	@override String get fallbackNameServer => '${_root.dns.fallback} ${_root.dns.nameServer}';
 	@override String get fallbackGeoIp => '${_root.dns.fallback} GeoIp';
 	@override String get fallbackGeoIpCode => '${_root.dns.fallback} GeoIpCode';
@@ -539,9 +589,9 @@ class _Translations$profilePatchMode$ru implements Translations$profilePatchMode
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get currentSelected => 'Текущий сервер';
-	@override String get overwrite => 'Встроенная функция переопределения';
-	@override String get noOverwrite => 'Встроенный - не перезаписывается';
+	@override String get currentSelected => 'Текущий выбранный';
+	@override String get overwrite => 'Встроенный - Перезаписать';
+	@override String get noOverwrite => 'Встроенный - Не перезаписывать';
 }
 
 // Path: overwriteMode
@@ -584,6 +634,8 @@ extension on TranslationsRu {
 			'LaunchFailedScreen.invalidVersion' => 'Не удалось запустить приложение [Неверная версия], переустановите приложение',
 			'LaunchFailedScreen.systemVersionLow' => 'Не удалось запустить приложение [Слишком низкая версия системы]',
 			'LaunchFailedScreen.invalidInstallPath' => 'Путь установки недействителен, переустановите его по допустимому пути',
+			'LaunchFailedScreen.systemVersionLowDesc' => ({required Object current, required Object minimum}) => 'Текущая: ${current}\nМинимально требуется: ${minimum}',
+			'LaunchFailedScreen.exception' => 'Исключение',
 			'PerAppAndroidScreen.title' => 'Проксируемые приложения',
 			'PerAppAndroidScreen.whiteListMode' => 'Режим белого списка',
 			'PerAppAndroidScreen.whiteListModeTip' => 'Если включено: перенаправляются через прокси-сервер только те приложения, которые были отмечены. Если выключено: перенаправляются через прокси-сервер только те приложения, которые не были отмечены.',
@@ -603,15 +655,22 @@ extension on TranslationsRu {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (через прокси, порт: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN не включён',
 			'NetCheckScreen.routeTableSection' => '4. Таблица маршрутов',
+			'NetCheckScreen.empty' => '<пусто>',
+			'NetCheckScreen.httpStatus' => ({required Object p}) => 'Статус HTTP: ${p}',
+			'NetCheckScreen.os' => ({required Object p}) => 'ОС: ${p}',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'Новая версия [${p}] доступна',
 			'VersionUpdateScreen.update' => 'Перезапустить',
 			'VersionUpdateScreen.cancel' => 'Не сейчас',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => 'Не удалось установить ${p} (код выхода: ${code})',
+			'InAppWebViewScreen.androidVersionTooLow' => 'Версия Android слишком низкая, минимальные требования: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'Платформа Linux не поддерживается',
+			'InAppWebViewScreen.notInitialized' => 'Встроенный WebView не инициализирован',
 			'loginScreen.login' => 'Вход',
 			'loginScreen.register' => 'Зарегистрировать аккаунт',
 			'loginScreen.forgotPassword' => 'Забыли пароль',
 			'loginScreen.provider' => 'Провайдер',
-			'loginScreen.providerName' => 'Код/алиас/URL ${_root.loginScreen.provider}',
-			'loginScreen.providerNameRequired' => 'Пожалуйста, введите код/алиас/URL ${_root.loginScreen.provider}',
+			'loginScreen.providerName' => 'Код/алиас/URL провайдера',
+			'loginScreen.providerNameRequired' => 'Пожалуйста, введите код/алиас/URL провайдера',
 			'loginScreen.account' => 'Аккаунт',
 			'loginScreen.accountRequired' => 'Пожалуйста, введите аккаунт',
 			'loginScreen.email' => 'Электронная почта',
@@ -621,27 +680,29 @@ extension on TranslationsRu {
 			'loginScreen.validEmailRequired' => 'Пожалуйста, введите действительный адрес электронной почты',
 			'loginScreen.passwordMinLength' => ({required Object minLength}) => 'Длина пароля должна быть не менее ${minLength} символов',
 			'loginScreen.unsupportedProvider' => 'Неподдерживаемый ${_root.loginScreen.provider}',
-			'loginScreen.unsupportedProviderType' => 'Неподдерживаемый тип ${_root.loginScreen.provider}',
+			'loginScreen.unsupportedProviderType' => 'Неподдерживаемый тип провайдера',
 			'loginScreen.unActivedProvider' => 'Функция входа не активирована',
-			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Запросите код/алиас провайдера у вашего ${_root.loginScreen.provider}.\nИнструкцию по интеграции с ${_root.loginScreen.provider} смотрите: ${p}',
+			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'Запросите код/алиас у вашего провайдера.\nИнструкцию по интеграции провайдера смотрите: ${p}',
 			'loginScreen.providerDisclaimer' => 'Отказ от ответственности: ${_root.loginScreen.provider} — это сторонний сервис и не связан с этим приложением',
+			'loginScreen.linuxWebLoginNotSupported' => 'Платформы Linux в настоящее время не поддерживают вход через веб-страницу',
+			'loginScreen.createSessionFailed' => 'Не удалось создать сессию, проверьте провайдера или аккаунт',
 			'main.tray.menuOpen' => 'Открыть',
 			'main.tray.menuExit' => 'Выйти',
 			'meta.enable' => 'Включить',
-			'meta.disable' => 'Запретить',
+			'meta.disable' => 'Отключить',
 			'meta.open' => 'Открыть',
 			'meta.close' => 'Закрыть',
 			'meta.quit' => 'Выйти',
 			'meta.add' => 'Добавить',
 			'meta.addSuccess' => 'Добавлено успешно',
-			'meta.addFailed' => ({required Object p}) => 'Ошибка при добавлении:${p}',
+			'meta.addFailed' => ({required Object p}) => 'Ошибка при добавлении: ${p}',
 			'meta.remove' => 'Удалить',
 			'meta.removeConfirm' => 'Подтверждаете удаление?',
 			'meta.edit' => 'Редактировать',
 			'meta.view' => 'Просмотр',
 			'meta.remark' => 'Примечание',
-			'meta.byDefault' => 'по умолчанию',
-			'meta.editRemark' => 'Заметки об изменениях',
+			'meta.byDefault' => 'По умолчанию',
+			'meta.editRemark' => 'Редактировать примечание',
 			'meta.more' => 'Больше',
 			'meta.tips' => 'Инфо',
 			'meta.selectAll' => 'Выбрать все',
@@ -649,11 +710,11 @@ extension on TranslationsRu {
 			'meta.paste' => 'Вставить',
 			'meta.cut' => 'Вырезать',
 			'meta.save' => 'Сохранить',
-			'meta.ok' => 'Ок',
-			'meta.cancel' => 'Закрыть',
+			'meta.ok' => 'ОК',
+			'meta.cancel' => 'Отмена',
 			'meta.faq' => 'Часто задаваемые вопросы (FAQ)',
-			'meta.doc' => 'документ',
-			'meta.htmlTools' => 'HTML Toolset',
+			'meta.doc' => 'Документация',
+			'meta.htmlTools' => 'Набор инструментов HTML',
 			'meta.download' => 'Скачать',
 			'meta.loading' => 'Загрузка...',
 			'meta.days' => 'дни',
@@ -663,17 +724,17 @@ extension on TranslationsRu {
 			'meta.milliseconds' => 'миллисекунды',
 			'meta.protocol' => 'Протокол',
 			'meta.search' => 'Поиск',
-			'meta.custom' => 'Настроить самостоятельно',
+			'meta.custom' => 'Пользовательский',
 			'meta.connect' => 'Соединить',
 			'meta.disconnect' => 'Отключить',
 			'meta.connected' => 'Подключено',
 			'meta.disconnected' => 'Отключено',
 			'meta.connecting' => 'Подключение',
-			'meta.connectTimeout' => 'Таймаут при соединении',
+			'meta.connectTimeout' => 'Тайм-аут подключения',
 			'meta.timeout' => 'Тайм-аут',
 			'meta.timeoutDuration' => 'Длительность тайм-аута',
-			'meta.latency' => 'Задерживать',
-			'meta.latencyTest' => 'Обнаружение задержки',
+			'meta.latency' => 'Задержка',
+			'meta.latencyTest' => 'Проверка задержки',
 			'meta.networkCheck' => 'Проверка сети',
 			'meta.language' => 'Язык',
 			'meta.next' => 'Дальше',
@@ -683,18 +744,18 @@ extension on TranslationsRu {
 			'meta.retry' => 'Хотите попробовать еще раз?',
 			'meta.update' => 'Обновить',
 			'meta.updateInterval' => 'Интервал обновления',
-			'meta.updateInterval5mTips' => 'Минимум: 5 м',
+			'meta.updateInterval5mTips' => 'Минимум: 5 мин',
 			'meta.updateIntervalPreferByProfile' => 'Приоритет настроек провайдера',
-			'meta.updateFailed' => ({required Object p}) => 'Не удалось обновить:${p}',
-			'meta.none' => 'Ничего не делать',
-			'meta.reset' => 'Перезагрузить',
+			'meta.updateFailed' => ({required Object p}) => 'Не удалось обновить: ${p}',
+			'meta.none' => 'Нет',
+			'meta.reset' => 'Сбросить',
 			'meta.authentication' => 'Авторизация',
 			'meta.submit' => 'Отправить',
 			'meta.user' => 'Пользователь',
 			'meta.account' => 'Аккаунт',
 			'meta.password' => 'Пароль',
-			'meta.decryptPasswordAES' => 'AES Пароль расшифровки',
-			'meta.decryptPasswordAGE' => 'AGE Пароль расшифровки',
+			'meta.decryptPasswordAES' => 'Пароль расшифровки AES',
+			'meta.decryptPasswordAGE' => 'Пароль расшифровки AGE',
 			'meta.required' => 'Необходимо',
 			'meta.go' => 'Продолжить',
 			'meta.sudoPassword' => 'Пароль sudo (требуется для режима TUN)',
@@ -708,25 +769,25 @@ extension on TranslationsRu {
 			'meta.openUrl' => 'Открыть ссылку',
 			'meta.shareUrl' => 'Поделиться ссылкой',
 			'meta.coreSettingTips' => 'Примечание: После изменения конфигурации необходимо повторно подключиться, чтобы изменения вступили в силу.',
-			'meta.overwrite' => 'Переопределить',
-			'meta.overwriteMethod' => 'Способ переопределения',
-			'meta.overwriteCustom' => 'Пользовательские переопределения',
-			'meta.overwriteAppend' => 'Дополнительное переопределение',
-			'meta.overwriteTips' => 'Исходная конфигурация <- Пользовательское переопределение <- Переопределение приложения',
+			'meta.overwrite' => 'Перезаписать',
+			'meta.overwriteMethod' => 'Способ перезаписи',
+			'meta.overwriteCustom' => 'Пользовательская перезапись',
+			'meta.overwriteAppend' => 'Дополнительная перезапись',
+			'meta.overwriteTips' => 'Исходная конфигурация <- Пользовательская перезапись <- Перезапись приложения',
 			'meta.noOverwrite' => 'Не перезаписывать',
-			'meta.overwriteSettings' => 'Переопределить настройки',
-			'meta.diversionTemplates' => 'Шаблон сортировки пациентов',
+			'meta.overwriteSettings' => 'Настройки перезаписи',
+			'meta.diversionTemplates' => 'Шаблон маршрутизации',
 			'meta.ruleProviders' => 'Поставщик правил',
 			'meta.ruleTemplates' => 'Шаблон правила',
-			'meta.proxyGroupsTemplates' => 'Шаблон группы агентов',
-			'meta.proxyGroups' => 'Группа агентов',
+			'meta.proxyGroupsTemplates' => 'Шаблон групп прокси',
+			'meta.proxyGroups' => 'Группы прокси',
 			'meta.proxyNodeList' => 'Список прокси-узлов',
 			'meta.proxyNodeFailure' => ({required Object p}) => 'Срок действия следующих прокси-узлов истек, и они были автоматически удалены: ${p}',
 			'meta.externalController' => 'Внешнее управление',
 			'meta.secret' => 'Пароль',
-			'meta.tcpConcurrent' => 'Параллельное TCP-подтверждение',
-			'meta.globalClientFingerprint' => 'Глобальный отпечаток пальца TLS',
-			'meta.allowLanAccess' => 'Доступ к локальной сети устройства',
+			'meta.tcpConcurrent' => 'Параллельное TCP-рукопожатие',
+			'meta.globalClientFingerprint' => 'Глобальный TLS-отпечаток',
+			'meta.allowLanAccess' => 'Доступ устройств из локальной сети',
 			'meta.mixedPort' => 'Порт mixed-прокси',
 			'meta.logLevel' => 'Уровень журнала',
 			'meta.findProcessMode' => 'Режим поиска процесса',
@@ -772,13 +833,13 @@ extension on TranslationsRu {
 			'meta.textToQrcode' => 'Преобразование текста в QR-код',
 			'meta.qrcodeScan' => 'Сканировать QR-код',
 			'meta.qrcodeScanResult' => 'Результат сканирования',
-			'meta.qrcodeScanFromImage' => 'Открыть',
+			'meta.qrcodeScanFromImage' => 'Сканировать из изображения',
 			'meta.qrcodeScanResultFailed' => 'Не удалось проанализировать изображение. Убедитесь, что снимок экрана представляет собой действительный QR-код.',
 			'meta.qrcodeScanResultEmpty' => 'Пустой результат сканирования.',
 			'meta.screenshot' => 'Скриншот',
 			'meta.backupAndSync' => 'Резервное копирование и синхронизация',
 			'meta.importSuccess' => 'Импорт выполнен успешно',
-			'meta.rewriteConfirm' => 'Этот файл перезапишет существующую локальную профиль. Продолжить?',
+			'meta.rewriteConfirm' => 'Этот файл перезапишет существующую локальную конфигурацию. Продолжить?',
 			'meta.importAndExport' => 'Импорт и экспорт',
 			'meta.import' => 'Импорт',
 			'meta.importFromUrl' => 'Импорт из URL',
@@ -799,14 +860,14 @@ extension on TranslationsRu {
 			'meta.boardOnlineUrl' => 'URL-адрес онлайн-панели',
 			'meta.boardLocalPort' => 'Порт локальной панели',
 			'meta.alwayOnVPN' => 'VPN всегда включен',
-			'meta.disableFontScaler' => 'Отключить масштабирование шрифта',
+			'meta.disableFontScaler' => 'Отключить масштабирование шрифта (требуется перезапуск)',
 			'meta.autoOrientation' => 'Следовать за поворотом экрана',
 			'meta.restartTakesEffect' => 'Требуется перезапуск',
 			'meta.reconnectTakesEffect' => 'Изменения вступят в силу после повторного подключения.',
 			'meta.runtimeProfile' => 'Конфигурация времени выполнения',
 			'meta.willCompleteAfterRebootInstall' => 'Пожалуйста, перезагрузите устройство, чтобы завершить установку расширения системы.',
 			'meta.willCompleteAfterRebootUninstall' => 'Пожалуйста, перезагрузите устройство, чтобы завершить удаление системного расширения.',
-			'meta.requestNeedsUserApproval' => '1. Пожалуйста, [разрешите] Clash Mi устанавливать системные расширения в [Системные настройки] - [Конфиденциальность и безопасность]. 2. : [Системные настройки] - [Основные] - [Элементы входа и расширения - Сетевые расширения] Включите [clashmiServiceSE]. После завершения подключитесь снова.',
+			'meta.requestNeedsUserApproval' => '1. Пожалуйста, [разрешите] Clash Mi устанавливать системные расширения в [Системные настройки]-[Конфиденциальность и безопасность]\n2. В [Системные настройки]-[Основные]-[Объекты входа и расширения]-[Сетевые расширения] включите [clashmiServiceSE]\nПосле завершения переподключитесь',
 			'meta.FullDiskAccessPermissionRequired' => 'Включите разрешение clashmiServiceSE в [Системные настройки]-[Конфиденциальность и безопасность]-[Полный доступ к диску] и переподключитесь.',
 			'meta.proxy' => 'Прокси',
 			'meta.homeScreen' => 'Оформление главного экрана',
@@ -814,9 +875,9 @@ extension on TranslationsRu {
 			'meta.widgetsAlpha' => 'Прозрачность виджетов',
 			'meta.widgetsEmpty' => 'Нет доступных виджетов',
 			'meta.backgroundImage' => 'Фоновое изображение',
-			'meta.path' => 'путь',
-			'meta.local' => 'локальный',
-			'meta.remote' => 'удаленный',
+			'meta.path' => 'Путь',
+			'meta.local' => 'Локальный',
+			'meta.remote' => 'Удалённый',
 			'meta.tvMode' => 'Режим ТВ',
 			'meta.autoUpdate' => 'Автоматические обновления',
 			'meta.updateChannel' => 'Канал автоматического обновления',
@@ -831,7 +892,7 @@ extension on TranslationsRu {
 			'meta.notice' => 'Уведомления',
 			'meta.sort' => 'Отсортировать',
 			'meta.recommended' => 'Рекомендуемые',
-			'meta.innerError' => ({required Object p}) => 'Внутренняя ошибка:${p}',
+			'meta.innerError' => ({required Object p}) => 'Внутренняя ошибка: ${p}',
 			'meta.share' => 'Поделиться',
 			'meta.importFromClipboard' => 'Импорт из буфера обмена',
 			'meta.exportToClipboard' => 'Экспорт в буфер обмена',
@@ -841,9 +902,9 @@ extension on TranslationsRu {
 			'meta.setting' => 'Настройки',
 			'meta.settingCore' => 'Настройки ядра',
 			'meta.settingApp' => 'Настройки приложения',
-			'meta.coreOverwrite' => 'Переопределение ядра',
+			'meta.coreOverwrite' => 'Перезапись ядра',
 			'meta.iCloud' => 'iCloud',
-			'meta.webdav' => 'Webdav',
+			'meta.webdav' => 'WebDAV',
 			'meta.lanSync' => 'Синхронизация по локальной сети',
 			'meta.lanSyncNotQuitTips' => 'Не выходите из этого окна до завершения синхронизации.',
 			'meta.deviceNoSpace' => 'Недостаточно места на диске',
@@ -853,13 +914,13 @@ extension on TranslationsRu {
 			'meta.type' => 'Тип',
 			'meta.fileChoose' => 'Выбрать файл',
 			'meta.filePathCannotEmpty' => 'Путь к файлу не может быть пустым',
-			'meta.fileNotExist' => ({required Object p}) => 'Файла не существует:${p}',
-			'meta.fileTypeInvalid' => ({required Object p}) => 'Неверный тип файла:${p}',
+			'meta.fileNotExist' => ({required Object p}) => 'Файла не существует: ${p}',
+			'meta.fileTypeInvalid' => ({required Object p}) => 'Неверный тип файла: ${p}',
 			'meta.uwpExemption' => 'Исключение из изоляции сети UWP',
 			'meta.getProfile' => 'Получить профиль',
 			'meta.buyProfile' => 'Купить профиль',
 			'meta.addProfile' => 'Добавить профиль',
-			'meta.myProfiles' => 'Профили',
+			'meta.myProfiles' => 'Мои профили',
 			'meta.profileEdit' => 'Редактирование профилей',
 			'meta.profileNeedActive' => 'Сначала сделайте этот профиль текущим, затем включите подключение/переподключитесь',
 			'meta.profileDownloadBackupChannel' => 'Включить резервный канал загрузки',
@@ -870,8 +931,37 @@ extension on TranslationsRu {
 			'meta.profileImport' => 'Импорт файла конфигурации',
 			'meta.profileAddUrlOrContent' => 'Добавление подписки',
 			'meta.profileUrlOrContent' => ({required Object p}) => 'Ссылка на профиль ${p}',
-			'meta.profileUrlOrContentHit' => ({required Object p}) => '[Обязательно]. Внимание: если ваша ссылка не является ${_root.meta.profileUrlOrContent(p: p)} (например, V2Ray или Sing-box), сначала воспользуйтесь онлайн-конвертером Clash, чтобы преобразовать ее в ${_root.meta.profileUrlOrContent(p: p)}',
+			'meta.profileUrlOrContentHit' => ({required Object p}) => '[Обязательно]. Внимание: если ваша ссылка не является ссылкой на профиль ${p} (например, V2Ray или Sing-box), сначала воспользуйтесь онлайн-конвертером Clash, чтобы преобразовать её в ссылку на профиль ${p}',
 			'meta.profileUrlOrContentCannotEmpty' => 'Ссылка на подписку не может быть пустой',
+			'meta.cannotBeEmpty' => ({required Object p}) => 'Поле «${p}» не может быть пустым',
+			'meta.alreadyExists' => ({required Object p}) => '${p} уже существует',
+			'meta.unknownError' => 'Неизвестная ошибка',
+			'meta.devMode' => 'Режим разработчика',
+			'meta.icon' => 'Значок',
+			'meta.format' => 'Формат',
+			'meta.behavior' => 'Поведение',
+			'meta.unifiedDelay' => 'Единая задержка',
+			'meta.pprofAddress' => 'Адрес Pprof',
+			'meta.qrcodeControllerNotInitialized' => 'Сканер QR-кодов не инициализирован',
+			'meta.lanSyncPortFailed' => 'Не удалось получить доступный порт для синхронизации по локальной сети',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => 'Не удалось загрузить ${p}: ${error}',
+			'meta.geoRuleSet' => 'Набор Geo-правил',
+			'meta.usernamePasswordHint' => 'имя_пользователя:пароль',
+			'meta.currentProfileEmpty' => 'Текущий профиль пуст',
+			'meta.serviceStartTimeout' => 'Превышено время ожидания запуска службы',
+			'meta.serviceRestartTimeout' => 'Превышено время ожидания перезапуска службы',
+			'meta.invalidFormatHtml' => 'Недопустимый формат: HTML',
+			'meta.invalidClashYaml' => 'Недопустимый YAML-файл Clash: не найдены proxies или proxy-providers',
+			'meta.hwidRequired' => 'Сервер включил ограничения устройств по HWID; включите "X-HWID" и повторите попытку.',
+			'meta.hwidLimitReached' => 'Вы достигли лимита X-HWID.',
+			'meta.hwidMaxDevicesReached' => 'Вы достигли максимального количества устройств для X-HWID.',
+			'meta.profileEncryptedNoPassword' => 'Профиль зашифрован, но пароль не указан',
+			'meta.profileDecryptFailed' => 'Не удалось расшифровать профиль',
+			'meta.backupZipEmpty' => 'ZIP-архив резервной копии пуст',
+			'meta.backupZipIncompatible' => 'ZIP-архив резервной копии несовместим',
+			'meta.unsupportedScheme' => ({required Object p}) => 'Неподдерживаемая схема: ${p}',
+			'meta.addProfileRequestExists' => 'Запрос на добавление профиля уже выполняется',
+			'meta.addProfileCanceled' => 'Добавление профиля не удалось или было отменено пользователем',
 			'permission.camera' => 'Камера',
 			'permission.screen' => 'Запись экрана',
 			'permission.appQuery' => 'Получить список приложений',
@@ -881,7 +971,7 @@ extension on TranslationsRu {
 			'tls.ignoreBadCertificate' => 'Игнорировать ошибки сертификата',
 			'tls.certificate' => 'Сертификат',
 			'tls.privateKey' => 'Закрытый ключ',
-			'tls.customTrustCert' => 'Индивидуальные сертификаты',
+			'tls.customTrustCert' => 'Пользовательские сертификаты',
 			'tun.stack' => 'Сетевой стек',
 			'tun.inet4Address' => 'Диапазон IPv4-адресов',
 			'tun.inet6Address' => 'Диапазон IPv6-адресов',
@@ -890,29 +980,29 @@ extension on TranslationsRu {
 			'tun.tunDefaultRoute' => 'Маршрут по умолчанию',
 			'tun.icmpForward' => 'Пересылка ICMP',
 			'tun.allowBypass' => 'Разрешить приложениям обходить VPN',
-			'tun.appendHttpProxy' => 'Подключите HTTP-прокси к VPN',
+			'tun.appendHttpProxy' => 'Добавить HTTP-прокси к VPN',
 			'tun.bypassHttpProxyDomain' => 'Домены, которым разрешено обходить HTTP-прокси',
-			'dns.listen' => 'Аудиторское обращение',
+			'dns.listen' => 'Адрес прослушивания',
 			'dns.fakeIp' => 'fake-ip',
 			'dns.fallback' => 'Fallback',
 			'dns.preferH3' => 'Приоритет DoH H3',
 			'dns.useHosts' => 'Использование хостов',
 			'dns.useSystemHosts' => 'Использование системных хостов',
 			'dns.enhancedMode' => 'Расширенный режим',
-			'dns.fakeIPFilterMode' => '${_root.dns.fakeIp} режим фильтра',
-			'dns.fakeIPFilter' => '${_root.dns.fakeIp} фильтрация',
-			'dns.respectRules' => 'Соблюдайте правила.',
+			'dns.fakeIPFilterMode' => 'Режим фильтра ${_root.dns.fakeIp}',
+			'dns.fakeIPFilter' => 'Фильтр ${_root.dns.fakeIp}',
+			'dns.respectRules' => 'Соблюдать правила',
 			'dns.nameServer' => 'DNS-сервер',
-			'dns.defaultNameServer' => '${_root.meta.byDefault} ${_root.dns.nameServer}',
+			'dns.defaultNameServer' => '${_root.dns.nameServer} по умолчанию',
 			'dns.proxyNameServer' => '${_root.meta.proxy} ${_root.dns.nameServer}',
-			'dns.directNameServer' => '${_root.meta.direct} ${_root.dns.nameServer}',
+			'dns.directNameServer' => '${_root.dns.nameServer} (${_root.meta.direct})',
 			'dns.fallbackNameServer' => '${_root.dns.fallback} ${_root.dns.nameServer}',
 			'dns.fallbackGeoIp' => '${_root.dns.fallback} GeoIp',
 			'dns.fallbackGeoIpCode' => '${_root.dns.fallback} GeoIpCode',
 			'sniffer.overrideDest' => 'Переназначить',
-			'profilePatchMode.currentSelected' => 'Текущий сервер',
-			'profilePatchMode.overwrite' => 'Встроенная функция переопределения',
-			'profilePatchMode.noOverwrite' => 'Встроенный - не перезаписывается',
+			'profilePatchMode.currentSelected' => 'Текущий выбранный',
+			'profilePatchMode.overwrite' => 'Встроенный - Перезаписать',
+			'profilePatchMode.noOverwrite' => 'Встроенный - Не перезаписывать',
 			'overwriteMode.overwrite' => 'Перезаписать',
 			'overwriteMode.noOverwrite' => 'Не перезаписывать',
 			'overwriteMode.overwriteAppendToHead' => 'Перезаписать — вставить в начало',
@@ -920,13 +1010,13 @@ extension on TranslationsRu {
 			'protocolSniffOverrideDestination' => 'Обнаруженное имя домена перезаписывает целевой адрес подключения.',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'Пожалуйста, используйте [${p}]',
 			'targetConnectFailed' => ({required Object p}) => 'Не удалось подключиться к [${p}]. Убедитесь, что устройство находится в той же локальной сети.',
-			'edgeRuntimeNotInstalled' => 'Среда выполнения Edge WebView2 не установлена ​​на текущем устройстве, и страница не может быть отображена. Загрузите и установите среду выполнения Edge WebView2 (x64), перезапустите приложение и повторите попытку.',
+			'edgeRuntimeNotInstalled' => 'Среда выполнения Edge WebView2 не установлена на текущем устройстве, и страница не может быть отображена. Загрузите и установите среду выполнения Edge WebView2 (x64), перезапустите приложение и повторите попытку.',
 			'locales.en' => 'English',
 			'locales.zh-CN' => '简体中文',
 			'locales.zh-TW' => '繁體中文',
 			'locales.ja' => '日本語',
 			'locales.ko' => '한국어',
-			'locales.ar' => 'عربي',
+			'locales.ar' => 'العربية',
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',

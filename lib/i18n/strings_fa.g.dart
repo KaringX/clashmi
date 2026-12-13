@@ -44,6 +44,7 @@ class TranslationsFa with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$UserAgreementScreen$fa UserAgreementScreen = _Translations$UserAgreementScreen$fa._(_root);
 	@override late final _Translations$NetCheckScreen$fa NetCheckScreen = _Translations$NetCheckScreen$fa._(_root);
 	@override late final _Translations$VersionUpdateScreen$fa VersionUpdateScreen = _Translations$VersionUpdateScreen$fa._(_root);
+	@override late final _Translations$InAppWebViewScreen$fa InAppWebViewScreen = _Translations$InAppWebViewScreen$fa._(_root);
 	@override late final _Translations$loginScreen$fa loginScreen = _Translations$loginScreen$fa._(_root);
 	@override late final _Translations$main$fa main = _Translations$main$fa._(_root);
 	@override late final _Translations$meta$fa meta = _Translations$meta$fa._(_root);
@@ -55,17 +56,17 @@ class TranslationsFa with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$profilePatchMode$fa profilePatchMode = _Translations$profilePatchMode$fa._(_root);
 	@override late final _Translations$overwriteMode$fa overwriteMode = _Translations$overwriteMode$fa._(_root);
 	@override String get protocolSniff => 'تشخیص پروتکل';
-	@override String get protocolSniffOverrideDestination => 'نام دامنه شناسایی شده آدرس هدف اتصال را پوشش می دهد';
+	@override String get protocolSniffOverrideDestination => 'نام دامنه شناسایی‌شده، آدرس هدف اتصال را بازنویسی می‌کند';
 	@override String sendOrReceiveNotMatch({required Object p}) => 'لطفا از [${p}] استفاده کنید';
 	@override String targetConnectFailed({required Object p}) => 'اتصال به [${p}] ناموفق بود، لطفاً مطمئن شوید که دستگاه در همان LAN است';
-	@override String get edgeRuntimeNotInstalled => 'زمان اجرا Edge WebView2 روی دستگاه فعلی نصب نشده است و صفحه قابل نمایش نیست لطفاً زمان اجرا Edge WebView2 (x64) را بارگیری و نصب کنید، برنامه را مجدداً راه اندازی کنید و دوباره امتحان کنید.';
+	@override String get edgeRuntimeNotInstalled => 'زمان اجرای Edge WebView2 روی دستگاه فعلی نصب نشده است و صفحه قابل نمایش نیست. لطفاً زمان اجرای Edge WebView2 (x64) را دانلود و نصب کنید، برنامه را مجدداً راه‌اندازی کنید و دوباره امتحان کنید.';
 	@override Map<String, String> get locales => {
 		'en': 'English',
 		'zh-CN': '简体中文',
 		'zh-TW': '繁體中文',
 		'ja': '日本語',
 		'ko': '한국어',
-		'ar': 'عربي',
+		'ar': 'العربية',
 		'ru': 'Русский',
 		'fa': 'فارسی',
 		'es': 'Español',
@@ -92,11 +93,13 @@ class _Translations$LaunchFailedScreen$fa implements Translations$LaunchFailedSc
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
-	@override String get invalidProcess => 'اجرای نرم‌افزار ناموفق بود [نام‌ اجرایی پروسه نامعتبر]، لطفا مجدد نرم‌افزار را در دایرکتوری دیگری نصب کنید';
-	@override String get invalidProfile => 'اجرای نرم‌افزار ناموفق بود [دسترسی به پروفایل ناموفق بود]، لطفا مجدد نرم افزار را نصب کنید';
-	@override String get invalidVersion => 'اجرای نرم‌افزار ناموفق بود [ورژن نامعتبر]، لطفا مجدد نرم‌افزار را نصب کنید';
-	@override String get systemVersionLow => 'راه اندازی برنامه ناموفق بود [نسخه سیستم خیلی کم است]';
-	@override String get invalidInstallPath => 'مسیر نصب نامعتبر است، لطفا مجدد در مسیر معتبر نصب کنید';
+	@override String get invalidProcess => 'اجرای برنامه ناموفق بود [نام فرآیند نامعتبر]، لطفاً برنامه را در پوشه‌ای جداگانه دوباره نصب کنید';
+	@override String get invalidProfile => 'اجرای برنامه ناموفق بود [دسترسی به پروفایل ناموفق بود]، لطفاً برنامه را دوباره نصب کنید';
+	@override String get invalidVersion => 'اجرای برنامه ناموفق بود [نسخه نامعتبر]، لطفاً برنامه را دوباره نصب کنید';
+	@override String get systemVersionLow => 'اجرای برنامه ناموفق بود [نسخه سیستم بسیار پایین است]';
+	@override String get invalidInstallPath => 'مسیر نصب نامعتبر است، لطفاً برنامه را در مسیری معتبر دوباره نصب کنید';
+	@override String systemVersionLowDesc({required Object current, required Object minimum}) => 'فعلی: ${current}\nحداقل مورد نیاز: ${minimum}';
+	@override String get exception => 'خطای استثنا';
 }
 
 // Path: PerAppAndroidScreen
@@ -143,6 +146,9 @@ class _Translations$NetCheckScreen$fa implements Translations$NetCheckScreen$en 
 	@override String proxyHttpSection({required Object p}) => '3. HTTP (از طریق پروکسی، پورت: ${p})';
 	@override String get tunNotEnabled => 'TUN فعال نیست';
 	@override String get routeTableSection => '4. جدول مسیریابی';
+	@override String get empty => '<خالی>';
+	@override String httpStatus({required Object p}) => 'وضعیت HTTP: ${p}';
+	@override String os({required Object p}) => 'سیستم‌عامل: ${p}';
 }
 
 // Path: VersionUpdateScreen
@@ -155,6 +161,19 @@ class _Translations$VersionUpdateScreen$fa implements Translations$VersionUpdate
 	@override String versionReady({required Object p}) => 'نسخه جدید [${p}] آماده است';
 	@override String get update => 'راه‌اندازی مجدد برای به‌روزرسانی';
 	@override String get cancel => 'الان‌ نه';
+	@override String installFailed({required Object p, required Object code}) => 'نصب ${p} ناموفق بود (کد خروج: ${code})';
+}
+
+// Path: InAppWebViewScreen
+class _Translations$InAppWebViewScreen$fa implements Translations$InAppWebViewScreen$en {
+	_Translations$InAppWebViewScreen$fa._(this._root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get androidVersionTooLow => 'نسخه Android خیلی پایین است، حداقل نسخه مورد نیاز: >= 8.0';
+	@override String get linuxNotSupported => 'پلتفرم Linux پشتیبانی نمی‌شود';
+	@override String get notInitialized => 'WebView درون‌برنامه‌ای مقداردهی اولیه نشده است';
 }
 
 // Path: loginScreen
@@ -178,11 +197,13 @@ class _Translations$loginScreen$fa implements Translations$loginScreen$en {
 	@override String get passwordRequired => 'لطفا رمز عبور را وارد کنید';
 	@override String get validEmailRequired => 'لطفا یک آدرس ایمیل معتبر وارد کنید';
 	@override String passwordMinLength({required Object minLength}) => 'طول رمز عبور باید حداقل ${minLength} کاراکتر باشد';
-	@override String get unsupportedProvider => '${_root.loginScreen.provider} پشتیبانی نمی شود';
-	@override String get unsupportedProviderType => 'نوع ${_root.loginScreen.provider} پشتیبانی نمی شود';
+	@override String get unsupportedProvider => '${_root.loginScreen.provider} پشتیبانی نمی‌شود';
+	@override String get unsupportedProviderType => 'نوع ${_root.loginScreen.provider} پشتیبانی نمی‌شود';
 	@override String get unActivedProvider => 'قابلیت ورود فعال نشده است';
 	@override String providerLoginSupportRequired({required Object p}) => 'لطفاً کد/نام مستعار ارائه‌دهنده را از ${_root.loginScreen.provider} دریافت کنید.\nبرای راهنمای اتصال ${_root.loginScreen.provider} به این لینک مراجعه کنید: ${p}';
 	@override String get providerDisclaimer => 'سلب مسئولیت: ${_root.loginScreen.provider} یک سرویس شخص ثالث است و ارتباطی با این برنامه ندارد';
+	@override String get linuxWebLoginNotSupported => 'پلتفرم‌های Linux در حال حاضر از ورود از طریق وب پشتیبانی نمی‌کنند';
+	@override String get createSessionFailed => 'ایجاد نشست ناموفق بود، لطفاً ارائه‌دهنده یا حساب را بررسی کنید';
 }
 
 // Path: main
@@ -204,72 +225,72 @@ class _Translations$meta$fa implements Translations$meta$en {
 	// Translations
 	@override String get enable => 'فعال‌سازی';
 	@override String get disable => 'غیرفعال';
-	@override String get open => 'باز کن';
-	@override String get close => 'بسته';
+	@override String get open => 'باز کردن';
+	@override String get close => 'بستن';
 	@override String get quit => 'خروج';
 	@override String get add => 'افزودن';
 	@override String get addSuccess => 'با‌موفقیت اضافه شد';
-	@override String addFailed({required Object p}) => 'افزودن ناموفق بود:${p}';
+	@override String addFailed({required Object p}) => 'افزودن ناموفق بود: ${p}';
 	@override String get remove => 'حذف';
-	@override String get removeConfirm => 'آیا از حذف اطمینان دارین؟';
-	@override String get edit => 'ویرایش کنید';
-	@override String get view => 'بررسی';
-	@override String get remark => 'ملاحضات';
+	@override String get removeConfirm => 'آیا از حذف اطمینان دارید؟';
+	@override String get edit => 'ویرایش';
+	@override String get view => 'مشاهده';
+	@override String get remark => 'یادداشت';
 	@override String get byDefault => 'پیش‌فرض';
-	@override String get editRemark => 'یادداشت های اصلاحی';
+	@override String get editRemark => 'ویرایش یادداشت';
 	@override String get more => 'بیشتر';
 	@override String get tips => 'اطلاعات';
 	@override String get selectAll => 'انتخاب همه';
 	@override String get copy => 'کپی';
 	@override String get paste => 'چسباندن';
 	@override String get cut => 'برش';
-	@override String get save => 'ذخیره کنید';
-	@override String get ok => 'خُب';
+	@override String get save => 'ذخیره';
+	@override String get ok => 'تأیید';
 	@override String get cancel => 'لغو';
 	@override String get faq => 'سوالات متداول';
 	@override String get doc => 'سند';
 	@override String get htmlTools => 'مجموعه ابزارهای HTML';
 	@override String get download => 'دانلود';
-	@override String get loading => 'درحال بارگذاری…';
+	@override String get loading => 'در حال بارگذاری...';
 	@override String get days => 'روز';
 	@override String get hours => 'ساعت';
 	@override String get minutes => 'دقیقه';
-	@override String get seconds => 'دومین';
+	@override String get seconds => 'ثانیه';
 	@override String get milliseconds => 'میلی‌ثانیه';
 	@override String get protocol => 'پروتکل';
 	@override String get search => 'جستجو';
 	@override String get custom => 'سفارشی';
 	@override String get connect => 'اتصال';
 	@override String get disconnect => 'قطع‌ اتصال';
-	@override String get connected => 'وصل شد';
-	@override String get disconnected => 'قطع شد';
-	@override String get connecting => 'درحال اتصال';
+	@override String get connected => 'متصل';
+	@override String get disconnected => 'قطع';
+	@override String get connecting => 'در حال اتصال';
 	@override String get connectTimeout => 'اتمام مهلت اتصال';
-	@override String get timeout => 'تایم اوت';
-	@override String get timeoutDuration => 'مدت زمان وقفه';
+	@override String get timeout => 'اتمام مهلت';
+	@override String get timeoutDuration => 'مدت زمان مهلت';
 	@override String get latency => 'تاخیر';
 	@override String get latencyTest => 'بررسی تاخیر';
 	@override String get networkCheck => 'بررسی شبکه';
 	@override String get language => 'زبان';
 	@override String get next => 'بعدی';
 	@override String get done => 'انجام‌شد';
-	@override String get apply => 'درخواست دادن';
+	@override String get apply => 'اعمال';
 	@override String get refresh => 'بارگذاری مجدد';
 	@override String get retry => 'دوباره امتحان کنید؟';
-	@override String get update => 'تجدید';
+	@override String get update => 'به‌روزرسانی';
 	@override String get updateInterval => 'فاصله‌ی به‌روزرسانی';
-	@override String get updateInterval5mTips => 'حداقل: 5 متر';
+	@override String get updateInterval5mTips => 'حداقل: 5 دقیقه';
 	@override String get updateIntervalPreferByProfile => 'اولویت با تنظیمات ارائه‌دهنده';
-	@override String updateFailed({required Object p}) => 'به‌روزرسانی ناموفق بود:${p}';
+	@override String updateFailed({required Object p}) => 'به‌روزرسانی ناموفق بود: ${p}';
 	@override String get none => 'هیچ‌کدام';
 	@override String get reset => 'ریست';
-	@override String get authentication => 'مجوز';
+	@override String get authentication => 'احراز هویت';
 	@override String get submit => 'ارسال';
 	@override String get user => 'کاربر';
-	@override String get account => 'نام‌کاربری';
-	@override String get password => 'رمز‌عبور';
-	@override String get decryptPasswordAES => 'دکريپت رمز‌عبور AES';
-	@override String get decryptPasswordAGE => 'دکريپت رمز‌عبور AGE';
+	@override String get account => 'حساب';
+	@override String get password => 'رمز عبور';
+	@override String get decryptPasswordAES => 'رمز عبور رمزگشایی AES';
+	@override String get decryptPasswordAGE => 'رمز عبور رمزگشایی AGE';
 	@override String get required => 'الزامی';
 	@override String get go => 'ادامه';
 	@override String get sudoPassword => 'رمز عبور sudo (برای حالت TUN لازم است)';
@@ -283,52 +304,52 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get openUrl => 'بازکردن لینک';
 	@override String get shareUrl => 'اشتراک لینک';
 	@override String get coreSettingTips => 'توجه: پس از تغییر پیکربندی، باید دوباره وصل شوید تا اعمال شود';
-	@override String get overwrite => 'لغو';
+	@override String get overwrite => 'بازنویسی';
 	@override String get overwriteMethod => 'روش بازنویسی';
-	@override String get overwriteCustom => 'لغوهای سفارشی';
-	@override String get overwriteAppend => 'لغو الحاقی';
-	@override String get overwriteTips => 'پیکربندی اصلی <- لغو سفارشی <- لغو برنامه';
-	@override String get noOverwrite => 'رونویسی نکنید';
-	@override String get overwriteSettings => 'لغو تنظیمات';
-	@override String get diversionTemplates => 'الگوی تریاژ';
+	@override String get overwriteCustom => 'بازنویسی سفارشی';
+	@override String get overwriteAppend => 'بازنویسی الحاقی';
+	@override String get overwriteTips => 'پیکربندی اصلی <- بازنویسی سفارشی <- بازنویسی برنامه';
+	@override String get noOverwrite => 'بدون بازنویسی';
+	@override String get overwriteSettings => 'تنظیمات بازنویسی';
+	@override String get diversionTemplates => 'الگوی مسیریابی';
 	@override String get ruleProviders => 'ارائه دهنده قانون';
 	@override String get ruleTemplates => 'الگوی قانون';
-	@override String get proxyGroupsTemplates => 'الگوی گروه نمایندگان';
-	@override String get proxyGroups => 'گروه نمایندگان';
+	@override String get proxyGroupsTemplates => 'الگوی گروه پروکسی';
+	@override String get proxyGroups => 'گروه پروکسی';
 	@override String get proxyNodeList => 'فهرست گره‌های پروکسی';
 	@override String proxyNodeFailure({required Object p}) => 'گره‌های پروکسی زیر منقضی شده و به طور خودکار حذف شده‌اند: ${p}';
 	@override String get externalController => 'کنترل خارجی';
-	@override String get secret => 'Secret';
-	@override String get tcpConcurrent => 'دست دادن همزمان TCP';
+	@override String get secret => 'کلید مخفی';
+	@override String get tcpConcurrent => 'هندشیک همزمان TCP';
 	@override String get globalClientFingerprint => 'اثر انگشت جهانی TLS';
-	@override String get allowLanAccess => 'دسترسی به دستگاه LAN';
+	@override String get allowLanAccess => 'دسترسی دستگاه‌های LAN';
 	@override String get mixedPort => 'پورت پروکسی هیبریدی';
-	@override String get logLevel => 'سطح ورود به سیستم';
+	@override String get logLevel => 'سطح گزارش';
 	@override String get findProcessMode => 'حالت تطابق فرآیند';
-	@override String get tcpkeepAliveInterval => 'فاصله حفظ زنده TCP';
+	@override String get tcpkeepAliveInterval => 'بازه زمانی Keep-alive TCP';
 	@override String get delayTestUrl => 'URL تست تأخیر';
-	@override String get delayTestTimeout => 'مهلت زمانی تست تاخیری (میلی‌ثانیه)';
+	@override String get delayTestTimeout => 'مهلت زمانی تست تأخیر (میلی‌ثانیه)';
 	@override String get tun => 'TUN';
 	@override String get ntp => 'NTP';
 	@override String get tls => 'TLS';
 	@override String get geo => 'GEO';
 	@override String get geoDownloadByProxy => 'دانلود Geo RuleSet با استفاده از یک پروکسی';
-	@override String get geoRulesetTips => 'Geosite/Geoip به RuleSet مربوطه تبدیل می شود';
+	@override String get geoRulesetTips => 'Geosite/Geoip به RuleSet مربوطه تبدیل می‌شود';
 	@override String get asnNotSupportInIosTips => 'با توجه به محدودیت‌های حافظه سیستم iOS، قوانین IP-ASN و SRC-IP-ASN در iOS نادیده گرفته می‌شوند.';
-	@override String get sniffer => 'بو کشیدن';
+	@override String get sniffer => 'اسنیفر';
 	@override String get userAgent => 'UserAgent';
 	@override String get launchAtStartup => 'اجرا در راه‌اندازی';
-	@override String get launchAtStartupRunAsAdmin => 'لطفاً Clash Mi را به عنوان مدیر راه اندازی مجدد کنید';
+	@override String get launchAtStartupRunAsAdmin => 'لطفاً Clash Mi را به‌عنوان مدیر راه‌اندازی مجدد کنید';
 	@override String get needRunAsAdmin => 'این قابلیت نیازمند مجوز مدیر سیستم می‌باشد، لطفا نرم‌افزار را مجدد با حالت مدیر (administrator) راه‌اندازی کنید';
 	@override String get portableMode => 'حالت قابل‌حمل';
-	@override String get portableModeDisableTips => 'اگر نیاز دارین از حالت قابل‌حمل خارج شوید لطفا از [clashmi] خارج شده و به‌صورت دستی پوشه [portable] هم مسیر با فایل [clashmi.exe] را حذف کنید';
+	@override String get portableModeDisableTips => 'اگر نیاز دارید از حالت قابل‌حمل خارج شوید، لطفاً از [clashmi] خارج شده و به‌صورت دستی پوشه [portable] هم‌مسیر با فایل [clashmi.exe] را حذف کنید';
 	@override String get systemProxy => 'پروکسی سیستم';
 	@override String get autoConnectAfterLaunch => 'اتصال خودکار پس‌از راه‌اندازی';
 	@override String get autoConnectAtBoot => 'اتصال خودکار پس از روشن شدن سیستم';
 	@override String get autoConnectAtBootTips => 'پشتیبانی سیستم مورد نیاز است؛ برخی سیستم‌ها ممکن است نیاز به فعال بودن [شروع خودکار] نیز داشته باشند.';
-	@override String get hideAfterLaunch => 'پنهان کردن پنجره پس از راه اندازی';
+	@override String get hideAfterLaunch => 'پنهان کردن پنجره پس از راه‌اندازی';
 	@override String get autoSetSystemProxy => 'تنظیم خودکار حالت پروکسی سیستم پس‌از اتصال';
-	@override String get bypassSystemProxy => 'نام های دامنه ای که مجاز به دور زدن پراکسی سیستم هستند';
+	@override String get bypassSystemProxy => 'نام‌های دامنه مجاز برای دور زدن پروکسی سیستم';
 	@override String get excludeFromRecent => 'پنهان شدن از وظایف اخیر';
 	@override String get hideDockIcon => 'پنهان کردن آیکون داک';
 	@override String get showTrayTraffic => 'نمایش اطلاعات ترافیک در سینی سیستم';
@@ -338,66 +359,66 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get website => 'وبسایت';
 	@override String get homePage => 'صفحه اصلی';
 	@override String get rule => 'قانون';
-	@override String get global => 'عمومی';
+	@override String get global => 'سراسری';
 	@override String get direct => 'مستقیم';
 	@override String get block => 'مسدود';
 	@override String get qrcode => 'کد QR';
 	@override String get qrcodeTooLong => 'متن برای نمایش خیلی طولانی است';
-	@override String get qrcodeShare => 'اشتراک کدQR';
+	@override String get qrcodeShare => 'اشتراک‌گذاری کد QR';
 	@override String get textToQrcode => 'متن به کد QR';
-	@override String get qrcodeScan => 'اسکن QRکد';
+	@override String get qrcodeScan => 'اسکن کد QR';
 	@override String get qrcodeScanResult => 'نتایج اسکن';
 	@override String get qrcodeScanFromImage => 'اسکن از عکس';
-	@override String get qrcodeScanResultFailed => 'تجزیه عکس ناموفق بود، لطفا مطمعن شوید اسکرین‌شات یک کدQR معتبر است';
+	@override String get qrcodeScanResultFailed => 'تجزیه عکس ناموفق بود، لطفاً مطمئن شوید اسکرین‌شات یک کد QR معتبر است';
 	@override String get qrcodeScanResultEmpty => 'نتیجه اسکن خالی است';
 	@override String get screenshot => 'اسکرین‌شات';
 	@override String get backupAndSync => 'پشتیبان‌گیری و همگام‌سازی';
-	@override String get importSuccess => 'افزودن موفق بود';
-	@override String get rewriteConfirm => 'این فایل کانفیگ‌های محلی موجود را بازنویسی می‌کند. آیا می‌خواهید ادامه بدین؟';
+	@override String get importSuccess => 'وارد کردن با موفقیت انجام شد';
+	@override String get rewriteConfirm => 'این فایل کانفیگ‌های محلی موجود را بازنویسی می‌کند. آیا می‌خواهید ادامه بدهید؟';
 	@override String get importAndExport => 'وارد‌کردن و خروجی‌گرفتن';
 	@override String get import => 'وارد‌کردن';
 	@override String get importFromUrl => 'وارد کردن از URL';
 	@override String get export => 'خروجی‌گرفتن';
-	@override String get send => 'ارسال کنید';
-	@override String get receive => 'تصاحب';
-	@override String get sendConfirm => 'ارسال را تایید کرد؟';
+	@override String get send => 'ارسال';
+	@override String get receive => 'دریافت';
+	@override String get sendConfirm => 'آیا ارسال را تأیید می‌کنید؟';
 	@override String get continueConnectConfirm => 'آیا اتصال ادامه یابد؟';
 	@override String get termOfUse => 'شرایط استفاده';
 	@override String get privacyPolicy => 'سیاست حریم خصوصی';
-	@override String get log => 'ورود به سیستم';
+	@override String get log => 'گزارش';
 	@override String get coreLog => 'گزارش هسته';
 	@override String get core => 'هسته';
-	@override String get help => 'کمک کند';
+	@override String get help => 'راهنما';
 	@override String get tutorial => 'آموزش';
-	@override String get board => 'پانل';
-	@override String get boardOnline => 'با استفاده از پنل آنلاین';
+	@override String get board => 'پنل';
+	@override String get boardOnline => 'استفاده از پنل آنلاین';
 	@override String get boardOnlineUrl => 'آدرس پنل آنلاین';
-	@override String get boardLocalPort => 'پورت پانل محلی';
+	@override String get boardLocalPort => 'پورت پنل محلی';
 	@override String get alwayOnVPN => 'اتصال همیشه باز';
-	@override String get disableFontScaler => 'غیرفعال‌سازی مقیاس‌بندی فونت(با راه‌اندازی مجدد اعمال می‌شود)';
-	@override String get autoOrientation => 'چرخش صفحه را دنبال کنید';
+	@override String get disableFontScaler => 'غیرفعال‌سازی مقیاس‌بندی فونت (با راه‌اندازی مجدد اعمال می‌شود)';
+	@override String get autoOrientation => 'چرخش همراه با صفحه';
 	@override String get restartTakesEffect => 'با راه‌اندازی مجدد اعمال می‌شود';
 	@override String get reconnectTakesEffect => 'پس از اتصال مجدد، اعمال خواهد شد.';
 	@override String get runtimeProfile => 'پیکربندی زمان اجرا';
-	@override String get willCompleteAfterRebootInstall => 'لطفاً دستگاه خود را مجدداً راه اندازی کنید تا نصب افزونه سیستم تکمیل شود.';
+	@override String get willCompleteAfterRebootInstall => 'لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا نصب افزونه سیستم تکمیل شود';
 	@override String get willCompleteAfterRebootUninstall => 'لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا حذف نصب افزونه سیستم تکمیل شود';
-	@override String get requestNeedsUserApproval => '۱. لطفاً به Clash Mi اجازه دهید افزونه‌های سیستمی را در [تنظیمات سیستم] - [حریم خصوصی و امنیت] نصب کند. ۲. : [تنظیمات سیستم] - [عمومی] - [موارد ورود و افزونه‌ها - افزونه‌های شبکه] [clashmiServiceSE] را فعال کنید. پس از اتمام، دوباره متصل شوید.';
+	@override String get requestNeedsUserApproval => '۱. لطفاً در [تنظیمات سیستم]-[حریم خصوصی و امنیت] به Clash Mi اجازه دهید افزونه‌های سیستمی را نصب کند\n۲. در [تنظیمات سیستم]-[عمومی]-[موارد ورود و افزونه‌ها]-[افزونه‌های شبکه] گزینه [clashmiServiceSE] را فعال کنید\nپس از اتمام، دوباره متصل شوید';
 	@override String get FullDiskAccessPermissionRequired => 'لطفاً مجوز clashmiServiceSE را در [تنظیمات سیستم]-[حریم خصوصی و امنیت]-[دسترسی کامل به دیسک] فعال کنید و دوباره متصل شوید.';
-	@override String get proxy => 'بازیگری';
+	@override String get proxy => 'پروکسی';
 	@override String get homeScreen => 'صفحه‌ خانه';
-	@override String get theme => 'موضوع';
+	@override String get theme => 'پوسته';
 	@override String get widgetsAlpha => 'شفافیت ابزارک‌ها';
 	@override String get widgetsEmpty => 'هیچ ویجتی موجود نیست';
-	@override String get backgroundImage => 'تصویر پس زمینه';
+	@override String get backgroundImage => 'تصویر پس‌زمینه';
 	@override String get path => 'مسیر';
 	@override String get local => 'محلی';
 	@override String get remote => 'از راه دور';
 	@override String get tvMode => 'حالت تلویزیون';
-	@override String get autoUpdate => 'به روز رسانی خودکار';
+	@override String get autoUpdate => 'به‌روزرسانی خودکار';
 	@override String get updateChannel => 'کانال به‌روزرسانی خودکار';
 	@override String get onlineCustomerService => 'پشتیبانی آنلاین';
 	@override String get subscriptionChannel => 'کانال اشتراک';
-	@override String hasNewVersion({required Object p}) => 'به‌روزرسانی نسخه ${p} ';
+	@override String hasNewVersion({required Object p}) => 'به‌روزرسانی نسخه ${p}';
 	@override String get autoDownloadPkg => 'دانلود خودکار بسته‌های به‌روزرسانی';
 	@override String get devOptions => 'تنظیمات توسعه‌دهندگان';
 	@override String get about => 'درباره';
@@ -408,45 +429,74 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get recommended => 'پیشنهادی';
 	@override String innerError({required Object p}) => 'خطای داخلی: ${p}';
 	@override String get share => 'اشتراک گذاری';
-	@override String get importFromClipboard => 'افزودن از کلیپ‌برد';
-	@override String get exportToClipboard => 'صادرات به کلیپ بورد';
+	@override String get importFromClipboard => 'وارد کردن از کلیپ‌بورد';
+	@override String get exportToClipboard => 'خروجی به کلیپ‌بورد';
 	@override String get server => 'سرور';
-	@override String get port => 'بندر';
-	@override String get donate => 'اهدا کنید';
+	@override String get port => 'پورت';
+	@override String get donate => 'حمایت مالی';
 	@override String get setting => 'تنظیمات';
-	@override String get settingCore => 'تنظیمات اصلی';
+	@override String get settingCore => 'تنظیمات هسته';
 	@override String get settingApp => 'تنظیمات برنامه';
-	@override String get coreOverwrite => 'Core Override';
+	@override String get coreOverwrite => 'بازنویسی هسته';
 	@override String get iCloud => 'iCloud';
-	@override String get webdav => 'Webdav';
-	@override String get lanSync => 'LAN Sync';
+	@override String get webdav => 'WebDAV';
+	@override String get lanSync => 'همگام‌سازی شبکه محلی';
 	@override String get lanSyncNotQuitTips => 'قبل از تکمیل همگام‌سازی از این قسمت خارج نشوید';
 	@override String get deviceNoSpace => 'فضای خالی کافی ندارید';
-	@override String get hideSystemApp => 'برنامه های سیستم را مخفی کنید';
+	@override String get hideSystemApp => 'پنهان کردن برنامه‌های سیستم';
 	@override String get hideAppIcon => 'پنهان کردن نماد برنامه';
 	@override String get openDir => 'بازکردن دایرکتوری فایل';
 	@override String get type => 'نوع';
 	@override String get fileChoose => 'انتخاب فایل';
 	@override String get filePathCannotEmpty => 'مسیر فایل نمی‌تواند خالی باشد';
-	@override String fileNotExist({required Object p}) => 'فایل وجود ندارد:${p}';
-	@override String fileTypeInvalid({required Object p}) => 'نوع فایل نامعتبر:${p}';
+	@override String fileNotExist({required Object p}) => 'فایل وجود ندارد: ${p}';
+	@override String fileTypeInvalid({required Object p}) => 'نوع فایل نامعتبر: ${p}';
 	@override String get uwpExemption => 'معافیت جداسازی شبکه UWP';
-	@override String get getProfile => 'پیکربندی را دریافت کنید';
+	@override String get getProfile => 'دریافت پروفایل';
 	@override String get buyProfile => 'خرید پروفایل';
 	@override String get addProfile => 'افزودن پروفایل';
-	@override String get myProfiles => 'پروفایل‌ها';
+	@override String get myProfiles => 'پروفایل‌های من';
 	@override String get profileEdit => 'ویرایش پروفایل';
 	@override String get profileNeedActive => 'ابتدا این پروفایل را به‌عنوان پروفایل فعلی تنظیم کنید، سپس اتصال را فعال/دوباره متصل کنید';
 	@override String get profileDownloadBackupChannel => 'فعال‌سازی کانال دانلود پشتیبان';
-	@override String get profileDownloadBackupChannelTips => 'کانال دانلود پراکسی ارائه‌شده توسط Clash Mi (هیچ اطلاعاتی ذخیره نمی‌شود)';
+	@override String get profileDownloadBackupChannelTips => 'کانال دانلود پروکسی ارائه‌شده توسط Clash Mi (هیچ اطلاعاتی ذخیره نمی‌شود)';
 	@override String get profileEditReloadAfterProfileUpdate => 'بارگذاری مجدد پس‌از به‌روزرسانی پروفایل';
 	@override String get profileRulesAppendApplePush => 'افزودن قوانین اعلان‌های Push اپل';
-	@override String get profileRulesAppendProxyTips => 'قوانین به‌صورت خودکار روی نخستین پراکسی با نوع [url-test] یا [select] در [proxy-groups] پیکربندی اصلی تنظیم می‌شوند';
+	@override String get profileRulesAppendProxyTips => 'قوانین به‌صورت خودکار روی نخستین پروکسی با نوع [url-test] یا [select] در [proxy-groups] پیکربندی اصلی تنظیم می‌شوند';
 	@override String get profileImport => 'وارد‌کردن فایل پروفایل';
 	@override String get profileAddUrlOrContent => 'افزودن لینک پروفایل';
 	@override String profileUrlOrContent({required Object p}) => 'پیوند پیکربندی ${p}';
 	@override String profileUrlOrContentHit({required Object p}) => '[الزامی]، توجه: اگر پیوند شما ${_root.meta.profileUrlOrContent(p: p)} نیست (برای نمونه V2Ray یا Sing-box)، ابتدا از ابزار تبدیل آنلاین Clash استفاده کنید تا آن را به ${_root.meta.profileUrlOrContent(p: p)} تبدیل کنید';
 	@override String get profileUrlOrContentCannotEmpty => 'لینک پروفایل نمی‌تواند خالی باشد';
+	@override String cannotBeEmpty({required Object p}) => '${p} نمی‌تواند خالی باشد';
+	@override String alreadyExists({required Object p}) => '${p} از قبل وجود دارد';
+	@override String get unknownError => 'خطای ناشناخته';
+	@override String get devMode => 'حالت توسعه‌دهنده';
+	@override String get icon => 'آیکون';
+	@override String get format => 'قالب';
+	@override String get behavior => 'رفتار';
+	@override String get unifiedDelay => 'تأخیر یکپارچه';
+	@override String get pprofAddress => 'آدرس Pprof';
+	@override String get qrcodeControllerNotInitialized => 'اسکنر کد QR مقداردهی اولیه نشده است';
+	@override String get lanSyncPortFailed => 'دریافت پورت در دسترس برای همگام‌سازی شبکه محلی ناموفق بود';
+	@override String loadFileFailed({required Object p, required Object error}) => 'بارگذاری ${p} ناموفق بود: ${error}';
+	@override String get geoRuleSet => 'مجموعه قوانین Geo';
+	@override String get usernamePasswordHint => 'نام کاربری:رمز عبور';
+	@override String get currentProfileEmpty => 'پروفایل فعلی خالی است';
+	@override String get serviceStartTimeout => 'مهلت راه‌اندازی سرویس به پایان رسید';
+	@override String get serviceRestartTimeout => 'مهلت راه‌اندازی مجدد سرویس به پایان رسید';
+	@override String get invalidFormatHtml => 'قالب نامعتبر: HTML';
+	@override String get invalidClashYaml => 'فایل Clash YAML نامعتبر است: proxies یا proxy-providers یافت نشد';
+	@override String get hwidRequired => 'سرور محدودیت دستگاه HWID را فعال کرده است؛ لطفاً "X-HWID" را فعال کرده و دوباره تلاش کنید.';
+	@override String get hwidLimitReached => 'به محدودیت X-HWID رسیده‌اید.';
+	@override String get hwidMaxDevicesReached => 'به حداکثر تعداد دستگاه‌های مجاز برای X-HWID رسیده‌اید.';
+	@override String get profileEncryptedNoPassword => 'پروفایل رمزگذاری شده است، اما رمز عبوری وارد نشده است';
+	@override String get profileDecryptFailed => 'رمزگشایی پروفایل ناموفق بود';
+	@override String get backupZipEmpty => 'فایل فشرده پشتیبان خالی است';
+	@override String get backupZipIncompatible => 'فایل فشرده پشتیبان سازگار نیست';
+	@override String unsupportedScheme({required Object p}) => 'طرحواره پشتیبانی‌نشده: ${p}';
+	@override String get addProfileRequestExists => 'یک درخواست افزودن پروفایل هم‌اکنون در حال انجام است';
+	@override String get addProfileCanceled => 'افزودن پروفایل ناموفق بود یا توسط کاربر لغو شد';
 }
 
 // Path: permission
@@ -458,7 +508,7 @@ class _Translations$permission$fa implements Translations$permission$en {
 	// Translations
 	@override String get camera => 'دوربین';
 	@override String get screen => 'ضبط صفحه';
-	@override String get appQuery => 'Get Application List';
+	@override String get appQuery => 'دریافت لیست برنامه‌ها';
 	@override String request({required Object p}) => 'مجوزهای [${p}] را فعال کنید';
 	@override String requestNeed({required Object p}) => 'لطفاً مجوز [${p}] را فعال کنید';
 }
@@ -474,7 +524,7 @@ class _Translations$tls$fa implements Translations$tls$en {
 	@override String get ignoreBadCertificate => 'نادیده گرفتن خطاهای گواهی';
 	@override String get certificate => 'گواهی';
 	@override String get privateKey => 'کلید خصوصی';
-	@override String get customTrustCert => 'گواهی های سفارشی';
+	@override String get customTrustCert => 'گواهی‌های سفارشی';
 }
 
 // Path: tun
@@ -490,10 +540,10 @@ class _Translations$tun$fa implements Translations$tun$en {
 	@override String get dnsHijack => 'ربودن DNS';
 	@override String get strictRoute => 'مسیریابی دقیق';
 	@override String get tunDefaultRoute => 'مسیر پیش‌فرض';
-	@override String get icmpForward => 'ارسال ICMP';
-	@override String get allowBypass => 'به برنامه‌ها اجازه دهید VPN را دور بزنند';
-	@override String get appendHttpProxy => 'پیوست دادن پروکسی HTTP به وی‌پی‌ان';
-	@override String get bypassHttpProxyDomain => 'دامنه ها مجاز به دور زدن پروکسی HTTP هستند';
+	@override String get icmpForward => 'هدایت ICMP';
+	@override String get allowBypass => 'اجازه به برنامه‌ها برای دور زدن VPN';
+	@override String get appendHttpProxy => 'افزودن پروکسی HTTP به VPN';
+	@override String get bypassHttpProxyDomain => 'دامنه‌های مجاز برای دور زدن پروکسی HTTP';
 }
 
 // Path: dns
@@ -503,9 +553,9 @@ class _Translations$dns$fa implements Translations$dns$en {
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
-	@override String get listen => 'آدرس گوش دادن';
+	@override String get listen => 'آدرس شنود';
 	@override String get fakeIp => 'fake-ip';
-	@override String get fallback => 'Fallback';
+	@override String get fallback => 'پشتیبان';
 	@override String get preferH3 => 'اولویت DoH H3';
 	@override String get useHosts => 'استفاده از هاست ها';
 	@override String get useSystemHosts => 'استفاده از هاست های سیستم';
@@ -514,12 +564,12 @@ class _Translations$dns$fa implements Translations$dns$en {
 	@override String get fakeIPFilter => 'فیلتر ${_root.dns.fakeIp}';
 	@override String get respectRules => 'رعایت قوانین';
 	@override String get nameServer => 'سرور DNS';
-	@override String get defaultNameServer => '${_root.meta.byDefault} ${_root.dns.nameServer}';
-	@override String get proxyNameServer => '${_root.meta.proxy} ${_root.dns.nameServer}';
-	@override String get directNameServer => '${_root.meta.direct} ${_root.dns.nameServer}';
-	@override String get fallbackNameServer => '${_root.dns.fallback} ${_root.dns.nameServer}';
-	@override String get fallbackGeoIp => '${_root.dns.fallback} GeoIp';
-	@override String get fallbackGeoIpCode => '${_root.dns.fallback} GeoIpCode';
+	@override String get defaultNameServer => '${_root.dns.nameServer} ${_root.meta.byDefault}';
+	@override String get proxyNameServer => '${_root.dns.nameServer} ${_root.meta.proxy}';
+	@override String get directNameServer => '${_root.dns.nameServer} ${_root.meta.direct}';
+	@override String get fallbackNameServer => '${_root.dns.nameServer} ${_root.dns.fallback}';
+	@override String get fallbackGeoIp => 'GeoIp ${_root.dns.fallback}';
+	@override String get fallbackGeoIpCode => 'کد GeoIp ${_root.dns.fallback}';
 }
 
 // Path: sniffer
@@ -529,7 +579,7 @@ class _Translations$sniffer$fa implements Translations$sniffer$en {
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
-	@override String get overrideDest => 'پوشش';
+	@override String get overrideDest => 'بازنویسی';
 }
 
 // Path: profilePatchMode
@@ -539,9 +589,9 @@ class _Translations$profilePatchMode$fa implements Translations$profilePatchMode
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
-	@override String get currentSelected => 'فعلی انتخاب شده';
-	@override String get overwrite => 'Overwrite داخلی';
-	@override String get noOverwrite => 'داخلی - رونویسی نشده است';
+	@override String get currentSelected => 'انتخاب فعلی';
+	@override String get overwrite => 'بازنویسی داخلی';
+	@override String get noOverwrite => 'داخلی - بدون بازنویسی';
 }
 
 // Path: overwriteMode
@@ -551,9 +601,9 @@ class _Translations$overwriteMode$fa implements Translations$overwriteMode$en {
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
-	@override String get overwrite => 'لغو';
-	@override String get noOverwrite => 'رونویسی نکنید';
-	@override String get overwriteAppendToHead => 'لغو - درج در ابتدا';
+	@override String get overwrite => 'بازنویسی';
+	@override String get noOverwrite => 'بدون بازنویسی';
+	@override String get overwriteAppendToHead => 'بازنویسی - درج در ابتدا';
 }
 
 // Path: main.tray
@@ -563,8 +613,8 @@ class _Translations$main$tray$fa implements Translations$main$tray$en {
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
-	@override String get menuOpen => 'بازکردن';
-	@override String get menuExit => 'بستن';
+	@override String get menuOpen => 'باز کردن';
+	@override String get menuExit => 'خروج';
 }
 
 /// The flat map containing all translations for locale <fa>.
@@ -579,11 +629,13 @@ extension on TranslationsFa {
 			'BackupAndSyncWebdavScreen.webdavRequired' => 'نمی‌تواند خالی باشد',
 			'BackupAndSyncWebdavScreen.webdavLoginFailed' => 'ورود ناموفق بود:',
 			'BackupAndSyncWebdavScreen.webdavListFailed' => 'دریافت لیست فایل ناموفق بود:',
-			'LaunchFailedScreen.invalidProcess' => 'اجرای نرم‌افزار ناموفق بود [نام‌ اجرایی پروسه نامعتبر]، لطفا مجدد نرم‌افزار را در دایرکتوری دیگری نصب کنید',
-			'LaunchFailedScreen.invalidProfile' => 'اجرای نرم‌افزار ناموفق بود [دسترسی به پروفایل ناموفق بود]، لطفا مجدد نرم افزار را نصب کنید',
-			'LaunchFailedScreen.invalidVersion' => 'اجرای نرم‌افزار ناموفق بود [ورژن نامعتبر]، لطفا مجدد نرم‌افزار را نصب کنید',
-			'LaunchFailedScreen.systemVersionLow' => 'راه اندازی برنامه ناموفق بود [نسخه سیستم خیلی کم است]',
-			'LaunchFailedScreen.invalidInstallPath' => 'مسیر نصب نامعتبر است، لطفا مجدد در مسیر معتبر نصب کنید',
+			'LaunchFailedScreen.invalidProcess' => 'اجرای برنامه ناموفق بود [نام فرآیند نامعتبر]، لطفاً برنامه را در پوشه‌ای جداگانه دوباره نصب کنید',
+			'LaunchFailedScreen.invalidProfile' => 'اجرای برنامه ناموفق بود [دسترسی به پروفایل ناموفق بود]، لطفاً برنامه را دوباره نصب کنید',
+			'LaunchFailedScreen.invalidVersion' => 'اجرای برنامه ناموفق بود [نسخه نامعتبر]، لطفاً برنامه را دوباره نصب کنید',
+			'LaunchFailedScreen.systemVersionLow' => 'اجرای برنامه ناموفق بود [نسخه سیستم بسیار پایین است]',
+			'LaunchFailedScreen.invalidInstallPath' => 'مسیر نصب نامعتبر است، لطفاً برنامه را در مسیری معتبر دوباره نصب کنید',
+			'LaunchFailedScreen.systemVersionLowDesc' => ({required Object current, required Object minimum}) => 'فعلی: ${current}\nحداقل مورد نیاز: ${minimum}',
+			'LaunchFailedScreen.exception' => 'خطای استثنا',
 			'PerAppAndroidScreen.title' => 'پروکسی به‌تفکیک برنامه',
 			'PerAppAndroidScreen.whiteListMode' => 'حالت لیست سفید',
 			'PerAppAndroidScreen.whiteListModeTip' => 'وقتی فعال باشد: فقط برنامه‌هایی که انتخاب شده‌اند پروکسی می‌شوند؛ وقتی فعال نباشد: فقط برنامه‌هایی که انتخاب نشده‌اند پروکسی می‌شوند',
@@ -603,9 +655,16 @@ extension on TranslationsFa {
 			'NetCheckScreen.proxyHttpSection' => ({required Object p}) => '3. HTTP (از طریق پروکسی، پورت: ${p})',
 			'NetCheckScreen.tunNotEnabled' => 'TUN فعال نیست',
 			'NetCheckScreen.routeTableSection' => '4. جدول مسیریابی',
+			'NetCheckScreen.empty' => '<خالی>',
+			'NetCheckScreen.httpStatus' => ({required Object p}) => 'وضعیت HTTP: ${p}',
+			'NetCheckScreen.os' => ({required Object p}) => 'سیستم‌عامل: ${p}',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'نسخه جدید [${p}] آماده است',
 			'VersionUpdateScreen.update' => 'راه‌اندازی مجدد برای به‌روزرسانی',
 			'VersionUpdateScreen.cancel' => 'الان‌ نه',
+			'VersionUpdateScreen.installFailed' => ({required Object p, required Object code}) => 'نصب ${p} ناموفق بود (کد خروج: ${code})',
+			'InAppWebViewScreen.androidVersionTooLow' => 'نسخه Android خیلی پایین است، حداقل نسخه مورد نیاز: >= 8.0',
+			'InAppWebViewScreen.linuxNotSupported' => 'پلتفرم Linux پشتیبانی نمی‌شود',
+			'InAppWebViewScreen.notInitialized' => 'WebView درون‌برنامه‌ای مقداردهی اولیه نشده است',
 			'loginScreen.login' => 'ورود',
 			'loginScreen.register' => 'ایجاد حساب',
 			'loginScreen.forgotPassword' => 'فراموشی رمز عبور',
@@ -620,81 +679,83 @@ extension on TranslationsFa {
 			'loginScreen.passwordRequired' => 'لطفا رمز عبور را وارد کنید',
 			'loginScreen.validEmailRequired' => 'لطفا یک آدرس ایمیل معتبر وارد کنید',
 			'loginScreen.passwordMinLength' => ({required Object minLength}) => 'طول رمز عبور باید حداقل ${minLength} کاراکتر باشد',
-			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} پشتیبانی نمی شود',
-			'loginScreen.unsupportedProviderType' => 'نوع ${_root.loginScreen.provider} پشتیبانی نمی شود',
+			'loginScreen.unsupportedProvider' => '${_root.loginScreen.provider} پشتیبانی نمی‌شود',
+			'loginScreen.unsupportedProviderType' => 'نوع ${_root.loginScreen.provider} پشتیبانی نمی‌شود',
 			'loginScreen.unActivedProvider' => 'قابلیت ورود فعال نشده است',
 			'loginScreen.providerLoginSupportRequired' => ({required Object p}) => 'لطفاً کد/نام مستعار ارائه‌دهنده را از ${_root.loginScreen.provider} دریافت کنید.\nبرای راهنمای اتصال ${_root.loginScreen.provider} به این لینک مراجعه کنید: ${p}',
 			'loginScreen.providerDisclaimer' => 'سلب مسئولیت: ${_root.loginScreen.provider} یک سرویس شخص ثالث است و ارتباطی با این برنامه ندارد',
-			'main.tray.menuOpen' => 'بازکردن',
-			'main.tray.menuExit' => 'بستن',
+			'loginScreen.linuxWebLoginNotSupported' => 'پلتفرم‌های Linux در حال حاضر از ورود از طریق وب پشتیبانی نمی‌کنند',
+			'loginScreen.createSessionFailed' => 'ایجاد نشست ناموفق بود، لطفاً ارائه‌دهنده یا حساب را بررسی کنید',
+			'main.tray.menuOpen' => 'باز کردن',
+			'main.tray.menuExit' => 'خروج',
 			'meta.enable' => 'فعال‌سازی',
 			'meta.disable' => 'غیرفعال',
-			'meta.open' => 'باز کن',
-			'meta.close' => 'بسته',
+			'meta.open' => 'باز کردن',
+			'meta.close' => 'بستن',
 			'meta.quit' => 'خروج',
 			'meta.add' => 'افزودن',
 			'meta.addSuccess' => 'با‌موفقیت اضافه شد',
-			'meta.addFailed' => ({required Object p}) => 'افزودن ناموفق بود:${p}',
+			'meta.addFailed' => ({required Object p}) => 'افزودن ناموفق بود: ${p}',
 			'meta.remove' => 'حذف',
-			'meta.removeConfirm' => 'آیا از حذف اطمینان دارین؟',
-			'meta.edit' => 'ویرایش کنید',
-			'meta.view' => 'بررسی',
-			'meta.remark' => 'ملاحضات',
+			'meta.removeConfirm' => 'آیا از حذف اطمینان دارید؟',
+			'meta.edit' => 'ویرایش',
+			'meta.view' => 'مشاهده',
+			'meta.remark' => 'یادداشت',
 			'meta.byDefault' => 'پیش‌فرض',
-			'meta.editRemark' => 'یادداشت های اصلاحی',
+			'meta.editRemark' => 'ویرایش یادداشت',
 			'meta.more' => 'بیشتر',
 			'meta.tips' => 'اطلاعات',
 			'meta.selectAll' => 'انتخاب همه',
 			'meta.copy' => 'کپی',
 			'meta.paste' => 'چسباندن',
 			'meta.cut' => 'برش',
-			'meta.save' => 'ذخیره کنید',
-			'meta.ok' => 'خُب',
+			'meta.save' => 'ذخیره',
+			'meta.ok' => 'تأیید',
 			'meta.cancel' => 'لغو',
 			'meta.faq' => 'سوالات متداول',
 			'meta.doc' => 'سند',
 			'meta.htmlTools' => 'مجموعه ابزارهای HTML',
 			'meta.download' => 'دانلود',
-			'meta.loading' => 'درحال بارگذاری…',
+			'meta.loading' => 'در حال بارگذاری...',
 			'meta.days' => 'روز',
 			'meta.hours' => 'ساعت',
 			'meta.minutes' => 'دقیقه',
-			'meta.seconds' => 'دومین',
+			'meta.seconds' => 'ثانیه',
 			'meta.milliseconds' => 'میلی‌ثانیه',
 			'meta.protocol' => 'پروتکل',
 			'meta.search' => 'جستجو',
 			'meta.custom' => 'سفارشی',
 			'meta.connect' => 'اتصال',
 			'meta.disconnect' => 'قطع‌ اتصال',
-			'meta.connected' => 'وصل شد',
-			'meta.disconnected' => 'قطع شد',
-			'meta.connecting' => 'درحال اتصال',
+			'meta.connected' => 'متصل',
+			'meta.disconnected' => 'قطع',
+			'meta.connecting' => 'در حال اتصال',
 			'meta.connectTimeout' => 'اتمام مهلت اتصال',
-			'meta.timeout' => 'تایم اوت',
-			'meta.timeoutDuration' => 'مدت زمان وقفه',
+			'meta.timeout' => 'اتمام مهلت',
+			'meta.timeoutDuration' => 'مدت زمان مهلت',
 			'meta.latency' => 'تاخیر',
 			'meta.latencyTest' => 'بررسی تاخیر',
 			'meta.networkCheck' => 'بررسی شبکه',
 			'meta.language' => 'زبان',
 			'meta.next' => 'بعدی',
 			'meta.done' => 'انجام‌شد',
-			'meta.apply' => 'درخواست دادن',
+			'meta.apply' => 'اعمال',
 			'meta.refresh' => 'بارگذاری مجدد',
 			'meta.retry' => 'دوباره امتحان کنید؟',
-			'meta.update' => 'تجدید',
+			'meta.update' => 'به‌روزرسانی',
 			'meta.updateInterval' => 'فاصله‌ی به‌روزرسانی',
-			'meta.updateInterval5mTips' => 'حداقل: 5 متر',
+			'meta.updateInterval5mTips' => 'حداقل: 5 دقیقه',
 			'meta.updateIntervalPreferByProfile' => 'اولویت با تنظیمات ارائه‌دهنده',
-			'meta.updateFailed' => ({required Object p}) => 'به‌روزرسانی ناموفق بود:${p}',
+			'meta.updateFailed' => ({required Object p}) => 'به‌روزرسانی ناموفق بود: ${p}',
 			'meta.none' => 'هیچ‌کدام',
 			'meta.reset' => 'ریست',
-			'meta.authentication' => 'مجوز',
+			'meta.authentication' => 'احراز هویت',
 			'meta.submit' => 'ارسال',
 			'meta.user' => 'کاربر',
-			'meta.account' => 'نام‌کاربری',
-			'meta.password' => 'رمز‌عبور',
-			'meta.decryptPasswordAES' => 'دکريپت رمز‌عبور AES',
-			'meta.decryptPasswordAGE' => 'دکريپت رمز‌عبور AGE',
+			'meta.account' => 'حساب',
+			'meta.password' => 'رمز عبور',
+			'meta.decryptPasswordAES' => 'رمز عبور رمزگشایی AES',
+			'meta.decryptPasswordAGE' => 'رمز عبور رمزگشایی AGE',
 			'meta.required' => 'الزامی',
 			'meta.go' => 'ادامه',
 			'meta.sudoPassword' => 'رمز عبور sudo (برای حالت TUN لازم است)',
@@ -708,52 +769,52 @@ extension on TranslationsFa {
 			'meta.openUrl' => 'بازکردن لینک',
 			'meta.shareUrl' => 'اشتراک لینک',
 			'meta.coreSettingTips' => 'توجه: پس از تغییر پیکربندی، باید دوباره وصل شوید تا اعمال شود',
-			'meta.overwrite' => 'لغو',
+			'meta.overwrite' => 'بازنویسی',
 			'meta.overwriteMethod' => 'روش بازنویسی',
-			'meta.overwriteCustom' => 'لغوهای سفارشی',
-			'meta.overwriteAppend' => 'لغو الحاقی',
-			'meta.overwriteTips' => 'پیکربندی اصلی <- لغو سفارشی <- لغو برنامه',
-			'meta.noOverwrite' => 'رونویسی نکنید',
-			'meta.overwriteSettings' => 'لغو تنظیمات',
-			'meta.diversionTemplates' => 'الگوی تریاژ',
+			'meta.overwriteCustom' => 'بازنویسی سفارشی',
+			'meta.overwriteAppend' => 'بازنویسی الحاقی',
+			'meta.overwriteTips' => 'پیکربندی اصلی <- بازنویسی سفارشی <- بازنویسی برنامه',
+			'meta.noOverwrite' => 'بدون بازنویسی',
+			'meta.overwriteSettings' => 'تنظیمات بازنویسی',
+			'meta.diversionTemplates' => 'الگوی مسیریابی',
 			'meta.ruleProviders' => 'ارائه دهنده قانون',
 			'meta.ruleTemplates' => 'الگوی قانون',
-			'meta.proxyGroupsTemplates' => 'الگوی گروه نمایندگان',
-			'meta.proxyGroups' => 'گروه نمایندگان',
+			'meta.proxyGroupsTemplates' => 'الگوی گروه پروکسی',
+			'meta.proxyGroups' => 'گروه پروکسی',
 			'meta.proxyNodeList' => 'فهرست گره‌های پروکسی',
 			'meta.proxyNodeFailure' => ({required Object p}) => 'گره‌های پروکسی زیر منقضی شده و به طور خودکار حذف شده‌اند: ${p}',
 			'meta.externalController' => 'کنترل خارجی',
-			'meta.secret' => 'Secret',
-			'meta.tcpConcurrent' => 'دست دادن همزمان TCP',
+			'meta.secret' => 'کلید مخفی',
+			'meta.tcpConcurrent' => 'هندشیک همزمان TCP',
 			'meta.globalClientFingerprint' => 'اثر انگشت جهانی TLS',
-			'meta.allowLanAccess' => 'دسترسی به دستگاه LAN',
+			'meta.allowLanAccess' => 'دسترسی دستگاه‌های LAN',
 			'meta.mixedPort' => 'پورت پروکسی هیبریدی',
-			'meta.logLevel' => 'سطح ورود به سیستم',
+			'meta.logLevel' => 'سطح گزارش',
 			'meta.findProcessMode' => 'حالت تطابق فرآیند',
-			'meta.tcpkeepAliveInterval' => 'فاصله حفظ زنده TCP',
+			'meta.tcpkeepAliveInterval' => 'بازه زمانی Keep-alive TCP',
 			'meta.delayTestUrl' => 'URL تست تأخیر',
-			'meta.delayTestTimeout' => 'مهلت زمانی تست تاخیری (میلی‌ثانیه)',
+			'meta.delayTestTimeout' => 'مهلت زمانی تست تأخیر (میلی‌ثانیه)',
 			'meta.tun' => 'TUN',
 			'meta.ntp' => 'NTP',
 			'meta.tls' => 'TLS',
 			'meta.geo' => 'GEO',
 			'meta.geoDownloadByProxy' => 'دانلود Geo RuleSet با استفاده از یک پروکسی',
-			'meta.geoRulesetTips' => 'Geosite/Geoip به RuleSet مربوطه تبدیل می شود',
+			'meta.geoRulesetTips' => 'Geosite/Geoip به RuleSet مربوطه تبدیل می‌شود',
 			'meta.asnNotSupportInIosTips' => 'با توجه به محدودیت‌های حافظه سیستم iOS، قوانین IP-ASN و SRC-IP-ASN در iOS نادیده گرفته می‌شوند.',
-			'meta.sniffer' => 'بو کشیدن',
+			'meta.sniffer' => 'اسنیفر',
 			'meta.userAgent' => 'UserAgent',
 			'meta.launchAtStartup' => 'اجرا در راه‌اندازی',
-			'meta.launchAtStartupRunAsAdmin' => 'لطفاً Clash Mi را به عنوان مدیر راه اندازی مجدد کنید',
+			'meta.launchAtStartupRunAsAdmin' => 'لطفاً Clash Mi را به‌عنوان مدیر راه‌اندازی مجدد کنید',
 			'meta.needRunAsAdmin' => 'این قابلیت نیازمند مجوز مدیر سیستم می‌باشد، لطفا نرم‌افزار را مجدد با حالت مدیر (administrator) راه‌اندازی کنید',
 			'meta.portableMode' => 'حالت قابل‌حمل',
-			'meta.portableModeDisableTips' => 'اگر نیاز دارین از حالت قابل‌حمل خارج شوید لطفا از [clashmi] خارج شده و به‌صورت دستی پوشه [portable] هم مسیر با فایل [clashmi.exe] را حذف کنید',
+			'meta.portableModeDisableTips' => 'اگر نیاز دارید از حالت قابل‌حمل خارج شوید، لطفاً از [clashmi] خارج شده و به‌صورت دستی پوشه [portable] هم‌مسیر با فایل [clashmi.exe] را حذف کنید',
 			'meta.systemProxy' => 'پروکسی سیستم',
 			'meta.autoConnectAfterLaunch' => 'اتصال خودکار پس‌از راه‌اندازی',
 			'meta.autoConnectAtBoot' => 'اتصال خودکار پس از روشن شدن سیستم',
 			'meta.autoConnectAtBootTips' => 'پشتیبانی سیستم مورد نیاز است؛ برخی سیستم‌ها ممکن است نیاز به فعال بودن [شروع خودکار] نیز داشته باشند.',
-			'meta.hideAfterLaunch' => 'پنهان کردن پنجره پس از راه اندازی',
+			'meta.hideAfterLaunch' => 'پنهان کردن پنجره پس از راه‌اندازی',
 			'meta.autoSetSystemProxy' => 'تنظیم خودکار حالت پروکسی سیستم پس‌از اتصال',
-			'meta.bypassSystemProxy' => 'نام های دامنه ای که مجاز به دور زدن پراکسی سیستم هستند',
+			'meta.bypassSystemProxy' => 'نام‌های دامنه مجاز برای دور زدن پروکسی سیستم',
 			'meta.excludeFromRecent' => 'پنهان شدن از وظایف اخیر',
 			'meta.hideDockIcon' => 'پنهان کردن آیکون داک',
 			'meta.showTrayTraffic' => 'نمایش اطلاعات ترافیک در سینی سیستم',
@@ -763,66 +824,66 @@ extension on TranslationsFa {
 			'meta.website' => 'وبسایت',
 			'meta.homePage' => 'صفحه اصلی',
 			'meta.rule' => 'قانون',
-			'meta.global' => 'عمومی',
+			'meta.global' => 'سراسری',
 			'meta.direct' => 'مستقیم',
 			'meta.block' => 'مسدود',
 			'meta.qrcode' => 'کد QR',
 			'meta.qrcodeTooLong' => 'متن برای نمایش خیلی طولانی است',
-			'meta.qrcodeShare' => 'اشتراک کدQR',
+			'meta.qrcodeShare' => 'اشتراک‌گذاری کد QR',
 			'meta.textToQrcode' => 'متن به کد QR',
-			'meta.qrcodeScan' => 'اسکن QRکد',
+			'meta.qrcodeScan' => 'اسکن کد QR',
 			'meta.qrcodeScanResult' => 'نتایج اسکن',
 			'meta.qrcodeScanFromImage' => 'اسکن از عکس',
-			'meta.qrcodeScanResultFailed' => 'تجزیه عکس ناموفق بود، لطفا مطمعن شوید اسکرین‌شات یک کدQR معتبر است',
+			'meta.qrcodeScanResultFailed' => 'تجزیه عکس ناموفق بود، لطفاً مطمئن شوید اسکرین‌شات یک کد QR معتبر است',
 			'meta.qrcodeScanResultEmpty' => 'نتیجه اسکن خالی است',
 			'meta.screenshot' => 'اسکرین‌شات',
 			'meta.backupAndSync' => 'پشتیبان‌گیری و همگام‌سازی',
-			'meta.importSuccess' => 'افزودن موفق بود',
-			'meta.rewriteConfirm' => 'این فایل کانفیگ‌های محلی موجود را بازنویسی می‌کند. آیا می‌خواهید ادامه بدین؟',
+			'meta.importSuccess' => 'وارد کردن با موفقیت انجام شد',
+			'meta.rewriteConfirm' => 'این فایل کانفیگ‌های محلی موجود را بازنویسی می‌کند. آیا می‌خواهید ادامه بدهید؟',
 			'meta.importAndExport' => 'وارد‌کردن و خروجی‌گرفتن',
 			'meta.import' => 'وارد‌کردن',
 			'meta.importFromUrl' => 'وارد کردن از URL',
 			'meta.export' => 'خروجی‌گرفتن',
-			'meta.send' => 'ارسال کنید',
-			'meta.receive' => 'تصاحب',
-			'meta.sendConfirm' => 'ارسال را تایید کرد؟',
+			'meta.send' => 'ارسال',
+			'meta.receive' => 'دریافت',
+			'meta.sendConfirm' => 'آیا ارسال را تأیید می‌کنید؟',
 			'meta.continueConnectConfirm' => 'آیا اتصال ادامه یابد؟',
 			'meta.termOfUse' => 'شرایط استفاده',
 			'meta.privacyPolicy' => 'سیاست حریم خصوصی',
-			'meta.log' => 'ورود به سیستم',
+			'meta.log' => 'گزارش',
 			'meta.coreLog' => 'گزارش هسته',
 			'meta.core' => 'هسته',
-			'meta.help' => 'کمک کند',
+			'meta.help' => 'راهنما',
 			'meta.tutorial' => 'آموزش',
-			'meta.board' => 'پانل',
-			'meta.boardOnline' => 'با استفاده از پنل آنلاین',
+			'meta.board' => 'پنل',
+			'meta.boardOnline' => 'استفاده از پنل آنلاین',
 			'meta.boardOnlineUrl' => 'آدرس پنل آنلاین',
-			'meta.boardLocalPort' => 'پورت پانل محلی',
+			'meta.boardLocalPort' => 'پورت پنل محلی',
 			'meta.alwayOnVPN' => 'اتصال همیشه باز',
-			'meta.disableFontScaler' => 'غیرفعال‌سازی مقیاس‌بندی فونت(با راه‌اندازی مجدد اعمال می‌شود)',
-			'meta.autoOrientation' => 'چرخش صفحه را دنبال کنید',
+			'meta.disableFontScaler' => 'غیرفعال‌سازی مقیاس‌بندی فونت (با راه‌اندازی مجدد اعمال می‌شود)',
+			'meta.autoOrientation' => 'چرخش همراه با صفحه',
 			'meta.restartTakesEffect' => 'با راه‌اندازی مجدد اعمال می‌شود',
 			'meta.reconnectTakesEffect' => 'پس از اتصال مجدد، اعمال خواهد شد.',
 			'meta.runtimeProfile' => 'پیکربندی زمان اجرا',
-			'meta.willCompleteAfterRebootInstall' => 'لطفاً دستگاه خود را مجدداً راه اندازی کنید تا نصب افزونه سیستم تکمیل شود.',
+			'meta.willCompleteAfterRebootInstall' => 'لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا نصب افزونه سیستم تکمیل شود',
 			'meta.willCompleteAfterRebootUninstall' => 'لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا حذف نصب افزونه سیستم تکمیل شود',
-			'meta.requestNeedsUserApproval' => '۱. لطفاً به Clash Mi اجازه دهید افزونه‌های سیستمی را در [تنظیمات سیستم] - [حریم خصوصی و امنیت] نصب کند. ۲. : [تنظیمات سیستم] - [عمومی] - [موارد ورود و افزونه‌ها - افزونه‌های شبکه] [clashmiServiceSE] را فعال کنید. پس از اتمام، دوباره متصل شوید.',
+			'meta.requestNeedsUserApproval' => '۱. لطفاً در [تنظیمات سیستم]-[حریم خصوصی و امنیت] به Clash Mi اجازه دهید افزونه‌های سیستمی را نصب کند\n۲. در [تنظیمات سیستم]-[عمومی]-[موارد ورود و افزونه‌ها]-[افزونه‌های شبکه] گزینه [clashmiServiceSE] را فعال کنید\nپس از اتمام، دوباره متصل شوید',
 			'meta.FullDiskAccessPermissionRequired' => 'لطفاً مجوز clashmiServiceSE را در [تنظیمات سیستم]-[حریم خصوصی و امنیت]-[دسترسی کامل به دیسک] فعال کنید و دوباره متصل شوید.',
-			'meta.proxy' => 'بازیگری',
+			'meta.proxy' => 'پروکسی',
 			'meta.homeScreen' => 'صفحه‌ خانه',
-			'meta.theme' => 'موضوع',
+			'meta.theme' => 'پوسته',
 			'meta.widgetsAlpha' => 'شفافیت ابزارک‌ها',
 			'meta.widgetsEmpty' => 'هیچ ویجتی موجود نیست',
-			'meta.backgroundImage' => 'تصویر پس زمینه',
+			'meta.backgroundImage' => 'تصویر پس‌زمینه',
 			'meta.path' => 'مسیر',
 			'meta.local' => 'محلی',
 			'meta.remote' => 'از راه دور',
 			'meta.tvMode' => 'حالت تلویزیون',
-			'meta.autoUpdate' => 'به روز رسانی خودکار',
+			'meta.autoUpdate' => 'به‌روزرسانی خودکار',
 			'meta.updateChannel' => 'کانال به‌روزرسانی خودکار',
 			'meta.onlineCustomerService' => 'پشتیبانی آنلاین',
 			'meta.subscriptionChannel' => 'کانال اشتراک',
-			'meta.hasNewVersion' => ({required Object p}) => 'به‌روزرسانی نسخه ${p} ',
+			'meta.hasNewVersion' => ({required Object p}) => 'به‌روزرسانی نسخه ${p}',
 			'meta.autoDownloadPkg' => 'دانلود خودکار بسته‌های به‌روزرسانی',
 			'meta.devOptions' => 'تنظیمات توسعه‌دهندگان',
 			'meta.about' => 'درباره',
@@ -833,68 +894,97 @@ extension on TranslationsFa {
 			'meta.recommended' => 'پیشنهادی',
 			'meta.innerError' => ({required Object p}) => 'خطای داخلی: ${p}',
 			'meta.share' => 'اشتراک گذاری',
-			'meta.importFromClipboard' => 'افزودن از کلیپ‌برد',
-			'meta.exportToClipboard' => 'صادرات به کلیپ بورد',
+			'meta.importFromClipboard' => 'وارد کردن از کلیپ‌بورد',
+			'meta.exportToClipboard' => 'خروجی به کلیپ‌بورد',
 			'meta.server' => 'سرور',
-			'meta.port' => 'بندر',
-			'meta.donate' => 'اهدا کنید',
+			'meta.port' => 'پورت',
+			'meta.donate' => 'حمایت مالی',
 			'meta.setting' => 'تنظیمات',
-			'meta.settingCore' => 'تنظیمات اصلی',
+			'meta.settingCore' => 'تنظیمات هسته',
 			'meta.settingApp' => 'تنظیمات برنامه',
-			'meta.coreOverwrite' => 'Core Override',
+			'meta.coreOverwrite' => 'بازنویسی هسته',
 			'meta.iCloud' => 'iCloud',
-			'meta.webdav' => 'Webdav',
-			'meta.lanSync' => 'LAN Sync',
+			'meta.webdav' => 'WebDAV',
+			'meta.lanSync' => 'همگام‌سازی شبکه محلی',
 			'meta.lanSyncNotQuitTips' => 'قبل از تکمیل همگام‌سازی از این قسمت خارج نشوید',
 			'meta.deviceNoSpace' => 'فضای خالی کافی ندارید',
-			'meta.hideSystemApp' => 'برنامه های سیستم را مخفی کنید',
+			'meta.hideSystemApp' => 'پنهان کردن برنامه‌های سیستم',
 			'meta.hideAppIcon' => 'پنهان کردن نماد برنامه',
 			'meta.openDir' => 'بازکردن دایرکتوری فایل',
 			'meta.type' => 'نوع',
 			'meta.fileChoose' => 'انتخاب فایل',
 			'meta.filePathCannotEmpty' => 'مسیر فایل نمی‌تواند خالی باشد',
-			'meta.fileNotExist' => ({required Object p}) => 'فایل وجود ندارد:${p}',
-			'meta.fileTypeInvalid' => ({required Object p}) => 'نوع فایل نامعتبر:${p}',
+			'meta.fileNotExist' => ({required Object p}) => 'فایل وجود ندارد: ${p}',
+			'meta.fileTypeInvalid' => ({required Object p}) => 'نوع فایل نامعتبر: ${p}',
 			'meta.uwpExemption' => 'معافیت جداسازی شبکه UWP',
-			'meta.getProfile' => 'پیکربندی را دریافت کنید',
+			'meta.getProfile' => 'دریافت پروفایل',
 			'meta.buyProfile' => 'خرید پروفایل',
 			'meta.addProfile' => 'افزودن پروفایل',
-			'meta.myProfiles' => 'پروفایل‌ها',
+			'meta.myProfiles' => 'پروفایل‌های من',
 			'meta.profileEdit' => 'ویرایش پروفایل',
 			'meta.profileNeedActive' => 'ابتدا این پروفایل را به‌عنوان پروفایل فعلی تنظیم کنید، سپس اتصال را فعال/دوباره متصل کنید',
 			'meta.profileDownloadBackupChannel' => 'فعال‌سازی کانال دانلود پشتیبان',
-			'meta.profileDownloadBackupChannelTips' => 'کانال دانلود پراکسی ارائه‌شده توسط Clash Mi (هیچ اطلاعاتی ذخیره نمی‌شود)',
+			'meta.profileDownloadBackupChannelTips' => 'کانال دانلود پروکسی ارائه‌شده توسط Clash Mi (هیچ اطلاعاتی ذخیره نمی‌شود)',
 			'meta.profileEditReloadAfterProfileUpdate' => 'بارگذاری مجدد پس‌از به‌روزرسانی پروفایل',
 			'meta.profileRulesAppendApplePush' => 'افزودن قوانین اعلان‌های Push اپل',
-			'meta.profileRulesAppendProxyTips' => 'قوانین به‌صورت خودکار روی نخستین پراکسی با نوع [url-test] یا [select] در [proxy-groups] پیکربندی اصلی تنظیم می‌شوند',
+			'meta.profileRulesAppendProxyTips' => 'قوانین به‌صورت خودکار روی نخستین پروکسی با نوع [url-test] یا [select] در [proxy-groups] پیکربندی اصلی تنظیم می‌شوند',
 			'meta.profileImport' => 'وارد‌کردن فایل پروفایل',
 			'meta.profileAddUrlOrContent' => 'افزودن لینک پروفایل',
 			'meta.profileUrlOrContent' => ({required Object p}) => 'پیوند پیکربندی ${p}',
 			'meta.profileUrlOrContentHit' => ({required Object p}) => '[الزامی]، توجه: اگر پیوند شما ${_root.meta.profileUrlOrContent(p: p)} نیست (برای نمونه V2Ray یا Sing-box)، ابتدا از ابزار تبدیل آنلاین Clash استفاده کنید تا آن را به ${_root.meta.profileUrlOrContent(p: p)} تبدیل کنید',
 			'meta.profileUrlOrContentCannotEmpty' => 'لینک پروفایل نمی‌تواند خالی باشد',
+			'meta.cannotBeEmpty' => ({required Object p}) => '${p} نمی‌تواند خالی باشد',
+			'meta.alreadyExists' => ({required Object p}) => '${p} از قبل وجود دارد',
+			'meta.unknownError' => 'خطای ناشناخته',
+			'meta.devMode' => 'حالت توسعه‌دهنده',
+			'meta.icon' => 'آیکون',
+			'meta.format' => 'قالب',
+			'meta.behavior' => 'رفتار',
+			'meta.unifiedDelay' => 'تأخیر یکپارچه',
+			'meta.pprofAddress' => 'آدرس Pprof',
+			'meta.qrcodeControllerNotInitialized' => 'اسکنر کد QR مقداردهی اولیه نشده است',
+			'meta.lanSyncPortFailed' => 'دریافت پورت در دسترس برای همگام‌سازی شبکه محلی ناموفق بود',
+			'meta.loadFileFailed' => ({required Object p, required Object error}) => 'بارگذاری ${p} ناموفق بود: ${error}',
+			'meta.geoRuleSet' => 'مجموعه قوانین Geo',
+			'meta.usernamePasswordHint' => 'نام کاربری:رمز عبور',
+			'meta.currentProfileEmpty' => 'پروفایل فعلی خالی است',
+			'meta.serviceStartTimeout' => 'مهلت راه‌اندازی سرویس به پایان رسید',
+			'meta.serviceRestartTimeout' => 'مهلت راه‌اندازی مجدد سرویس به پایان رسید',
+			'meta.invalidFormatHtml' => 'قالب نامعتبر: HTML',
+			'meta.invalidClashYaml' => 'فایل Clash YAML نامعتبر است: proxies یا proxy-providers یافت نشد',
+			'meta.hwidRequired' => 'سرور محدودیت دستگاه HWID را فعال کرده است؛ لطفاً "X-HWID" را فعال کرده و دوباره تلاش کنید.',
+			'meta.hwidLimitReached' => 'به محدودیت X-HWID رسیده‌اید.',
+			'meta.hwidMaxDevicesReached' => 'به حداکثر تعداد دستگاه‌های مجاز برای X-HWID رسیده‌اید.',
+			'meta.profileEncryptedNoPassword' => 'پروفایل رمزگذاری شده است، اما رمز عبوری وارد نشده است',
+			'meta.profileDecryptFailed' => 'رمزگشایی پروفایل ناموفق بود',
+			'meta.backupZipEmpty' => 'فایل فشرده پشتیبان خالی است',
+			'meta.backupZipIncompatible' => 'فایل فشرده پشتیبان سازگار نیست',
+			'meta.unsupportedScheme' => ({required Object p}) => 'طرحواره پشتیبانی‌نشده: ${p}',
+			'meta.addProfileRequestExists' => 'یک درخواست افزودن پروفایل هم‌اکنون در حال انجام است',
+			'meta.addProfileCanceled' => 'افزودن پروفایل ناموفق بود یا توسط کاربر لغو شد',
 			'permission.camera' => 'دوربین',
 			'permission.screen' => 'ضبط صفحه',
-			'permission.appQuery' => 'Get Application List',
+			'permission.appQuery' => 'دریافت لیست برنامه‌ها',
 			'permission.request' => ({required Object p}) => 'مجوزهای [${p}] را فعال کنید',
 			'permission.requestNeed' => ({required Object p}) => 'لطفاً مجوز [${p}] را فعال کنید',
 			'tls.insecure' => 'رد شدن از تأیید گواهی',
 			'tls.ignoreBadCertificate' => 'نادیده گرفتن خطاهای گواهی',
 			'tls.certificate' => 'گواهی',
 			'tls.privateKey' => 'کلید خصوصی',
-			'tls.customTrustCert' => 'گواهی های سفارشی',
+			'tls.customTrustCert' => 'گواهی‌های سفارشی',
 			'tun.stack' => 'پشته شبکه',
 			'tun.inet4Address' => 'محدوده آدرس IPv4',
 			'tun.inet6Address' => 'محدوده آدرس IPv6',
 			'tun.dnsHijack' => 'ربودن DNS',
 			'tun.strictRoute' => 'مسیریابی دقیق',
 			'tun.tunDefaultRoute' => 'مسیر پیش‌فرض',
-			'tun.icmpForward' => 'ارسال ICMP',
-			'tun.allowBypass' => 'به برنامه‌ها اجازه دهید VPN را دور بزنند',
-			'tun.appendHttpProxy' => 'پیوست دادن پروکسی HTTP به وی‌پی‌ان',
-			'tun.bypassHttpProxyDomain' => 'دامنه ها مجاز به دور زدن پروکسی HTTP هستند',
-			'dns.listen' => 'آدرس گوش دادن',
+			'tun.icmpForward' => 'هدایت ICMP',
+			'tun.allowBypass' => 'اجازه به برنامه‌ها برای دور زدن VPN',
+			'tun.appendHttpProxy' => 'افزودن پروکسی HTTP به VPN',
+			'tun.bypassHttpProxyDomain' => 'دامنه‌های مجاز برای دور زدن پروکسی HTTP',
+			'dns.listen' => 'آدرس شنود',
 			'dns.fakeIp' => 'fake-ip',
-			'dns.fallback' => 'Fallback',
+			'dns.fallback' => 'پشتیبان',
 			'dns.preferH3' => 'اولویت DoH H3',
 			'dns.useHosts' => 'استفاده از هاست ها',
 			'dns.useSystemHosts' => 'استفاده از هاست های سیستم',
@@ -903,30 +993,30 @@ extension on TranslationsFa {
 			'dns.fakeIPFilter' => 'فیلتر ${_root.dns.fakeIp}',
 			'dns.respectRules' => 'رعایت قوانین',
 			'dns.nameServer' => 'سرور DNS',
-			'dns.defaultNameServer' => '${_root.meta.byDefault} ${_root.dns.nameServer}',
-			'dns.proxyNameServer' => '${_root.meta.proxy} ${_root.dns.nameServer}',
-			'dns.directNameServer' => '${_root.meta.direct} ${_root.dns.nameServer}',
-			'dns.fallbackNameServer' => '${_root.dns.fallback} ${_root.dns.nameServer}',
-			'dns.fallbackGeoIp' => '${_root.dns.fallback} GeoIp',
-			'dns.fallbackGeoIpCode' => '${_root.dns.fallback} GeoIpCode',
-			'sniffer.overrideDest' => 'پوشش',
-			'profilePatchMode.currentSelected' => 'فعلی انتخاب شده',
-			'profilePatchMode.overwrite' => 'Overwrite داخلی',
-			'profilePatchMode.noOverwrite' => 'داخلی - رونویسی نشده است',
-			'overwriteMode.overwrite' => 'لغو',
-			'overwriteMode.noOverwrite' => 'رونویسی نکنید',
-			'overwriteMode.overwriteAppendToHead' => 'لغو - درج در ابتدا',
+			'dns.defaultNameServer' => '${_root.dns.nameServer} ${_root.meta.byDefault}',
+			'dns.proxyNameServer' => '${_root.dns.nameServer} ${_root.meta.proxy}',
+			'dns.directNameServer' => '${_root.dns.nameServer} ${_root.meta.direct}',
+			'dns.fallbackNameServer' => '${_root.dns.nameServer} ${_root.dns.fallback}',
+			'dns.fallbackGeoIp' => 'GeoIp ${_root.dns.fallback}',
+			'dns.fallbackGeoIpCode' => 'کد GeoIp ${_root.dns.fallback}',
+			'sniffer.overrideDest' => 'بازنویسی',
+			'profilePatchMode.currentSelected' => 'انتخاب فعلی',
+			'profilePatchMode.overwrite' => 'بازنویسی داخلی',
+			'profilePatchMode.noOverwrite' => 'داخلی - بدون بازنویسی',
+			'overwriteMode.overwrite' => 'بازنویسی',
+			'overwriteMode.noOverwrite' => 'بدون بازنویسی',
+			'overwriteMode.overwriteAppendToHead' => 'بازنویسی - درج در ابتدا',
 			'protocolSniff' => 'تشخیص پروتکل',
-			'protocolSniffOverrideDestination' => 'نام دامنه شناسایی شده آدرس هدف اتصال را پوشش می دهد',
+			'protocolSniffOverrideDestination' => 'نام دامنه شناسایی‌شده، آدرس هدف اتصال را بازنویسی می‌کند',
 			'sendOrReceiveNotMatch' => ({required Object p}) => 'لطفا از [${p}] استفاده کنید',
 			'targetConnectFailed' => ({required Object p}) => 'اتصال به [${p}] ناموفق بود، لطفاً مطمئن شوید که دستگاه در همان LAN است',
-			'edgeRuntimeNotInstalled' => 'زمان اجرا Edge WebView2 روی دستگاه فعلی نصب نشده است و صفحه قابل نمایش نیست لطفاً زمان اجرا Edge WebView2 (x64) را بارگیری و نصب کنید، برنامه را مجدداً راه اندازی کنید و دوباره امتحان کنید.',
+			'edgeRuntimeNotInstalled' => 'زمان اجرای Edge WebView2 روی دستگاه فعلی نصب نشده است و صفحه قابل نمایش نیست. لطفاً زمان اجرای Edge WebView2 (x64) را دانلود و نصب کنید، برنامه را مجدداً راه‌اندازی کنید و دوباره امتحان کنید.',
 			'locales.en' => 'English',
 			'locales.zh-CN' => '简体中文',
 			'locales.zh-TW' => '繁體中文',
 			'locales.ja' => '日本語',
 			'locales.ko' => '한국어',
-			'locales.ar' => 'عربي',
+			'locales.ar' => 'العربية',
 			'locales.ru' => 'Русский',
 			'locales.fa' => 'فارسی',
 			'locales.es' => 'Español',
