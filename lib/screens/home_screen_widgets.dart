@@ -1025,8 +1025,12 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
       final result = await ClashHttpApi.getNowProxy(
         ClashSettingManager.getConfig().Mode ?? ClashConfigsMode.rule.name,
       );
-      if (result.error != null || result.data!.isEmpty) {
+      if (result.error != null || result.data == null) {
         _proxyNow.value = "";
+      } else if (result.data!.isEmpty) {
+        // A loaded profile can have no visible rule groups. Avoid retrying
+        // every second as we do while the core is still starting.
+        _proxyNow.value = "—";
       } else {
         if (result.data!.length >= 2) {
           if (result.data!.first.delay != null) {
