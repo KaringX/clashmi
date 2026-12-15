@@ -218,6 +218,9 @@ class ClashProxiesNode {
   String? delayErr;
   bool hidden = false;
 
+  bool get isVisibleGroup =>
+      !hidden && ClashProtocolType.GroupToList().contains(type);
+
   Map<String, dynamic> toJson() => {
     'all': all,
     'provider-name': providerName,
@@ -478,7 +481,11 @@ class ClashHttpApi {
       if (proxy.name == node.now) {
         List<ClashProxiesNode> nodes = getNowChain(proxies, proxy, mode);
         node.delay ??= proxy.delay;
-        nodes.add(node);
+        // Follow hidden groups to the selected node without using their
+        // names as the rule-mode preview label.
+        if (mode != ClashConfigsMode.rule.name || !node.hidden) {
+          nodes.add(node);
+        }
         return nodes;
       }
     }
@@ -492,39 +499,41 @@ class ClashHttpApi {
     if (mode.isEmpty) {
       return ReturnResult(data: null);
     }
-    ReturnResult<List<ClashProxiesNode>> result = await getProxies();
+    final result = await getProxies();
     if (result.error != null) {
       return ReturnResult(error: result.error);
     }
     if (result.data!.isEmpty) {
       return ReturnResult(data: null);
     }
-    List<ClashProxiesNode> filtered = [];
-    for (var node in result.data!) {
-      if (ClashProtocolType.GroupToList().contains(node.type)) {
-        filtered.add(node);
-      }
-    }
+    return ReturnResult(data: getProxyPreview(result.data!, mode));
+  }
 
-    if (filtered.isEmpty) {
-      return ReturnResult(data: null);
-    }
-
-    final proxies = result.data!;
+  static List<ClashProxiesNode> getProxyPreview(
+    List<ClashProxiesNode> proxies,
+    String mode,
+  ) {
     if (mode == ClashConfigsMode.direct.name) {
-      for (var proxy in proxies) {
+      for (final proxy in proxies) {
         if (proxy.type == ClashProtocolType.direct.name) {
-          return ReturnResult(data: [proxy]);
+          return [proxy];
         }
       }
     } else if (mode == ClashConfigsMode.global.name) {
-      for (var proxy in proxies) {
+      for (final proxy in proxies) {
         if (proxy.name == "GLOBAL") {
-          return ReturnResult(data: getNowChain(proxies, proxy, mode));
+          return getNowChain(proxies, proxy, mode);
+        }
+      }
+    } else {
+      // Rule mode has no single exit. Preview the first visible rule group.
+      for (final proxy in proxies) {
+        if (proxy.name != "GLOBAL" && proxy.isVisibleGroup) {
+          return getNowChain(proxies, proxy, mode);
         }
       }
     }
-    return ReturnResult(data: getNowChain(proxies, filtered.first, mode));
+    return [];
   }
 
   static Future<ReturnResultError?> setProxiesNode(

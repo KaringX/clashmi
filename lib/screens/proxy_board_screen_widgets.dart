@@ -74,10 +74,7 @@ class _ProxyScreenProxiesNodeWidget
     double iconSize = 20;
     var widgets = [];
     for (var node in _nodes) {
-      if (!ClashProtocolType.GroupToList().contains(node.type)) {
-        continue;
-      }
-      if (node.hidden) {
+      if (!node.isVisibleGroup) {
         continue;
       }
       String subtitle = "";
