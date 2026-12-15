@@ -1,4 +1,4 @@
-// ignore_for_file: unused_catch_stack, empty_catches
+// ignore_for_file: unused_local_variable, unused_catch_stack, empty_catches
 
 import 'dart:async';
 import 'dart:convert';
