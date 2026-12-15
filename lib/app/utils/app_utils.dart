@@ -58,6 +58,6 @@ abstract final class AppUtils {
   }
 
   static String getCoreVersion() {
-    return "1.19.34";
+    return "1.19.35";
   }
 }
