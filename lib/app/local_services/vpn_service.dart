@@ -84,12 +84,6 @@ class VPNService {
       }
     }
 
-    _launchAtLogin?.setProgram(
-      Platform
-          .resolvedExecutable, //if file path contains '/', it will not start correctly on Windows at startup
-      [AppArgs.launchStartup],
-    );
-
     FlutterVpnService.onStateChanged((
       FlutterVpnServiceState state,
       Map<String, String> params,

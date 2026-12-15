@@ -276,10 +276,10 @@ class SettingConfig {
 
   Map<String, dynamic> toJson() => {
     'language_tag': languageTag,
-    'ui': ui,
-    'screen': uiScreen,
-    'window': window,
-    'webdav': webdav,
+    'ui': ui.toJson(),
+    'screen': uiScreen.toJson(),
+    'window': window.toJson(),
+    'webdav': webdav.toJson(),
     'alway_on': alwayOn,
     'log_level': logLevel,
     'ignore_bad_certificate': ignoreBadCertificate,
