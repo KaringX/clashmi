@@ -53,6 +53,7 @@ dependencies:
   flutter_install_referrer: 3.0.1
   flutter_single_instance: 2.0.0
   flutter_plugin_android_lifecycle: 2.0.35 #file_picker image_picker
+  file_selector: 1.1.0
   file_picker: 13.6.3
   image_picker: 1.2.4
   hotkey_manager: 0.4.1

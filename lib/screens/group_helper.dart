@@ -57,6 +57,7 @@ import 'package:clashmi/screens/webview_helper.dart';
 import 'package:clashmi/screens/widgets/sheet.dart';
 import 'package:clashmi/screens/widgets/text_field.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -931,9 +932,12 @@ class GroupHelper {
         String dir = await PathUtils.cacheDir();
         filePath = path.join(dir, BackupAndSyncUtils.getZipFileName());
       } else {
-        filePath = await FilePicker.saveFile(
-          fileName: BackupAndSyncUtils.getZipFileName(),
+        final savePath = await getSaveLocation(
+          suggestedName: BackupAndSyncUtils.getZipFileName(),
         );
+        if (savePath != null) {
+          filePath = savePath.path;
+        }
       }
 
       if (filePath != null) {
