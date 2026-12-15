@@ -1,5 +1,5 @@
 import 'package:clashmi/i18n/strings.g.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CommonWidget {
   static const double kLatencyWidget = 60;

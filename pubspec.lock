@@ -25,31 +25,40 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "14.7.0"
+  android_file_picker:
+    dependency: transitive
+    description:
+      name: android_file_picker
+      sha256: f7f2815a7da15596137b59ab398475d03d3f85f498b505432dce09fce0a942da
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.4.1"
   android_package_manager:
     dependency: "direct main"
     description:
       path: "."
-      ref: "7b6be178b17c55e715a3575330d2330cbc812b1d"
-      resolved-ref: "7b6be178b17c55e715a3575330d2330cbc812b1d"
+      ref: "7290054c962a7534cf59fab79fd5942d71a299ef"
+      resolved-ref: "7290054c962a7534cf59fab79fd5942d71a299ef"
       url: "https://github.com/KaringX/android_package_manager.git"
     source: git
     version: "0.7.1"
   app_installer:
     dependency: "direct main"
     description:
-      name: app_installer
-      sha256: "4c3a9268b53ead9a915ef79cd3988e28c72719fb78143867f9fed4bd4d8c1cfd"
-      url: "https://pub.flutter-io.cn"
-    source: hosted
+      path: "."
+      ref: "667f1a45a531f71c17a95090c73cd71f1a2c845d"
+      resolved-ref: "667f1a45a531f71c17a95090c73cd71f1a2c845d"
+      url: "https://github.com/KaringX/app_installer.git"
+    source: git
     version: "1.3.1"
   app_settings:
     dependency: "direct main"
     description:
       name: app_settings
-      sha256: "59752c97a49aa35ba0020b52df616a8db2ee13e50edc1647516659f01c198d86"
+      sha256: "8490664b4539bd083334b6fdc240af301ee3a28d77d7c97a0ed03c930c69441a"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "9.0.1"
+    version: "9.1.0"
   archive:
     dependency: "direct main"
     description:
@@ -75,7 +84,7 @@ packages:
     source: hosted
     version: "1.6.8"
   async:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: async
       sha256: e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37
@@ -98,7 +107,7 @@ packages:
     source: hosted
     version: "2.1.2"
   build:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: build
       sha256: "50df3d1558953a0d936401c1687cc41dbc039f9132f538c7bcb2aac2a580ae7f"
@@ -189,10 +198,10 @@ packages:
     dependency: transitive
     description:
       name: cnativeapi
-      sha256: c43703998995e132b0656d2b8a95ed2bedc6b22ccee2c827bcdc075e0330e319
+      sha256: "7b613385dc74dac10025854848317b8eff61b933e407d2f2dd9cad9e0a43e879"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.5.10"
+    version: "0.6.3"
   code_assets:
     dependency: transitive
     description:
@@ -202,7 +211,7 @@ packages:
     source: hosted
     version: "2.2.0"
   collection:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: collection
       sha256: "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76"
@@ -210,7 +219,7 @@ packages:
     source: hosted
     version: "1.19.1"
   convert:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: convert
       sha256: b30acd5944035672bc15c6b7a8b47d773e41e2f17de064350988c5d02adb1c68
@@ -258,13 +267,13 @@ packages:
     source: hosted
     version: "2.0.0"
   cupertino_ui:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: cupertino_ui
-      sha256: e003b87afde18cb396ec15928c7894063d64af04462c68df9a1404c461316dd2
+      sha256: "97e193a476a8aae209594f9378dfffe4912ab9a4fe9616a8caacdcb788a8133f"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.1.5"
+    version: "1.1.8"
   dart_style:
     dependency: transitive
     description:
@@ -285,20 +294,20 @@ packages:
     dependency: "direct main"
     description:
       name: device_info_plus
-      sha256: "72d146c6d7098689ff5c5f66bcf593ac11efc530095385356e131070333e64da"
+      sha256: ade1c36f8355d6284c98e4a47992ea263887ed3d1acb281e37635dd45f04c4aa
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "11.3.0"
+    version: "13.3.0"
   device_info_plus_platform_interface:
     dependency: transitive
     description:
       name: device_info_plus_platform_interface
-      sha256: e1ea89119e34903dca74b883d0dd78eb762814f97fb6c76f35e9ff74d261a18f
+      sha256: "04b173a92e2d9161dfead145667037c8d834db725ce2e7b942bfe18fd2f45a46"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "7.0.3"
+    version: "8.1.0"
   dio:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: dio
       sha256: "852ec3b48cc431ac04fff978413c541502b67ffc3e26921e74e3d994694192c1"
@@ -345,6 +354,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.2.0"
+  ffi_leak_tracker:
+    dependency: transitive
+    description:
+      name: ffi_leak_tracker
+      sha256: "4093d4ef9ca06ffe2786e73bfb25e22aa92112b9bb4ec941f11e3e6b61489a97"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.1.2"
   file:
     dependency: transitive
     description:
@@ -357,10 +374,42 @@ packages:
     dependency: "direct main"
     description:
       name: file_picker
-      sha256: "29cc1fdb20613876cc7afc529738c1c0f11a9ca159b010edad0c566ac330847e"
+      sha256: "97854995ab7735490bb57036332a65f035810141d370676ddec816fd361b2e38"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "11.0.3"
+    version: "13.6.3"
+  file_picker_darwin:
+    dependency: transitive
+    description:
+      name: file_picker_darwin
+      sha256: aaba39cfab1d393faeb2ab1dd7acbf5e7e0ec72d5dda536fced126a3a34a4e18
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.7.1"
+  file_picker_linux:
+    dependency: transitive
+    description:
+      name: file_picker_linux
+      sha256: bb50ad23ba926b90b572705a7d13e1db4d84261e841d09d72218a749b292b678
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.1.0"
+  file_picker_platform_interface:
+    dependency: transitive
+    description:
+      name: file_picker_platform_interface
+      sha256: "9d94eb4c82bb1cc49a986fe8c463f320c65b429c0b47caa1d3e857645babb8d4"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "4.5.0"
+  file_picker_web:
+    dependency: transitive
+    description:
+      name: file_picker_web
+      sha256: "8a1ed3d12401f10ec42a91a568b30207e7937a5a116956b83ba9301344c6da59"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "4.4.0"
   file_selector_linux:
     dependency: transitive
     description:
@@ -535,18 +584,18 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_secure_storage
-      sha256: "7686b1d6a29985dcbb808c59518226e603e3bfa7c0ddfd1a0d00e4cda77c868e"
+      sha256: d4e1fb6b2cb524868929e78dc0282fa000554b22060fb53789dc481c9fc95bb8
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "10.3.1"
+    version: "11.2.0"
   flutter_secure_storage_darwin:
     dependency: transitive
     description:
       name: flutter_secure_storage_darwin
-      sha256: "82329fa5cdf343773b1b6897dea959105a29f092454259edff92f9f6637e8149"
+      sha256: a031ceac9b070e62ef183cd7f7d1a8798ebde402d5049f0fe6eb3a51bd797a21
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.3.2"
+    version: "0.4.3"
   flutter_secure_storage_linux:
     dependency: transitive
     description:
@@ -575,18 +624,18 @@ packages:
     dependency: transitive
     description:
       name: flutter_secure_storage_windows
-      sha256: "3b7c8e068875dfd46719ff57c90d8c459c87f2302ed6b00ff006b3c9fcad1613"
+      sha256: "471951813a97006d899db4948acc654a4f28c440083ea08178935ce20b173ec1"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "4.1.0"
+    version: "4.2.2"
   flutter_single_instance:
     dependency: "direct main"
     description:
       name: flutter_single_instance
-      sha256: "91c8a3dd16c5fc9ad8d8afc533c2f6b6318ca4905faf44f945b620f268eb094b"
+      sha256: df902206ce8e32a7eeb1083365343a540b4e9100d13763a6a5bf411e97f6a9b2
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.7.0"
+    version: "2.0.0"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -681,10 +730,10 @@ packages:
     dependency: "direct main"
     description:
       name: hotkey_manager
-      sha256: "79b5a532de33e3d7653a988bf24af00f56786797b4d396a376dbaacffe3af5e2"
+      sha256: "62346261fedd55c105490b8873d2d0721aed1e12c31ecf77d3d1b33ddf8c2d78"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.3.0"
+    version: "0.4.1"
   hotkey_manager_platform_interface:
     dependency: transitive
     description:
@@ -705,10 +754,10 @@ packages:
     dependency: "direct main"
     description:
       name: http
-      sha256: "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412"
+      sha256: "79f17b885a65319586e991fd2a5adaf1cb5d42e2a5c284ed9eb214fb7fa0346c"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.6.0"
+    version: "1.7.0"
   http2:
     dependency: transitive
     description:
@@ -729,10 +778,10 @@ packages:
     dependency: "direct main"
     description:
       name: http_parser
-      sha256: "178d74305e7866013777bab2c3d8726205dc5a4dd935297175b19a23a2e66571"
+      sha256: "4cd9cbf928bc9317e66a752acb5a2bc04b35a69d3297526d6e754eca29b672be"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "4.1.2"
+    version: "4.1.3"
   icloud_storage:
     dependency: "direct main"
     description:
@@ -742,13 +791,13 @@ packages:
     source: hosted
     version: "2.2.0"
   image:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: image
-      sha256: d701df3ef4761a22854c69b9661c9d8f25b264b3982985f25944247ce644761f
+      sha256: bc13f61f0f5cb77936e78ae5dae3800f442718dac5d2bc4654f03c239230ed0c
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "4.11.0"
+    version: "4.13.1"
   image_picker:
     dependency: "direct main"
     description:
@@ -901,14 +950,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "6.15.2"
-  launch_at_startup:
-    dependency: "direct main"
-    description:
-      name: launch_at_startup
-      sha256: "93fc5638e088290004fae358bae691486673d469957d461d9dae5b12248593eb"
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.2.2"
   leak_tracker:
     dependency: transitive
     description:
@@ -948,6 +989,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "6.1.0"
+  listen:
+    dependency: transitive
+    description:
+      name: listen
+      sha256: "47501a08016a43fcad79252439d723f50f14f88fa7bfd8a177e0a417e5c9e1f2"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.0.1"
   logger:
     dependency: "direct main"
     description:
@@ -981,13 +1030,13 @@ packages:
     source: hosted
     version: "0.13.0"
   material_ui:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: material_ui
-      sha256: feb289df1e5f9ed9522f9fe3d909432a7f7bc76943f16abad09f80a16cd25196
+      sha256: a18af9f26adffed477925df0217e9a34e0ec932c5a67cc5588a7fa1e21e1cad7
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.9.0"
+    version: "1.13.0"
   meta:
     dependency: transitive
     description:
@@ -1008,8 +1057,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "9720fa00946af134caf04b05702230d4329f857f"
-      resolved-ref: "9720fa00946af134caf04b05702230d4329f857f"
+      ref: d86729b113f315a73adb331a2a1544c84df36896
+      resolved-ref: d86729b113f315a73adb331a2a1544c84df36896
       url: "https://github.com/KaringX/move_to_background.git"
     source: git
     version: "1.0.2"
@@ -1022,21 +1071,21 @@ packages:
     source: hosted
     version: "0.19.6"
   nativeapi:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: nativeapi
-      sha256: "118045bb549cb6fabad472a3a22a537e7310bbf20097350f5027808b4a5853ce"
+      sha256: "0b27c3f31b3e41ba4e2d5484df5e7c5fc53f5e4836698d2643a3e41edd851b04"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.5.10"
+    version: "0.6.3"
   nativeapi_flutter:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: nativeapi_flutter
-      sha256: "357a405c69212f5157da1bd3be183a53c2b841d0de0eb51f4a3947913712aec4"
+      sha256: "6d2ffc61d0ccd02dd8f569954e1558ecd3287296baa39eb599fdb287e898fa34"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.5.10"
+    version: "0.6.3"
   nested:
     dependency: transitive
     description:
@@ -1161,18 +1210,18 @@ packages:
     dependency: "direct main"
     description:
       name: package_info_plus
-      sha256: f69da0d3189a4b4ceaeb1a3defb0f329b3b352517f52bed4290f83d4f06bc08d
+      sha256: "73ef2cd5c11a7548f9b7f6fc2a4f6113de2e64aa2a70de63feede95548822908"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "9.0.0"
+    version: "10.2.2"
   package_info_plus_platform_interface:
     dependency: transitive
     description:
       name: package_info_plus_platform_interface
-      sha256: "202a487f08836a592a6bd4f901ac69b3a8f146af552bbd14407b6b41e1c3f086"
+      sha256: db762cb2f4f25ee60fb6359773861b0f199e00b90d237bd85a76a1e806b46ef4
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "3.2.1"
+    version: "4.1.0"
   path:
     dependency: "direct main"
     description:
@@ -1201,10 +1250,10 @@ packages:
     dependency: "direct overridden"
     description:
       name: path_provider_foundation
-      sha256: "5a7999be66e000916500be4f15a3633ebceb8302719b47b9cc49ce924125350f"
+      sha256: "97390a0719146c7c3e71b6866c34f1cde92685933165c1c671984390d2aca776"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "2.3.2"
+    version: "2.4.4"
   path_provider_linux:
     dependency: transitive
     description:
@@ -1233,50 +1282,50 @@ packages:
     dependency: "direct main"
     description:
       name: permission_handler
-      sha256: fe54465bcc62a4564c6e4db337bbaded6c0c0fa6e10487414436d163114784f6
+      sha256: "92a4974876c5481afe75e7e08a368eac3e4a6983ec8932236f97cb17a606b060"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "12.0.3"
+    version: "13.1.1"
   permission_handler_android:
     dependency: transitive
     description:
       name: permission_handler_android
-      sha256: "1e3bc410ca1bf84662104b100eb126e066cb55791b7451307f9708d4007350e6"
+      sha256: "15d9e8147b5903c4ffa5b5e72df7183d3987f31c25d1bb07198e3c2aca0ae098"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "13.0.1"
+    version: "14.2.1"
   permission_handler_apple:
     dependency: transitive
     description:
       name: permission_handler_apple
-      sha256: "82d31c9b321c45785ccd73bce9c63af17037116193b4000b998a4363059adb6e"
+      sha256: "9937fe2979530e9b74bf8a7ce76a7b2e79bcf1151eceba048d98d9bb931d7319"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "9.6.5"
+    version: "9.7.0"
   permission_handler_html:
     dependency: transitive
     description:
       name: permission_handler_html
-      sha256: "6ea98b3f17f60d3b527f2647ed2ab4dc0f6bfe25b22cb1c363f5d8f62252f6ac"
+      sha256: "1dffed7ec8822bc73bcf3ed63a881557764de8588dc1a8997b5e18ad430705c8"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.1.4+1"
+    version: "0.1.5"
   permission_handler_platform_interface:
     dependency: transitive
     description:
       name: permission_handler_platform_interface
-      sha256: ed86a61c190258fdd65de395ea0632822e3415c1faec38eae0c31b479c28a531
+      sha256: "5aee1ba1f56fc57a221e13ae3d8bf18084d56ecd6cc4d2db341799da8b26cd52"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "4.4.1"
+    version: "4.5.0"
   permission_handler_windows:
     dependency: transitive
     description:
       name: permission_handler_windows
-      sha256: "210031f00c32d61038fb4175d82dd874a426bfbae2c2af774bd4e5abb5cac755"
+      sha256: c508eefdb8525d975a89e4e17d889d0ec6b37540229a81557ae6feda6adf5244
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.2.4"
+    version: "0.2.8"
   petitparser:
     dependency: transitive
     description:
@@ -1345,18 +1394,18 @@ packages:
     dependency: "direct main"
     description:
       name: protocol_handler
-      sha256: fb1882bd6cf767114f46b4708d1794fcd662e0a9b9b4512519adeaff3f931d7d
+      sha256: "18dd4d1cf570fea36dbc221a18230067d9f2adfc068852ab01d94006309518d0"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.1.6"
+    version: "0.3.1"
   provider:
     dependency: "direct main"
     description:
       name: provider
-      sha256: "4e82183fa20e5ca25703ead7e05de9e4cceed1fbd1eadc1ac3cb6f565a09f272"
+      sha256: "5dbf77c164cf7730079b62deafe5b9c7f34a800fa2f6c50e60f4a3e5c0feee92"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "6.1.5+1"
+    version: "6.1.6"
   pub_semver:
     dependency: transitive
     description:
@@ -1448,10 +1497,11 @@ packages:
   screen_capturer:
     dependency: "direct main"
     description:
-      name: screen_capturer
-      sha256: "6607812bac01f2d3d98cad0808f5efbaa5824445998dc8567de5f05f24b45b95"
-      url: "https://pub.flutter-io.cn"
-    source: hosted
+      path: "packages/screen_capturer"
+      ref: "4ee090fc0ddb33d206def614a043641f5a6ef091"
+      resolved-ref: "4ee090fc0ddb33d206def614a043641f5a6ef091"
+      url: "https://github.com/KaringX/screen_capturer.git"
+    source: git
     version: "0.2.3"
   screen_capturer_linux:
     dependency: transitive
@@ -1478,61 +1528,22 @@ packages:
     source: hosted
     version: "0.2.2"
   screen_capturer_windows:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: screen_capturer_windows
-      sha256: "141542ff0ce1dae0df9c6625182c480c973c20282dc85f866fbc9215dcbbe04f"
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.2.2"
-  screen_retriever:
-    dependency: "direct main"
-    description:
-      name: screen_retriever
-      sha256: ace919117a7520c13a50a6259e60c4a0d4cbe98809468792a91b5c5adada2aa6
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.2.2"
-  screen_retriever_linux:
-    dependency: transitive
-    description:
-      name: screen_retriever_linux
-      sha256: "7b52006a5ceae1f3d5af7f77188c3290d6e7d8ded16d99809bea84967c65c257"
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.2.2"
-  screen_retriever_macos:
-    dependency: transitive
-    description:
-      name: screen_retriever_macos
-      sha256: a1489b99cce597c45a54b9aae1cd94c8d4705353b7e0bb2457a6e4de44e0ad8a
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.2.2"
-  screen_retriever_platform_interface:
-    dependency: transitive
-    description:
-      name: screen_retriever_platform_interface
-      sha256: "94a5535277510a63184ca178ce12a1449bc0b38618879aa1c18bf57369c5064a"
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.2.2"
-  screen_retriever_windows:
-    dependency: transitive
-    description:
-      name: screen_retriever_windows
-      sha256: dafc6922b0bfbf1d48cf3ccbf519b4fff47bdcb820da1728ea6db675fecc9324
-      url: "https://pub.flutter-io.cn"
-    source: hosted
+      path: "packages/screen_capturer_windows"
+      ref: "4ee090fc0ddb33d206def614a043641f5a6ef091"
+      resolved-ref: "4ee090fc0ddb33d206def614a043641f5a6ef091"
+      url: "https://github.com/KaringX/screen_capturer.git"
+    source: git
     version: "0.2.2"
   scrollview_observer:
     dependency: "direct main"
     description:
       name: scrollview_observer
-      sha256: dade0a94815a105fe8b24df706e9945b9b9b4039f509220a988d1e0c3f8dabd5
+      sha256: "1d55007704444eb39c73c7097fc9d3ff8364266ed5d80e2694b8cb770a7897ab"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.27.1"
+    version: "1.27.3"
   serial_csv:
     dependency: transitive
     description:
@@ -1545,18 +1556,18 @@ packages:
     dependency: "direct main"
     description:
       name: share_plus
-      sha256: "223873d106614442ea6f20db5a038685cc5b32a2fba81cdecaefbbae0523f7fa"
+      sha256: db40767f130189d53f3ae8a6393c217ff4a492da1baff718a9873679c0c00224
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "12.0.2"
+    version: "13.3.1"
   share_plus_platform_interface:
     dependency: transitive
     description:
       name: share_plus_platform_interface
-      sha256: "88023e53a13429bd65d8e85e11a9b484f49d4c190abbd96c7932b74d6927cc9a"
+      sha256: "365ef7379fc22507256adda3385152942ffce08935452bc972c2e52a0bebae41"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "6.1.0"
+    version: "7.2.0"
   shelf:
     dependency: transitive
     description:
@@ -1590,10 +1601,10 @@ packages:
     dependency: "direct main"
     description:
       name: slang
-      sha256: "6091c2b4cd9f663080ede24fde6bcb9ee43f9fad1f9eaa66e2801eee47684e24"
+      sha256: b61123cf906837a2b99d0ad330ec7f4da1b64affb729ca5d3752d05cdd24ffc4
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "4.19.2"
+    version: "4.19.4"
   slang_flutter:
     dependency: "direct main"
     description:
@@ -1678,18 +1689,10 @@ packages:
     dependency: transitive
     description:
       name: test_api
-      sha256: "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
+      sha256: "0a10344e901e5b2e63819567951cb6a06673ed6b84f40462188ff5a0c41f371f"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.7.12"
-  tray_manager:
-    dependency: "direct main"
-    description:
-      name: tray_manager
-      sha256: "30c67f4f27a9b2ad56606b369b75256fd9ef25851b66788597d4df3fbbfa536a"
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.8.3"
+    version: "0.7.14"
   tuple:
     dependency: "direct main"
     description:
@@ -1782,10 +1785,10 @@ packages:
     dependency: "direct main"
     description:
       name: uuid
-      sha256: "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd"
+      sha256: "83dbef912bd344d484f1fabbde8e38e83c81b1a78d77f15d22017325e12ba013"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "4.6.0"
+    version: "4.7.0"
   vector_math:
     dependency: transitive
     description:
@@ -1838,35 +1841,43 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "31a595825988621d0037fcca935e6020a57475dc"
-      resolved-ref: "31a595825988621d0037fcca935e6020a57475dc"
+      ref: a87bafcaa3d31adfa698243a5d98a6dd6832f9f7
+      resolved-ref: a87bafcaa3d31adfa698243a5d98a6dd6832f9f7
       url: "https://github.com/KaringX/webdav_client.git"
     source: git
-    version: "2.0.0"
+    version: "3.0.1"
   win32:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: win32
-      sha256: d7cb55e04cd34096cd3a79b3330245f54cb96a370a1c27adb3c84b917de8b08e
+      sha256: a0b93865d5644f11cf6a8c3f6db909f1ec168958b5805f6cc684adea957cd63d
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "5.15.0"
+    version: "6.4.0"
   win32_registry:
     dependency: "direct main"
     description:
       name: win32_registry
-      sha256: "21ec76dfc731550fd3e2ce7a33a9ea90b828fdf19a5c3bcf556fa992cfa99852"
+      sha256: "73b1d78920a9d6e03f8b4e43e612b87bf3152a0e5c5e5150267762b7c4116904"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.1.5"
+    version: "3.0.3"
   window_manager:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: window_manager
-      sha256: "05c231fd7b23d2380f14c5cc10b7b93d60d4fa4a2fb4e0f032de27e44b5560e9"
+      sha256: e4e36bbe1b57afe04220c9cfe2c92d85004a47763ae0b6695b7a93ddb055f9b6
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.5.2"
+    version: "0.7.2"
+  windows_file_picker:
+    dependency: transitive
+    description:
+      name: windows_file_picker
+      sha256: b71e85917b0ec2bae23c2c08336c22384590231e6572cc61b6e1060eff66c892
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.2.0"
   xdg_directories:
     dependency: transitive
     description:
@@ -1908,5 +1919,5 @@ packages:
     source: hosted
     version: "0.2.4"
 sdks:
-  dart: ">=3.13.0 <4.0.0"
-  flutter: ">=3.47.0"
+  dart: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"

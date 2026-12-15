@@ -78,20 +78,18 @@ abstract final class UWPUtils {
     List<UWPMapping> data = [];
     try {
       //bool needAppxPackage = false;
-      RegistryKey key = Registry.openPath(
-        RegistryHive.currentUser,
-        path:
-            'Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppContainer\\Mappings',
+      final key = CURRENT_USER.open(
+        'Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppContainer\\Mappings',
       );
       //Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppModel\\Repository\\Packages
       //HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Services\SharedAccess\Parameters\FirewallPolicy\RestrictedServices\AppIso\FirewallRules
       try {
-        for (var sid in key.subkeyNames.toList()) {
+        for (var sid in key.keys) {
           RegistryValue? value = key.getValue("DisplayName", path: sid);
-          if (value == null || value.type != RegistryValueType.string) {
+          if (value is! StringValue) {
             continue;
           }
-          String displayName = value.data as String;
+          String displayName = value.value;
           String msName = "";
           String packageFullName = "";
           if (displayName.startsWith('@{')) {
@@ -113,8 +111,8 @@ abstract final class UWPUtils {
             msName = displayName;
             //needAppxPackage = true;
             RegistryValue? moniker = key.getValue("Moniker", path: sid);
-            if (moniker != null && moniker.type == RegistryValueType.string) {
-              packageFullName = moniker.data as String;
+            if (moniker is StringValue) {
+              packageFullName = moniker.value;
               int index = packageFullName.indexOf("_");
               if (index > 0) {
                 displayName = packageFullName.substring(0, index);

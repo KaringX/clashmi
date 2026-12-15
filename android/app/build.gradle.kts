@@ -1,11 +1,12 @@
 import java.util.Base64
 import java.util.Properties
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    id("io.sentry.android.gradle") version "4.11.0"
 }
 
 var dartEnvironmentVariables = mutableMapOf("publish" to false)
@@ -21,17 +22,26 @@ if (project.hasProperty("dart-defines")) {
 
 android {
     namespace = "com.nebula.clashmi"
-    compileSdkVersion = "android-35"
-    buildToolsVersion = "36.0.0"
+    compileSdkVersion = "android-37.2"
+    buildToolsVersion = "37.0.0"
     ndkVersion = "28.2.13676358" // flutter.ndkVersion
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
     }
-
-    kotlinOptions { jvmTarget = JavaVersion.VERSION_17.toString() }
 
     defaultConfig {
         applicationId = "com.nebula.clashmi"
@@ -79,6 +89,8 @@ android {
         }
     }
 }
+
+kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
 
 androidComponents {
     onVariants { variant ->

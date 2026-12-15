@@ -35,7 +35,7 @@ abstract final class ConvertUtils {
     if (value == null) return null;
     value = value.toLowerCase();
     if (orValue != null && value == orValue.toLowerCase()) return true;
-    return value == "1" || value == "true";
+    return value == "1" || value == "true" || value == "on";
   }
 
   static String? stringParseDynamic(dynamic value) {
@@ -56,7 +56,7 @@ abstract final class ConvertUtils {
     if (value is String) {
       value = value.toLowerCase();
       if (orValue != null && value == orValue.toLowerCase()) return true;
-      return value == "1" || value == "true";
+      return value == "1" || value == "true" || value == "on";
     }
 
     return value == 1 || value == true;
@@ -67,6 +67,7 @@ abstract final class ConvertUtils {
     bool removeDuplicates,
     List<String>? defaultValue,
   ) {
+    if (value is String) return [value];
     if (value is! List) return defaultValue;
 
     final result = value.whereType<String>().toList();

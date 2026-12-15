@@ -30,9 +30,12 @@ class SystemSchemeUtils {
     if (!Platform.isWindows) {
       return null;
     }
-    String path = 'Software\\Classes\\$scheme\\shell\\open\\command';
     try {
-      Registry.currentUser.deleteKey(path);
+      final parent = CURRENT_USER.open(
+        'Software\\Classes\\$scheme\\shell\\open',
+      );
+      parent.removeSubkey('command');
+      parent.close();
     } catch (err) {
       return err.toString();
     }
@@ -46,11 +49,11 @@ class SystemSchemeUtils {
     }
     String appPath = Platform.resolvedExecutable.toLowerCase();
     String path = 'Software\\Classes\\$scheme\\shell\\open\\command';
-    RegistryValue? value = Registry.currentUser.getValue("", path: path);
-    if (value == null || value.type != RegistryValueType.string) {
+    RegistryValue? value = CURRENT_USER.getValue("", path: path);
+    if (value is! StringValue) {
       return false;
     }
-    String file = value.data as String;
+    String file = value.value;
     return file.toLowerCase().indexOf(appPath) == 0;
   }
 

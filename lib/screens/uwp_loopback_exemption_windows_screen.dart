@@ -1,6 +1,6 @@
 // ignore_for_file: unused_catch_stack
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:clashmi/app/runtime/return_result.dart';
 import 'package:clashmi/app/utils/uwp_utils.dart';
 import 'package:clashmi/i18n/strings.g.dart';

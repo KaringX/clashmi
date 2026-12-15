@@ -22,7 +22,8 @@ import 'package:clashmi/my_app.dart';
 import 'package:clashmi/screens/launch_failed_screen.dart';
 import 'package:clashmi/windows_bounds.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nativeapi/nativeapi.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_single_instance/flutter_single_instance.dart';
 import 'package:libclash_vpn_service/vpn_service.dart';
@@ -141,18 +142,21 @@ Future<void> run(List<String> args) async {
     } while (false);
 
     if (PlatformUtils.isPC()) {
-      await windowManager.ensureInitialized();
-      const inProduction = bool.fromEnvironment("dart.vm.product");
-      if (inProduction) {
-        //await windowManager.setResizable(false);
-        //await windowManager.setMaximizable(false);
-        await windowManager.setMinimumSize(
-          SettingConfigItemWindow.kMinWindowSize,
-        );
-      }
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        const inProduction = bool.fromEnvironment("dart.vm.product");
+        if (inProduction) {
+          //await windowManager.setResizable(false);
+          //await windowManager.setMaximizable(false);
+          window.maximumSize = Size(
+            width: SettingConfigItemWindow.kMinWindowSize.width,
+            height: SettingConfigItemWindow.kMinWindowSize.height,
+          );
+        }
 
-      if (!await WindowBounds.loadWindowBounds()) {
-        await windowManager.center();
+        if (!await WindowBounds.loadWindowBounds()) {
+          window.center();
+        }
       }
     }
 
@@ -209,7 +213,10 @@ Future<void> ensureSingleInstanceOrExit(List<String> args) async {
   // path (e.g. xdg-open/AppImage), which breaks single-instance detection.
   FlutterSingleInstance.processName = AppUtils.getId();
   FlutterSingleInstance.onFocus = (metadata) async {
-    await windowManager.show();
+    final window = WindowManager.instance.getCurrent();
+    if (window != null) {
+      window.show();
+    }
     var args = metadata["args"] as List<dynamic>?;
     if (args != null && args.isNotEmpty) {
       String schemeArg = args.firstWhere((element) {

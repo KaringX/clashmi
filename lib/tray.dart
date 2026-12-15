@@ -8,7 +8,7 @@ import 'package:clashmi/app/utils/log.dart';
 import 'package:clashmi/app/utils/platform_utils.dart';
 import 'package:clashmi/app/utils/vpn_action_handler.dart';
 import 'package:clashmi/i18n/strings.g.dart';
-import 'package:tray_manager/tray_manager.dart';
+import 'package:nativeapi_flutter/nativeapi_flutter.dart';
 
 class TrayMenuMode {
   void Function()? _onModeChanged;

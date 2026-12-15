@@ -12,7 +12,7 @@ allprojects {
             ) {
                 extensions.findByType(com.android.build.gradle.BaseExtension::class.java)?.let {
                         androidExt ->
-                    androidExt.compileSdkVersion = "android-35"
+                    androidExt.compileSdkVersion = "android-37.2"
                     androidExt.ndkVersion = "28.2.13676358"
 
                     if (androidExt.namespace == null) {
@@ -46,10 +46,8 @@ allprojects {
         options.compilerArgs.plusAssign("-Xlint:deprecation")
     }
 }
-val newBuildDir: Directory =
-    rootProject.layout.buildDirectory
-        .dir("../../build")
-        .get()
+
+val newBuildDir: Directory = rootProject.layout.buildDirectory.dir("../../build").get()
 
 rootProject.layout.buildDirectory.value(newBuildDir)
 
@@ -57,10 +55,7 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
-subprojects {
-    project.evaluationDependsOn(":app")
-}
 
-tasks.register<Delete>("clean") {
-    delete(rootProject.layout.buildDirectory)
-}
+subprojects { project.evaluationDependsOn(":app") }
+
+tasks.register<Delete>("clean") { delete(rootProject.layout.buildDirectory) }

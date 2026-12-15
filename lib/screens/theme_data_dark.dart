@@ -1,5 +1,5 @@
 import 'package:clashmi/screens/theme_define.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ThemeDataDark {
   static const Color mainColor = Color(0xFF303030);

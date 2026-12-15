@@ -3,7 +3,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:clashmi/app/modules/biz.dart';
 import 'package:clashmi/app/modules/setting_manager.dart';
 import 'package:clashmi/app/utils/app_args.dart';
@@ -22,12 +22,10 @@ import 'package:clashmi/screens/themes.dart';
 import 'package:clashmi/screens/widgets/routes.dart';
 import 'package:clashmi/tray.dart';
 import 'package:clashmi/windows_bounds.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:libclash_vpn_service/vpn_service.dart';
 import 'package:provider/provider.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:nativeapi_flutter/nativeapi_flutter.dart';
 
 class MyApp extends StatefulWidget {
   final List<String> args;
@@ -43,12 +41,12 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => MyAppState();
 }
 
-class MyAppState extends State<MyApp>
-    with WidgetsBindingObserver, WindowListener {
+class MyAppState extends State<MyApp> with WidgetsBindingObserver {
   bool _launchAtStartup = false;
   bool _windowVisibleForMac = false;
   bool linuxRotate180Fix = false;
   Tray? _tray;
+  ListenerId _windowListenerId = 0;
   StreamSubscription<AppLocale>? _localeSub;
   String _trafficOld = "";
   String _speedOld = "";
@@ -59,17 +57,23 @@ class MyAppState extends State<MyApp>
         Platform.isLinux && Platform.environment["CLASHMI_ROTATE_180"] == "1";
     WidgetsBinding.instance.addObserver(this);
     if (PlatformUtils.isPC()) {
-      windowManager.addListener(this);
-      windowManager.setPreventClose(true);
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        _windowListenerId = window.addListener(onWindowEvent);
+      }
+
       _tray = Tray();
       _tray!.init(
         openExitOnly: widget.startFailedReason != null,
         onOpen: () async {
-          if (await windowManager.isMinimized()) {
-            await windowManager.restore();
-          } else {
-            await windowManager.show();
-            onWindowRestore();
+          final window = WindowManager.instance.getCurrent();
+          if (window != null) {
+            if (window.isMinimized) {
+              window.restore();
+            } else {
+              window.show();
+              onWindowRestore();
+            }
           }
         },
         onExit: () async {
@@ -118,7 +122,10 @@ class MyAppState extends State<MyApp>
     AppLifecycleStateNofity.uninit();
     WidgetsBinding.instance.removeObserver(this);
     if (PlatformUtils.isPC()) {
-      windowManager.removeListener(this);
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        window.removeListener(_windowListenerId);
+      }
       _tray?.dispose();
       _tray = null;
     }
@@ -267,75 +274,73 @@ class MyAppState extends State<MyApp>
     );
   }
 
-  @override
-  void onWindowClose() async {
-    Log.d("onWindowClose");
-    await WindowBounds.saveWindowBounds();
-    await windowManager.hide();
-    _windowVisibleForMac = false;
-    AppLifecycleStateNofity.statePaused("close");
+  void onWindowEvent(WindowEvent event) {
+    if (event is WindowFocusedEvent) {
+      if (Platform.isMacOS) {
+        if (!_windowVisibleForMac) {
+          Log.d("onWindowFocus");
+          _windowVisibleForMac = true;
+          AppLifecycleStateNofity.stateResumed("restore");
+        }
+      }
+    } else if (event is WindowBlurredEvent) {
+    } else if (event is WindowMinimizedEvent) {
+      Log.d("onWindowMinimize");
+      _windowVisibleForMac = false;
+      AppLifecycleStateNofity.statePaused("minimize");
+      WindowBounds.saveWindowBounds();
+    } else if (event is WindowMaximizedEvent) {
+      WindowBounds.updateWindowBounds();
+    } else if (event is WindowRestoredEvent) {
+      onWindowRestore();
+      WindowBounds.updateWindowBounds();
+    } else if (event is WindowMovedEvent) {
+      WindowBounds.updateWindowBounds();
+    } else if (event is WindowResizedEvent) {
+      WindowBounds.updateWindowBounds();
+    } else if (event is WindowCloseRequestedEvent) {
+      event.request.cancel();
+      Log.d("onWindowClose");
+      _windowVisibleForMac = false;
+      AppLifecycleStateNofity.statePaused("close");
+      WindowBounds.saveWindowBounds();
+
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        window.hide();
+      }
+    } else if (event is WindowClosedEvent) {
+      Log.d("onWindowClosed");
+      _windowVisibleForMac = false;
+      AppLifecycleStateNofity.statePaused("close");
+      WindowBounds.saveWindowBounds();
+    }
   }
 
-  @override
-  void onWindowResize() => WindowBounds.updateWindowBounds();
-
-  @override
-  void onWindowResized() => WindowBounds.updateWindowBounds();
-
-  @override
-  void onWindowMove() => WindowBounds.updateWindowBounds();
-
-  @override
-  void onWindowMoved() => WindowBounds.updateWindowBounds();
-
-  @override
-  void onWindowMaximize() => WindowBounds.updateWindowBounds();
-
-  @override
-  void onWindowUnmaximize() => WindowBounds.updateWindowBounds();
-
-  @override
-  void onWindowMinimize() async {
-    _windowVisibleForMac = false;
-    Log.d("onWindowMinimize");
-    AppLifecycleStateNofity.statePaused("minimize");
-    await WindowBounds.saveWindowBounds();
-  }
-
-  @override
   void onWindowRestore() {
     _windowVisibleForMac = true;
     Log.d("onWindowRestore");
     AppLifecycleStateNofity.stateResumed("restore");
   }
 
-  @override
-  void onWindowFocus() {
-    if (Platform.isMacOS) {
-      if (!_windowVisibleForMac) {
-        Log.d("onWindowFocus");
-        _windowVisibleForMac = true;
-        AppLifecycleStateNofity.stateResumed("restore");
-      }
-    }
-  }
-
   void firstShowWindow(bool forceShow) {
     if (!PlatformUtils.isPC()) {
       return;
     }
-    windowManager.waitUntilReadyToShow(null, () async {
-      final settings = SettingManager.getConfig();
-      if (Platform.isMacOS && settings.hideDockIcon) {
-        FlutterVpnService.hideDockIcon(true);
-      }
-      if (forceShow || !settings.ui.hideAfterLaunch) {
-        await windowManager.show();
-        onWindowRestore();
-      } else {
-        await windowManager.hide();
-      }
-    });
+    final setting = SettingManager.getConfig();
+    if (Platform.isMacOS && setting.hideDockIcon) {
+      FlutterVpnService.hideDockIcon(true);
+    }
+    final window = WindowManager.instance.getCurrent();
+    if (window == null) {
+      return;
+    }
+    if (forceShow || !setting.ui.hideAfterLaunch) {
+      window.show();
+      onWindowRestore();
+    } else {
+      window.hide();
+    }
   }
 
   Future<void> _init() async {
@@ -385,7 +390,10 @@ class MyAppState extends State<MyApp>
       WindowMessageUtils.cancelAllMessageEventCallback();
 
       await WindowBounds.saveWindowBounds();
-      await windowManager.hide();
+      final window = WindowManager.instance.getCurrent();
+      if (window != null) {
+        window.hide();
+      }
     }
     if (widget.startFailedReason == null) {
       await Biz.uninit();

@@ -5,7 +5,7 @@ import 'dart:io';
 
 import 'package:clashmi/app/utils/app_utils.dart';
 import 'package:clashmi/app/utils/install_referrer_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RawNoticeItem {
   String platform = "";

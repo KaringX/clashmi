@@ -4,7 +4,7 @@ import 'package:clashmi/app/utils/assets_utils.dart';
 import 'package:clashmi/i18n/strings.g.dart';
 import 'package:clashmi/screens/theme_config.dart';
 import 'package:clashmi/screens/widgets/framework.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UserAgreementScreen extends LasyRenderingStatefulWidget {
   static RouteSettings routeSettings() {

@@ -3,7 +3,7 @@
 import 'dart:io';
 
 import 'package:clashmi/i18n/strings.g.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:tuple/tuple.dart';
 part 'clash_config.g.dart';

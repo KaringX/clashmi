@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:clashmi/app/modules/board_provider_manager.dart';
 import 'package:clashmi/app/modules/profile_manager.dart';
 import 'package:clashmi/app/modules/profile_patch_manager.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WebviewISPHelper {
   static Map<String, Function> getJavaScriptHandlers() {

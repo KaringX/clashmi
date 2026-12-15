@@ -7,7 +7,7 @@ import 'package:clashmi/i18n/strings.g.dart';
 import 'package:clashmi/screens/proxy_board_screen_widgets.dart';
 import 'package:clashmi/screens/theme_config.dart';
 import 'package:clashmi/screens/widgets/framework.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProxyBoardScreen extends LasyRenderingStatefulWidget {
   static RouteSettings routeSettings() {

@@ -9,7 +9,7 @@ import 'package:clashmi/screens/theme_config.dart';
 import 'package:clashmi/screens/widgets/framework.dart';
 import 'package:clashmi/screens/widgets/text_field.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as path;
 
 class AddProfileByImportFromFileScreen extends LasyRenderingStatefulWidget {
@@ -79,7 +79,7 @@ class _AddProfileByImportFromFileScreenState
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
- 
+
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
       body: SafeArea(
@@ -194,13 +194,13 @@ class _AddProfileByImportFromFileScreenState
     extensions = ['yaml', 'yml'];
 
     try {
-      FilePickerResult? fresult = await FilePicker.pickFiles(
+      final fresult = await FilePicker.pickFiles(
         type: Platform.isAndroid ? FileType.any : FileType.custom,
         allowedExtensions: Platform.isAndroid ? null : extensions,
       );
-      if (fresult != null) {
+      if (fresult.isNotEmpty) {
         String ext = path
-            .extension(fresult.files.first.name)
+            .extension(fresult.first.name)
             .replaceAll('.', '')
             .toLowerCase();
         if (!extensionsAll.contains(ext)) {
@@ -210,11 +210,11 @@ class _AddProfileByImportFromFileScreenState
           );
           return;
         }
-        _filePath = fresult.files.first.path!;
+        _filePath = fresult.first.path!;
 
         if (_textControllerRemark.text.isEmpty) {
           _textControllerRemark.value = _textControllerRemark.value.copyWith(
-            text: fresult.files.first.name,
+            text: fresult.first.name,
           );
           setState(() {});
         }

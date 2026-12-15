@@ -53,11 +53,14 @@ abstract final class AppRegistryUtils {
     }
 
     try {
-      final value = Registry.currentUser.getValue(name, path: _registryPath);
+      final value = CURRENT_USER.getValue(name, path: _registryPath);
       if (value == null || value.type != expectedType) {
         return null;
       }
-      return value.data as T;
+      if (value is StringValue) return value.value as T;
+      if (value is DwordValue) return value.value as T;
+      if (value is QwordValue) return value.value as T;
+      return null;
     } catch (_) {
       return null;
     }
@@ -70,8 +73,15 @@ abstract final class AppRegistryUtils {
     }
 
     try {
-      final key = Registry.currentUser.createKey(_registryPath);
-      key.createValue(RegistryValue(name, type, value as Object));
+      final key = CURRENT_USER.create(_registryPath);
+      if (type == RegistryValueType.string) {
+        key.setValue(name, RegistryValue.string(value as String));
+      } else if (type == RegistryValueType.dword) {
+        key.setValue(name, RegistryValue.dword(value as int));
+      } else if (type == RegistryValueType.qword) {
+        key.setValue(name, RegistryValue.qword(value as int));
+      }
+      key.close();
     } catch (_) {
       // Handle other errors silently
     }

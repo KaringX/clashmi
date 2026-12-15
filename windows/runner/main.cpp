@@ -1,9 +1,8 @@
 #include <flutter/dart_project.h>
 #include <flutter/flutter_view_controller.h>
-#include <protocol_handler/protocol_handler_plugin.h>
+#include <protocol_handler/protocol_handler_plugin_c_api.h>
 #include <windows.h>
 #include <winuser.h>
-// #include <protocol_handler_windows/protocol_handler_windows_plugin_c_api.h>
 #include "flutter_window.h"
 #include "utils.h"
 
@@ -36,6 +35,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance,
                       _In_opt_ HINSTANCE prev,
                       _In_ wchar_t* command_line,
                       _In_ int show_command) {
+  if (ProtocolHandlerForwardToRunningInstance()) {
+    return EXIT_SUCCESS;
+  }
   const wchar_t* kWindowName = L"Clash Mi";
   // Attach to console when present (e.g., 'flutter run') or create a
   // new console when running with a debugger.

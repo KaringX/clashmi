@@ -4,7 +4,7 @@ import 'package:clashmi/screens/rule_templates_add_or_edit_screen.dart';
 import 'package:clashmi/screens/theme_config.dart';
 import 'package:clashmi/screens/theme_define.dart';
 import 'package:clashmi/screens/widgets/framework.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RuleTemplatesScreen extends LasyRenderingStatefulWidget {
   static RouteSettings routeSettings() {

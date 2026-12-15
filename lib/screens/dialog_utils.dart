@@ -7,7 +7,7 @@ import 'package:clashmi/app/utils/log.dart';
 import 'package:clashmi/i18n/strings.g.dart';
 import 'package:clashmi/screens/theme_config.dart';
 import 'package:clashmi/screens/widgets/dropdown.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:libclash_vpn_service/vpn_service.dart';
 import 'package:tuple/tuple.dart';

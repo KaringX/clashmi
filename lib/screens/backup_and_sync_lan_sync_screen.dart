@@ -15,7 +15,7 @@ import 'package:clashmi/screens/backup_helper.dart';
 import 'package:clashmi/screens/dialog_utils.dart';
 import 'package:clashmi/screens/theme_config.dart';
 import 'package:clashmi/screens/widgets/framework.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:mime/mime.dart';
 import 'package:path/path.dart' as path;
@@ -249,9 +249,9 @@ class _BackupAndSyncLanSyncScreenState
   }
 
   String? _extractFilename(String contentDisposition) {
-    return RegExp('filename="([^"]*)"')
-        .firstMatch(contentDisposition)
-        ?.group(1);
+    return RegExp(
+      'filename="([^"]*)"',
+    ).firstMatch(contentDisposition)?.group(1);
   }
 
   void _sendNotFound(HttpResponse response) {

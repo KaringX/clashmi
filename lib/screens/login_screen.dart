@@ -6,7 +6,7 @@ import 'package:board_service/xboard/xboard_client.dart' as xboard_client;
 import 'package:clashmi/app/modules/remote_config_manager.dart';
 import 'package:clashmi/screens/theme_config.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:clashmi/app/modules/board_provider_manager.dart';
 import 'package:clashmi/app/modules/board_session_persistent_manager.dart';
 import 'package:clashmi/app/utils/app_utils.dart';

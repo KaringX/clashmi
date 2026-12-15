@@ -12,7 +12,7 @@ import 'package:clashmi/screens/proxygroup_select_screen.dart';
 import 'package:clashmi/screens/theme_config.dart';
 import 'package:clashmi/screens/theme_define.dart';
 import 'package:clashmi/screens/widgets/framework.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tuple/tuple.dart';
 
 class ProxyGroupsScreen extends LasyRenderingStatefulWidget {

@@ -42,6 +42,9 @@ class NetworkUtils {
   }
 
   static bool isIpv4WithMask(String text) {
+    if (!text.contains("/")) {
+      return false;
+    }
     return _ipv4ExpWithMask.hasMatch(text);
   }
 
@@ -50,6 +53,9 @@ class NetworkUtils {
   }
 
   static bool isIpv6WithMask(String text) {
+    if (!text.contains("/")) {
+      return false;
+    }
     return _ipv6ExpWithMask.hasMatch(text);
   }
 
