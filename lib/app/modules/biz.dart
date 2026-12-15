@@ -39,7 +39,6 @@ class Biz {
     Log.d("initFinish");
     initAllFinish();
 
-    AppLifecycleStateNofity.init();
     BoardProviderNoticeManager.init();
   }
 

@@ -322,7 +322,9 @@ class Tray {
     } catch (e) {
       Log.e("Tray Icon initialization exception: $e");
     }
-
+    LocaleSettings.getLocaleStream().listen((event) {
+      _reloadMenu();
+    });
     _initMenus();
     if (Platform.isLinux) {
       _updateContextMenu();
@@ -350,7 +352,7 @@ class Tray {
     );
   }
 
-  void reloadMenu() {
+  void _reloadMenu() {
     if (_trayIcon == null) {
       return;
     }
