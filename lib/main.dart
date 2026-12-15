@@ -215,6 +215,28 @@ Future<void> ensureSingleInstanceOrExit(List<String> args) async {
       }
     }
   };
+  // flutter_single_instance keeps its pid/lock file in the app temporary
+  // directory and opens it without creating the parent directory. When that
+  // directory is missing (purged by the system or by a cleaner tool), opening
+  // the lock file throws, the error is swallowed by the plugin, the instance
+  // is reported as a second one, and this process exits without any message.
+  var lockDirReady = false;
+  try {
+    final lockDir = await getTemporaryDirectory();
+    if (!await lockDir.exists()) {
+      await lockDir.create(recursive: true);
+    }
+    lockDirReady = await lockDir.exists();
+  } catch (err) {
+    Log.w("ensure single instance lock dir exception: ${err.toString()}");
+  }
+  if (!lockDirReady) {
+    // Without a usable lock directory the check can only report a false
+    // "second instance" and quit on every launch. Skip it instead.
+    Log.w("single instance check skipped, lock dir unavailable");
+    return;
+  }
+
   final singleInstance = FlutterSingleInstance();
   var isFirst = true;
   try {
