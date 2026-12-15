@@ -45,7 +45,6 @@ class Biz {
   static Future<void> uninit() async {
     BoardProviderNoticeManager.uninit();
     await AutoUpdateManager.uninit();
-    AppLifecycleStateNofity.uninit();
 
     await VPNService.uninit();
     await ProfilePatchManager.uninit();
