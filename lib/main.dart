@@ -58,7 +58,14 @@ Future<void> run(List<String> args) async {
       }
       await Log.init();
       String buildVersion = AppUtils.getBuildinVersion();
-      String exePath = Platform.resolvedExecutable;
+      String exePath = "";
+      try {
+        exePath = Platform.resolvedExecutable;
+      } catch (err, stacktrace) {
+        startFailedReason = StartFailedReason.invalidProcess;
+        startFailedReasonDesc = "Failed to resolve executable path";
+        break;
+      }
       Log.w(
         'launch $buildVersion $exePath, $args, ${Directory.current.absolute.path}, $profileDir',
       );
