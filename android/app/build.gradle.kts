@@ -6,7 +6,6 @@ plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
-    id("io.sentry.android.gradle") version "4.11.0"
 }
 
 var dartEnvironmentVariables = mutableMapOf("publish" to false)
