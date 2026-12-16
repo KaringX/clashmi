@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 class SystemUtils {
@@ -5,9 +6,12 @@ class SystemUtils {
     try {
       ProcessResult result;
       if (Platform.isWindows) {
-        result = await Process.run('route', [
-          'print',
-        ]).timeout(const Duration(seconds: 10));
+        result = await Process.run(
+          'cmd.exe',
+          ['/d', '/c', 'chcp 65001>NUL & route print'],
+          stdoutEncoding: utf8,
+          stderrEncoding: utf8,
+        ).timeout(const Duration(seconds: 10));
       } else if (Platform.isMacOS) {
         result = await Process.run('netstat', [
           '-rn',
