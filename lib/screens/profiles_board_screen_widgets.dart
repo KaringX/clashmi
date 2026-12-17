@@ -304,12 +304,18 @@ class _ProfilesBoardScreenWidget extends State<ProfilesBoardScreenWidget> {
     );
   }
 
-  void showMore(ProfileSetting setting) {
+  void showMore(ProfileSetting setting) async {
     final tcontext = Translations.of(context);
     final provider = BoardProviderManager.getProviderById(
       setting.boardProviderId,
     );
-
+    bool localExist = false;
+    if (setting.isLocal()) {
+      final file = File(setting.path);
+      if (await file.exists()) {
+        localExist = true;
+      }
+    }
     var widgets = [
       if (provider != null && GroupHelper.canShowVpnProvider(provider)) ...[
         ListTile(
@@ -397,7 +403,33 @@ class _ProfilesBoardScreenWidget extends State<ProfilesBoardScreenWidget> {
           ),
         ],
       ],
+      if (localExist) ...[
+        ListTile(
+          title: Text(tcontext.meta.import),
+          onTap: () async {
+            Navigator.of(context).pop();
+            final error = await ProfileManager.addLocal(
+              setting.path,
+              remark: setting.remark,
+            );
+            if (!mounted) {
+              return;
+            }
 
+            if (error != null) {
+              DialogUtils.showAlertDialog(
+                context,
+                error.message,
+                showCopy: true,
+                showFAQ: true,
+                withVersion: true,
+              );
+              return;
+            }
+            DialogUtils.showAlertDialog(context, tcontext.meta.done);
+          },
+        ),
+      ],
       ListTile(
         title: Text(tcontext.meta.profileEdit),
         onTap: () async {

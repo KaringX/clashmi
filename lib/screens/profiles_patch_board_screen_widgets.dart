@@ -241,9 +241,15 @@ class _ProfilesPatchBoardScreenWidget
     );
   }
 
-  void showMore(ProfilePatchSetting setting) {
+  void showMore(ProfilePatchSetting setting) async {
     final tcontext = Translations.of(context);
-
+    bool localExist = false;
+    if (setting.isLocal()) {
+      final file = File(setting.path);
+      if (await file.exists()) {
+        localExist = true;
+      }
+    }
     var widgets = [
       ListTile(
         title: Text(
@@ -306,6 +312,33 @@ class _ProfilesPatchBoardScreenWidget
             try {
               Clipboard.setData(ClipboardData(text: setting.url));
             } catch (e) {}
+          },
+        ),
+      ],
+      if (localExist) ...[
+        ListTile(
+          title: Text(tcontext.meta.import),
+          onTap: () async {
+            Navigator.of(context).pop();
+            final error = await ProfilePatchManager.addLocal(
+              setting.path,
+              remark: setting.remark,
+            );
+            if (!mounted) {
+              return;
+            }
+
+            if (error != null) {
+              DialogUtils.showAlertDialog(
+                context,
+                error.message,
+                showCopy: true,
+                showFAQ: true,
+                withVersion: true,
+              );
+              return;
+            }
+            DialogUtils.showAlertDialog(context, tcontext.meta.done);
           },
         ),
       ],
