@@ -366,7 +366,9 @@ class _ProfilesPatchBoardScreenWidget
         },
       ),
     ];
-
+    if (!mounted) {
+      return;
+    }
     showSheet(
       context: context,
       body: SizedBox(

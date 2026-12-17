@@ -459,7 +459,9 @@ class _ProfilesBoardScreenWidget extends State<ProfilesBoardScreenWidget> {
         },
       ),
     ];
-
+    if (!mounted) {
+      return;
+    }
     showSheet(
       context: context,
       body: SizedBox(
