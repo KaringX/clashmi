@@ -10,11 +10,6 @@ PODS:
     - FlutterMacOS
   - open_dir_macos (0.0.1):
     - FlutterMacOS
-  - path_provider_foundation (0.0.1):
-    - Flutter
-    - FlutterMacOS
-  - protocol_handler (0.0.1):
-    - FlutterMacOS
   - screen_capturer_macos (0.0.1):
     - FlutterMacOS
 
@@ -25,8 +20,6 @@ DEPENDENCIES:
   - icloud_storage (from `Flutter/ephemeral/.symlinks/plugins/icloud_storage/macos`)
   - libclash_vpn_service (from `Flutter/ephemeral/.symlinks/plugins/libclash_vpn_service/macos`)
   - open_dir_macos (from `Flutter/ephemeral/.symlinks/plugins/open_dir_macos/macos`)
-  - path_provider_foundation (from `Flutter/ephemeral/.symlinks/plugins/path_provider_foundation/darwin`)
-  - protocol_handler (from `Flutter/ephemeral/.symlinks/plugins/protocol_handler/macos`)
   - screen_capturer_macos (from `Flutter/ephemeral/.symlinks/plugins/screen_capturer_macos/macos`)
 
 EXTERNAL SOURCES:
@@ -42,10 +35,6 @@ EXTERNAL SOURCES:
     :path: Flutter/ephemeral/.symlinks/plugins/libclash_vpn_service/macos
   open_dir_macos:
     :path: Flutter/ephemeral/.symlinks/plugins/open_dir_macos/macos
-  path_provider_foundation:
-    :path: Flutter/ephemeral/.symlinks/plugins/path_provider_foundation/darwin
-  protocol_handler:
-    :path: Flutter/ephemeral/.symlinks/plugins/protocol_handler/macos
   screen_capturer_macos:
     :path: Flutter/ephemeral/.symlinks/plugins/screen_capturer_macos/macos
 
@@ -56,8 +45,6 @@ SPEC CHECKSUMS:
   icloud_storage: eb5b0f20687cf5a4fabc0b541f3b079cd6df7dcb
   libclash_vpn_service: ca1c41aac8340fe2982c7a67b7527b06d9be61d1
   open_dir_macos: 79810d7921d777f8732bf6358b3a0839a8fad9b5
-  path_provider_foundation: 608fcb11be570ce83519b076ab6a1fffe2474f05
-  protocol_handler: f4d1317b2b828d6370e140077be5155feb3f06c7
   screen_capturer_macos: 229306903c56767a7c7d3a48167ba303e95c6d29
 
 PODFILE CHECKSUM: 5c9f8eaa8b95c22f0da7561d6e59dbcb1d5c68c3
