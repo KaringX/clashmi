@@ -86,9 +86,9 @@ public final class GeneratedPluginRegistrant {
       Log.e(TAG, "Error registering plugin jni_flutter, com.github.dart_lang.jni_flutter.JniFlutterPlugin", e);
     }
     try {
-      flutterEngine.getPlugins().add(new io.nebula.vpn_service.VpnServicePlugin());
+      flutterEngine.getPlugins().add(new io.nebula.libclash_vpn_service.VpnServicePlugin());
     } catch (Exception e) {
-      Log.e(TAG, "Error registering plugin libclash_vpn_service, io.nebula.vpn_service.VpnServicePlugin", e);
+      Log.e(TAG, "Error registering plugin libclash_vpn_service, io.nebula.libclash_vpn_service.VpnServicePlugin", e);
     }
     try {
       flutterEngine.getPlugins().add(new com.sayegh.move_to_background.MoveToBackgroundPlugin());
