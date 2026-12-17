@@ -141,6 +141,11 @@ dependency_overrides:
       url: https://github.com/KaringX/screen_capturer.git
       ref: 4ee090fc0ddb33d206def614a043641f5a6ef091
       path: packages/screen_capturer_windows
+  flutter_js:
+    #path: ../flutter_js
+    git:
+      url: https://github.com/KaringX/flutter_js.git
+      ref: 3e2ba3c97ca0ea01f7c85d9aee97015282103fdd
   libclash_vpn_service:
     path: ../libclash-vpn-service/
     #git:
