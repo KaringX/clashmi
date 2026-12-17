@@ -323,6 +323,7 @@ class _ProfilesPatchBoardScreenWidget
             final error = await ProfilePatchManager.addLocal(
               setting.path,
               remark: setting.remark,
+              type: setting.type,
             );
             if (!mounted) {
               return;
