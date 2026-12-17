@@ -229,6 +229,7 @@ class _FileViewScreenState extends State<FileViewScreen> {
                     // toolbarController: _toolbarController,
                     style: CodeEditorStyle(
                       fontSize: 14,
+                      backgroundColor: Colors.white,
                       codeTheme: CodeHighlightTheme(
                         languages: {
                           'yaml': CodeHighlightThemeMode(mode: langYaml),

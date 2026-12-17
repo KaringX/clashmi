@@ -148,7 +148,7 @@ Future<void> run(List<String> args) async {
         if (inProduction) {
           //await windowManager.setResizable(false);
           //await windowManager.setMaximizable(false);
-          window.maximumSize = Size(
+          window.minimumSize = Size(
             width: SettingConfigItemWindow.kMinWindowSize.width,
             height: SettingConfigItemWindow.kMinWindowSize.height,
           );
