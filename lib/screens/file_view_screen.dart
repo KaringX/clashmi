@@ -74,6 +74,7 @@ class _FileViewScreenState extends State<FileViewScreen> {
   @override
   Widget build(BuildContext context) {
     final tcontext = Translations.of(context);
+    final theme = Theme.of(context);
 
     return Scaffold(
       appBar: PreferredSize(preferredSize: Size.zero, child: AppBar()),
@@ -229,7 +230,7 @@ class _FileViewScreenState extends State<FileViewScreen> {
                     // toolbarController: _toolbarController,
                     style: CodeEditorStyle(
                       fontSize: 14,
-                      backgroundColor: Colors.white,
+                      textColor: theme.colorScheme.onSurface,
                       codeTheme: CodeHighlightTheme(
                         languages: {
                           'yaml': CodeHighlightThemeMode(mode: langYaml),

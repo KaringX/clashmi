@@ -583,6 +583,8 @@ class GroupHelper {
       final pickResult = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: extensions,
+        windowsOptions: const WindowsOptions(lockParentWindow: true),
+        linuxOptions: const LinuxOptions(lockParentWindow: true),
       );
       if (!context.mounted) {
         return;
@@ -813,6 +815,8 @@ class GroupHelper {
       final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: extensions,
+        windowsOptions: const WindowsOptions(lockParentWindow: true),
+        linuxOptions: const LinuxOptions(lockParentWindow: true),
       );
       if (result.isNotEmpty) {
         String filePath = result.first.path!;
@@ -940,43 +944,44 @@ class GroupHelper {
         }
       }
 
-      if (filePath != null) {
-        if (!context.mounted) {
-          return;
-        }
-        ReturnResultError? error = await BackupHelper.backupToZip(
+      if (filePath == null) {
+        return;
+      }
+      if (!context.mounted) {
+        return;
+      }
+      ReturnResultError? error = await BackupHelper.backupToZip(
+        context,
+        filePath,
+      );
+      if (!context.mounted) {
+        FileUtils.deletePath(filePath);
+        return;
+      }
+      if (error != null) {
+        DialogUtils.showAlertDialog(
           context,
-          filePath,
+          error.message,
+          showCopy: true,
+          showFAQ: true,
+          withVersion: true,
         );
-        if (!context.mounted) {
-          FileUtils.deletePath(filePath);
-          return;
-        }
-        if (error != null) {
-          DialogUtils.showAlertDialog(
-            context,
-            error.message,
-            showCopy: true,
-            showFAQ: true,
-            withVersion: true,
+        return;
+      }
+      if (PlatformUtils.isMobile()) {
+        try {
+          final box = context.findRenderObject() as RenderBox?;
+          final rect = box != null
+              ? box.localToGlobal(Offset.zero) & box.size
+              : null;
+          await SharePlus.instance.share(
+            ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
           );
-          return;
-        }
-        if (PlatformUtils.isMobile()) {
-          try {
-            final box = context.findRenderObject() as RenderBox?;
-            final rect = box != null
-                ? box.localToGlobal(Offset.zero) & box.size
-                : null;
-            await SharePlus.instance.share(
-              ShareParams(files: [XFile(filePath)], sharePositionOrigin: rect),
-            );
-          } catch (err, stacktrace) {
-            if (!context.mounted) {
-              return;
-            }
-            DialogUtils.showExceptionDialog(context, err, stacktrace);
+        } catch (err, stacktrace) {
+          if (!context.mounted) {
+            return;
           }
+          DialogUtils.showExceptionDialog(context, err, stacktrace);
         }
       }
     } catch (err, stacktrace) {
