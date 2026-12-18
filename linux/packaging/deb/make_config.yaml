@@ -24,4 +24,4 @@ generic_name: Clash Mi
 categories:
   - Network
 
-startup_notify: true
+startup_notify: false

@@ -88,6 +88,12 @@ static void my_application_activate(GApplication* application) {
   gtk_widget_show(GTK_WIDGET(view));
   gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(view));
 
+  // Start Flutter without showing a second instance's window.
+  gtk_widget_realize(GTK_WIDGET(view));
+
+  // A hidden second instance will never map a window to complete startup.
+  gdk_notify_startup_complete();
+
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
 
   gtk_widget_grab_focus(GTK_WIDGET(view));

@@ -10,11 +10,13 @@ import 'package:clashmi/app/modules/board_provider_manager.dart';
 import 'package:clashmi/app/modules/board_session_persistent_manager.dart';
 import 'package:clashmi/app/modules/remote_config_manager.dart';
 import 'package:clashmi/app/modules/setting_manager.dart';
+import 'package:clashmi/app/utils/app_lifecycle_state_notify.dart';
 import 'package:clashmi/app/utils/app_utils.dart';
 import 'package:clashmi/app/utils/device_utils.dart';
 import 'package:clashmi/app/utils/log.dart';
 import 'package:clashmi/app/utils/path_utils.dart';
 import 'package:clashmi/app/utils/platform_utils.dart';
+import 'package:clashmi/app/utils/single_instance_utils.dart';
 import 'package:clashmi/app/utils/system_scheme_utils.dart';
 import 'package:clashmi/app/utils/windows_version_helper.dart';
 import 'package:clashmi/i18n/strings.g.dart';
@@ -215,7 +217,14 @@ Future<void> ensureSingleInstanceOrExit(List<String> args) async {
   FlutterSingleInstance.onFocus = (metadata) async {
     final window = WindowManager.instance.getCurrent();
     if (window != null) {
-      window.show();
+      if (Platform.isLinux && window.isMinimized) {
+        window.restore();
+      } else {
+        window.show();
+        if (Platform.isLinux) {
+          AppLifecycleStateNofity.stateResumed("restore");
+        }
+      }
     }
     var args = metadata["args"] as List<dynamic>?;
     if (args != null && args.isNotEmpty) {
@@ -252,12 +261,23 @@ Future<void> ensureSingleInstanceOrExit(List<String> args) async {
   }
 
   final singleInstance = FlutterSingleInstance();
+  if (Platform.isLinux) {
+    final result = await checkLinuxSingleInstance(
+      isFirstInstance: () => singleInstance.isFirstInstance(),
+      focus: () => singleInstance.focus({"args": args}),
+      hasArguments: args.isNotEmpty,
+    );
+    if (!result.isFirst) {
+      if (result.error != null) {
+        stderr.writeln("single instance focus failed: ${result.error}");
+      }
+      exit(result.error == null ? 0 : 1);
+    }
+    return;
+  }
   var isFirst = true;
   try {
-    isFirst = await singleInstance.isFirstInstance(
-      maxRetries: Platform.isLinux ? 5 : 1,
-      retryInterval: const Duration(milliseconds: 250),
-    );
+    isFirst = await singleInstance.isFirstInstance(maxRetries: 1);
   } catch (err) {
     Log.w("FlutterSingleInstance.isFirstInstance exception: ${err.toString()}");
   }

@@ -8,6 +8,6 @@ Exec=clashmi %u
 TryExec=clashmi
 Terminal=false
 Categories=Network;
-StartupNotify=true
+StartupNotify=false
 Icon=com.nebula.clashmi
 MimeType=x-scheme-handler/clash;x-scheme-handler/clashmi;
