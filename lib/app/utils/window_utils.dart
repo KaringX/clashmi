@@ -4,8 +4,9 @@ import 'package:clashmi/app/utils/log.dart';
 import 'package:clashmi/app/utils/platform_utils.dart';
 import 'package:nativeapi_flutter/nativeapi_flutter.dart';
 
-class WindowBoundsUtil {
+class WindowUtils {
   static bool _windowBoundsDirty = false;
+  static int? _windowId;
   static Rect Function()? getBounds;
   static Future<void> Function()? saveBounds;
   static void Function(double x, double y, double width, double height)?
@@ -13,12 +14,47 @@ class WindowBoundsUtil {
   static double Function()? getMinWidth;
   static double Function()? getMinHeight;
 
+  static Window? getWindow() {
+    final windowId = _windowId;
+    if (windowId != null) {
+      final window = WindowManager.instance.get(windowId);
+      if (window != null) {
+        return window;
+      }
+    }
+    final window = WindowManager.instance.getCurrent();
+    if (window != null) {
+      _windowId = window.id;
+    }
+    return window;
+  }
+
+  static void showWindow() {
+    final window = getWindow();
+    if (window == null) {
+      return;
+    }
+    if (window.isMinimized) {
+      window.restore();
+    }
+    window.show();
+    window.focus();
+  }
+
+  static void hideWindow() {
+    final window = getWindow();
+    if (window == null) {
+      return;
+    }
+    window.hide();
+  }
+
   static Future<bool> loadWindowBounds() async {
     final bounds = _savedWindowBounds();
     if (bounds == null) {
       return false;
     }
-    final window = WindowManager.instance.getCurrent();
+    final window = getWindow();
     if (window == null) {
       return false;
     }
@@ -67,15 +103,6 @@ class WindowBoundsUtil {
     return bounds;
   }
 
-  static void showWindow() {
-    final window = WindowManager.instance.getCurrent();
-    if (window == null) {
-      return;
-    }
-
-    window.show();
-  }
-
   static Future<void> saveWindowBounds() async {
     if (saveBounds == null) {
       return;
@@ -94,7 +121,7 @@ class WindowBoundsUtil {
     if (updateBounds == null || getMinWidth == null || getMinHeight == null) {
       return;
     }
-    final window = WindowManager.instance.getCurrent();
+    final window = getWindow();
     if (window == null) {
       return;
     }

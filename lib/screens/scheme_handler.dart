@@ -4,7 +4,7 @@ import 'package:clashmi/app/utils/platform_utils.dart';
 import 'package:clashmi/app/utils/system_scheme_utils.dart';
 import 'package:clashmi/app/utils/url_launcher_utils.dart';
 import 'package:clashmi/app/utils/vpn_action_handler.dart';
-import 'package:clashmi/app/utils/window_bounds_utils.dart';
+import 'package:clashmi/app/utils/window_utils.dart';
 import 'package:clashmi/i18n/strings.g.dart';
 import 'package:clashmi/screens/add_profile_by_url_screen.dart';
 import 'package:clashmi/screens/dialog_utils.dart';
@@ -65,7 +65,7 @@ class SchemeHandler {
     Uri uri,
   ) async {
     if (PlatformUtils.isPC()) {
-      WindowBoundsUtil.showWindow();
+      WindowUtils.showWindow();
     }
     String? name;
     String? url;

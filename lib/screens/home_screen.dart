@@ -15,6 +15,7 @@ import 'package:clashmi/app/utils/error_reporter_utils.dart';
 import 'package:clashmi/app/utils/local_storage.dart';
 import 'package:clashmi/app/utils/log.dart';
 import 'package:clashmi/app/utils/system_scheme_utils.dart';
+import 'package:clashmi/app/utils/window_utils.dart';
 import 'package:clashmi/i18n/strings.g.dart';
 import 'package:clashmi/screens/dialog_utils.dart';
 import 'package:clashmi/screens/home_screen_widgets.dart';
@@ -27,15 +28,14 @@ import 'package:clashmi/screens/user_agreement_screen.dart';
 import 'package:clashmi/screens/webview_helper.dart';
 import 'package:clashmi/screens/widgets/framework.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
 import 'package:libclash_vpn_service/state.dart';
 import 'package:libclash_vpn_service/vpn_service.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:protocol_handler/protocol_handler.dart';
 import 'package:provider/provider.dart';
-import 'package:nativeapi_flutter/nativeapi_flutter.dart';
 
 class HomeScreen extends LasyRenderingStatefulWidget {
   static RouteSettings routeSettings() {
@@ -105,7 +105,7 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
         await hotKeyManager.register(
           hotKey,
           keyDownHandler: (hotKey) {
-            final window = WindowManager.instance.getCurrent();
+            final window = WindowUtils.getWindow();
             if (window != null) {
               window.hide();
             }

@@ -10,7 +10,6 @@ import 'package:clashmi/app/modules/board_provider_manager.dart';
 import 'package:clashmi/app/modules/board_session_persistent_manager.dart';
 import 'package:clashmi/app/modules/remote_config_manager.dart';
 import 'package:clashmi/app/modules/setting_manager.dart';
-import 'package:clashmi/app/utils/app_lifecycle_state_notify.dart';
 import 'package:clashmi/app/utils/app_utils.dart';
 import 'package:clashmi/app/utils/device_utils.dart';
 import 'package:clashmi/app/utils/log.dart';
@@ -18,7 +17,7 @@ import 'package:clashmi/app/utils/path_utils.dart';
 import 'package:clashmi/app/utils/platform_utils.dart';
 import 'package:clashmi/app/utils/single_instance_utils.dart';
 import 'package:clashmi/app/utils/system_scheme_utils.dart';
-import 'package:clashmi/app/utils/window_bounds_utils.dart';
+import 'package:clashmi/app/utils/window_utils.dart';
 import 'package:clashmi/app/utils/windows_version_helper.dart';
 import 'package:clashmi/i18n/strings.g.dart';
 import 'package:clashmi/my_app.dart';
@@ -28,7 +27,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_single_instance/flutter_single_instance.dart';
 import 'package:libclash_vpn_service/vpn_service.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:nativeapi/nativeapi.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 
@@ -143,48 +141,6 @@ Future<void> run(List<String> args) async {
       }
     } while (false);
 
-    if (PlatformUtils.isPC()) {
-      WindowBoundsUtil.getBounds = () {
-        final windowConfig = SettingManager.getConfig().window;
-        return Rect.fromLTWH(
-          windowConfig.x,
-          windowConfig.y,
-          windowConfig.width,
-          windowConfig.height,
-        );
-      };
-      WindowBoundsUtil.saveBounds = () async {
-        await SettingManager.save();
-      };
-      WindowBoundsUtil.updateBounds = (x, y, width, height) {
-        final windowConfig = SettingManager.getConfig().window;
-        windowConfig.x = x;
-        windowConfig.y = y;
-        windowConfig.width = width;
-        windowConfig.height = height;
-      };
-      WindowBoundsUtil.getMinWidth = () =>
-          SettingConfigItemWindow.kMinWindowSize.width;
-      WindowBoundsUtil.getMinHeight = () =>
-          SettingConfigItemWindow.kMinWindowSize.height;
-      final window = WindowManager.instance.getCurrent();
-      if (window != null) {
-        const inProduction = bool.fromEnvironment("dart.vm.product");
-        if (inProduction) {
-          //await windowManager.setResizable(false);
-          //await windowManager.setMaximizable(false);
-          window.minimumSize = Size(
-            width: SettingConfigItemWindow.kMinWindowSize.width,
-            height: SettingConfigItemWindow.kMinWindowSize.height,
-          );
-        }
-
-        if (!await WindowBoundsUtil.loadWindowBounds()) {
-          window.center();
-        }
-      }
-    }
-
     await AutoUpdateManager.init();
 
     bool disableOrientation = await DeviceUtils.disableOrientation();
@@ -238,17 +194,7 @@ Future<void> ensureSingleInstanceOrExit(List<String> args) async {
   // path (e.g. xdg-open/AppImage), which breaks single-instance detection.
   FlutterSingleInstance.processName = AppUtils.getId();
   FlutterSingleInstance.onFocus = (metadata) async {
-    final window = WindowManager.instance.getCurrent();
-    if (window != null) {
-      if (Platform.isLinux && window.isMinimized) {
-        window.restore();
-      } else {
-        WindowBoundsUtil.showWindow();
-        if (Platform.isLinux) {
-          AppLifecycleStateNofity.stateResumed("restore");
-        }
-      }
-    }
+    WindowUtils.showWindow();
     var args = metadata["args"] as List<dynamic>?;
     if (args != null && args.isNotEmpty) {
       String schemeArg = args.firstWhere((element) {

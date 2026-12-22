@@ -12,7 +12,7 @@ import 'package:clashmi/app/utils/log.dart';
 import 'package:clashmi/app/utils/move_to_background_utils.dart';
 import 'package:clashmi/app/utils/platform_utils.dart';
 import 'package:clashmi/app/utils/system_scheme_utils.dart';
-import 'package:clashmi/app/utils/window_bounds_utils.dart';
+import 'package:clashmi/app/utils/window_utils.dart';
 import 'package:clashmi/app/utils/window_message_utils.dart';
 import 'package:clashmi/i18n/strings.g.dart';
 import 'package:clashmi/screens/home_screen.dart';
@@ -25,7 +25,7 @@ import 'package:clashmi/tray.dart';
 import 'package:flutter/services.dart';
 import 'package:libclash_vpn_service/vpn_service.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:nativeapi_flutter/nativeapi_flutter.dart';
+import 'package:nativeapi/nativeapi.dart';
 import 'package:provider/provider.dart';
 
 class MyApp extends StatefulWidget {
@@ -43,7 +43,6 @@ class MyApp extends StatefulWidget {
 }
 
 class MyAppState extends State<MyApp> with WidgetsBindingObserver {
-  bool _launchAtStartup = false;
   bool _windowVisibleForMac = false;
   bool linuxRotate180Fix = false;
   Tray? _tray;
@@ -57,31 +56,8 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
     linuxRotate180Fix =
         Platform.isLinux && Platform.environment["CLASHMI_ROTATE_180"] == "1";
     WidgetsBinding.instance.addObserver(this);
-    if (PlatformUtils.isPC()) {
-      final window = WindowManager.instance.getCurrent();
-      if (window != null) {
-        _windowListenerId = window.addListener(onWindowEvent);
-      }
-
-      _tray = Tray();
-      _tray!.init(
-        openExitOnly: widget.startFailedReason != null,
-        onOpen: () async {
-          final window = WindowManager.instance.getCurrent();
-          if (window != null) {
-            if (window.isMinimized) {
-              window.restore();
-            } else {
-              WindowBoundsUtil.showWindow();
-              onWindowRestore();
-            }
-          }
-        },
-        onExit: () async {
-          await _quit();
-        },
-      );
-    }
+    initWindow();
+    initTray();
     if (Platform.isMacOS) {
       Biz.onEventTrafficChanged.add((String traffic, String speed) {
         if (!SettingManager.getConfig().showTrayTraffic) {
@@ -110,10 +86,9 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
       (element) => element == AppArgs.launchStartup,
       orElse: () => '',
     );
-    _launchAtStartup = launchStartupArg.isNotEmpty;
-
-    AppLifecycleStateNofity.stateLaunch(_launchAtStartup);
-    _init();
+    final launchAtStartup = launchStartupArg.isNotEmpty;
+    AppLifecycleStateNofity.stateLaunch(launchAtStartup);
+    _init(launchAtStartup);
   }
 
   @override
@@ -122,14 +97,8 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
     _localeSub = null;
     AppLifecycleStateNofity.uninit();
     WidgetsBinding.instance.removeObserver(this);
-    if (PlatformUtils.isPC()) {
-      final window = WindowManager.instance.getCurrent();
-      if (window != null) {
-        window.removeListener(_windowListenerId);
-      }
-      _tray?.dispose();
-      _tray = null;
-    }
+    uninitWindow();
+    uninitTray();
 
     super.dispose();
   }
@@ -291,33 +260,30 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
       Log.d("onWindowMinimize");
       _windowVisibleForMac = false;
       AppLifecycleStateNofity.statePaused("minimize");
-      WindowBoundsUtil.saveWindowBounds();
+      WindowUtils.saveWindowBounds();
     } else if (event is WindowMaximizedEvent) {
-      WindowBoundsUtil.updateWindowBounds();
+      WindowUtils.updateWindowBounds();
     } else if (event is WindowRestoredEvent) {
       onWindowRestore();
-      WindowBoundsUtil.updateWindowBounds();
+      WindowUtils.updateWindowBounds();
     } else if (event is WindowCreatedEvent) {
     } else if (event is WindowMovedEvent) {
-      WindowBoundsUtil.updateWindowBounds();
+      WindowUtils.updateWindowBounds();
     } else if (event is WindowResizedEvent) {
-      WindowBoundsUtil.updateWindowBounds();
+      WindowUtils.updateWindowBounds();
     } else if (event is WindowCloseRequestedEvent) {
       event.request.cancel();
       Log.d("onWindowClose");
       _windowVisibleForMac = false;
       AppLifecycleStateNofity.statePaused("close");
-      WindowBoundsUtil.updateWindowBounds();
-      WindowBoundsUtil.saveWindowBounds();
-      final window = WindowManager.instance.getCurrent();
-      if (window != null) {
-        window.hide();
-      }
+      WindowUtils.updateWindowBounds();
+      WindowUtils.saveWindowBounds();
+      WindowUtils.hideWindow();
     } else if (event is WindowClosedEvent) {
       Log.d("onWindowClosed");
       _windowVisibleForMac = false;
       AppLifecycleStateNofity.statePaused("close");
-      WindowBoundsUtil.saveWindowBounds();
+      WindowUtils.saveWindowBounds();
     }
   }
 
@@ -327,7 +293,72 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
     AppLifecycleStateNofity.stateResumed("restore");
   }
 
-  void firstShowWindow(bool forceShow) {
+  void initTray() {
+    _tray = Tray();
+    _tray!.init(
+      openExitOnly: widget.startFailedReason != null,
+      onOpen: () async {
+        WindowUtils.showWindow();
+        onWindowRestore();
+      },
+      onExit: () async {
+        await _quit();
+      },
+    );
+  }
+
+  void uninitTray() {
+    if (!PlatformUtils.isPC()) {
+      return;
+    }
+    _tray?.dispose();
+    _tray = null;
+  }
+
+  void initWindow() {
+    if (!PlatformUtils.isPC()) {
+      return;
+    }
+    WindowUtils.getBounds = () {
+      final windowConfig = SettingManager.getConfig().window;
+      return Rect.fromLTWH(
+        windowConfig.x,
+        windowConfig.y,
+        windowConfig.width,
+        windowConfig.height,
+      );
+    };
+    WindowUtils.saveBounds = () async {
+      await SettingManager.save();
+    };
+    WindowUtils.updateBounds = (x, y, width, height) {
+      final windowConfig = SettingManager.getConfig().window;
+      windowConfig.x = x;
+      windowConfig.y = y;
+      windowConfig.width = width;
+      windowConfig.height = height;
+    };
+    WindowUtils.getMinWidth = () =>
+        SettingConfigItemWindow.kMinWindowSize.width;
+    WindowUtils.getMinHeight = () =>
+        SettingConfigItemWindow.kMinWindowSize.height;
+    final window = WindowUtils.getWindow();
+    if (window == null) {
+      return;
+    }
+    _windowListenerId = window.addListener(onWindowEvent);
+    const inProduction = bool.fromEnvironment("dart.vm.product");
+    if (inProduction) {
+      //await windowManager.setResizable(false);
+      //await windowManager.setMaximizable(false);
+      window.minimumSize = Size(
+        width: SettingConfigItemWindow.kMinWindowSize.width,
+        height: SettingConfigItemWindow.kMinWindowSize.height,
+      );
+    }
+  }
+
+  void firstShowWindow(bool forceShow) async {
     if (!PlatformUtils.isPC()) {
       return;
     }
@@ -335,19 +366,33 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
     if (Platform.isMacOS && setting.hideDockIcon) {
       FlutterVpnService.hideDockIcon(true);
     }
-    final window = WindowManager.instance.getCurrent();
+    final window = WindowUtils.getWindow();
     if (window == null) {
       return;
     }
+    if (!await WindowUtils.loadWindowBounds()) {
+      window.center();
+    }
     if (forceShow || !setting.ui.hideAfterLaunch) {
-      WindowBoundsUtil.showWindow();
+      WindowUtils.showWindow();
       onWindowRestore();
     } else {
-      window.hide();
+      WindowUtils.hideWindow();
     }
   }
 
-  Future<void> _init() async {
+  void uninitWindow() {
+    if (!PlatformUtils.isPC()) {
+      return;
+    }
+    final window = WindowUtils.getWindow();
+    if (window == null) {
+      return;
+    }
+    window.removeListener(_windowListenerId);
+  }
+
+  Future<void> _init(bool launchAtStartup) async {
     Biz.onEventExit = (() {
       _quit();
     });
@@ -367,7 +412,7 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
         firstShowWindow(false);
       });
 
-      await Biz.init(_launchAtStartup);
+      await Biz.init(launchAtStartup);
     } else {
       firstShowWindow(true);
     }
@@ -393,11 +438,8 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
     if (PlatformUtils.isPC()) {
       WindowMessageUtils.cancelAllMessageEventCallback();
 
-      await WindowBoundsUtil.saveWindowBounds();
-      final window = WindowManager.instance.getCurrent();
-      if (window != null) {
-        window.hide();
-      }
+      await WindowUtils.saveWindowBounds();
+      WindowUtils.hideWindow();
     }
     if (widget.startFailedReason == null) {
       await Biz.uninit();

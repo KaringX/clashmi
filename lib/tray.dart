@@ -301,16 +301,15 @@ class Tray {
     _openExitOnly = openExitOnly;
     _onOpen = onOpen;
     _onExit = onExit;
-
     try {
       _trayIcon = TrayIcon.create();
       if (_trayIcon == null) {
         Log.w(" Tray Icon creation failed");
         return;
       }
-      _trayIcon!.addListener((event) {
+      _trayIcon!.addListener((event) async {
         if (event is TrayIconClickedEvent) {
-          onOpen?.call();
+          await onOpen?.call();
         } else if (event is TrayIconRightClickedEvent) {
           _trayIcon!.closeContextMenu();
           _updateContextMenu();
@@ -332,8 +331,9 @@ class Tray {
       _reloadMenu();
     });
     _initMenus();
+    _updateContextMenu();
+
     if (Platform.isLinux) {
-      _updateContextMenu();
       _trayIcon!.setContextMenuTrigger(ContextMenuTrigger.clicked);
       _trayIcon!.setContextMenuTrigger(ContextMenuTrigger.rightClicked);
     }
