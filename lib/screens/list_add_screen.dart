@@ -1,5 +1,6 @@
 // ignore_for_file: must_be_immutable
 
+import 'package:clashmi/screens/widgets/text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:clashmi/i18n/strings.g.dart';
 import 'package:clashmi/screens/dialog_utils.dart';
@@ -134,7 +135,7 @@ class _ListAddScreenState extends LasyRenderingState<ListAddScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     SizedBox(
-                      child: Text(
+                      child: EmojiText(
                         current,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

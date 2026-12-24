@@ -37,6 +37,7 @@ import 'package:clashmi/screens/theme_config.dart';
 import 'package:clashmi/screens/theme_define.dart';
 import 'package:clashmi/screens/webview_helper.dart';
 import 'package:clashmi/screens/widgets/segmented_elevated_button.dart';
+import 'package:clashmi/screens/widgets/text.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:libclash_vpn_service/state.dart';
@@ -671,9 +672,8 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
     Widget? child,
   ) {
     return SizedBox(
-      child: Text(
+      child: EmojiText(
         value,
-        textAlign: TextAlign.left,
         style: const TextStyle(fontSize: ThemeConfig.kFontSizeListSubItem),
       ),
     );
@@ -681,14 +681,7 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
 
   Widget _buildWithValue(BuildContext context, String value, Widget? child) {
     return SizedBox(
-      child: Text(
-        value,
-        textAlign: TextAlign.start,
-        style: TextStyle(
-          color: ThemeDefine.kColorBlue,
-          fontFamily: Platform.isWindows ? 'Emoji' : null,
-        ),
-      ),
+      child: EmojiText(value, style: TextStyle(color: ThemeDefine.kColorBlue)),
     );
   }
 

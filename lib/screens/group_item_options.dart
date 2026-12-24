@@ -5,6 +5,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:tuple/tuple.dart';
+import 'package:board_datetime_picker/board_datetime_picker.dart';
 
 typedef SetStateCallback = void Function();
 
@@ -53,6 +54,7 @@ class GroupItemTextFieldOptions {
     this.controller,
     this.onChanged,
     this.onSubmitted,
+    this.autocompleteCandidates,
   });
 
   final String name;
@@ -73,6 +75,7 @@ class GroupItemTextFieldOptions {
   final TextEditingController? controller;
   final void Function(String)? onChanged;
   final void Function(String)? onSubmitted;
+  final List<String>? autocompleteCandidates;
 }
 
 class GroupItemSwitchOptions {
@@ -90,6 +93,21 @@ class GroupItemSwitchOptions {
   final bool? switchValue;
 
   Future<void> Function(bool)? onSwitch;
+}
+
+class GroupItemRemoveOptions {
+  GroupItemRemoveOptions({
+    required this.name,
+    this.tips,
+    this.reddot,
+    this.onRemove,
+  });
+
+  final String name;
+  final String? tips;
+  final bool? reddot;
+
+  Future<void> Function()? onRemove;
 }
 
 class GroupItemPushOptions {
@@ -130,6 +148,7 @@ class GroupItemTimerIntervalPickerOptions {
     this.showHours = true,
     this.showMinutes = true,
     this.showSeconds = true,
+    this.showMilliSeconds = true,
     this.showDisable = true,
     this.onPicker,
   });
@@ -143,8 +162,33 @@ class GroupItemTimerIntervalPickerOptions {
   final bool showHours;
   final bool showMinutes;
   final bool showSeconds;
+  final bool showMilliSeconds;
   final bool showDisable;
   Future<void> Function(bool, Duration?)? onPicker;
+}
+
+class GroupItemDateTimePeriodPickerOptions {
+  GroupItemDateTimePeriodPickerOptions({
+    required this.name,
+    this.tips,
+    this.reddot,
+    this.start,
+    this.end,
+    this.minimumDate,
+    this.maximumDate,
+    required this.pickerType,
+    this.onPicker,
+  });
+
+  final String name;
+  final String? tips;
+  final bool? reddot;
+  final DateTime? start;
+  final DateTime? end;
+  final DateTime? minimumDate;
+  final DateTime? maximumDate;
+  final DateTimePickerType pickerType;
+  Future<void> Function(DateTime, DateTime)? onPicker;
 }
 
 class GroupItemStringPickerOptions {
@@ -175,15 +219,19 @@ class GroupItemOptions {
     this.textOptions,
     this.textFormFieldOptions,
     this.switchOptions,
+    this.removeOptions,
     this.pushOptions,
     this.timerIntervalPickerOptions,
+    this.dateTimePeriodPickerOptions,
     this.stringPickerOptions,
   });
   final double itemHeight;
   final GroupItemTextOptions? textOptions;
   final GroupItemTextFieldOptions? textFormFieldOptions;
   final GroupItemSwitchOptions? switchOptions;
+  final GroupItemRemoveOptions? removeOptions;
   final GroupItemPushOptions? pushOptions;
   final GroupItemTimerIntervalPickerOptions? timerIntervalPickerOptions;
+  final GroupItemDateTimePeriodPickerOptions? dateTimePeriodPickerOptions;
   final GroupItemStringPickerOptions? stringPickerOptions;
 }

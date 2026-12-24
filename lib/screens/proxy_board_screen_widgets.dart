@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:clashmi/app/clash/clash_config.dart';
 import 'package:clashmi/app/clash/clash_http_api.dart';
 import 'package:clashmi/app/modules/profile_manager.dart' show ProfileManager;
@@ -9,9 +7,10 @@ import 'package:clashmi/screens/dialog_utils.dart';
 import 'package:clashmi/screens/theme_define.dart';
 import 'package:clashmi/screens/themes.dart';
 import 'package:clashmi/screens/widgets/sheet.dart';
+import 'package:clashmi/screens/widgets/text.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class ProxyScreenProxiesNodeWidgetController {
@@ -109,20 +108,10 @@ class _ProxyScreenProxiesNodeWidget
                       },
                     ),
                     SizedBox(width: 5),
-                    Text(
-                      node.name,
-                      style: TextStyle(
-                        fontFamily: Platform.isWindows ? 'Emoji' : null,
-                      ),
-                    ),
+                    EmojiText(node.name),
                   ],
                 )
-              : Text(
-                  node.name,
-                  style: TextStyle(
-                    fontFamily: Platform.isWindows ? 'Emoji' : null,
-                  ),
-                ),
+              : EmojiText(node.name),
           subtitle: !_nodesTesting.contains(node.name)
               ? (node.delay == null
                     ? Text(node.type)
@@ -173,13 +162,11 @@ class _ProxyScreenProxiesNodeWidget
               children: [
                 SizedBox(
                   width: windowSize.width * 0.4 - iconSize,
-                  child: Text(
+                  child: EmojiText(
                     node.now,
+                    maxLines: 3,
                     textAlign: TextAlign.right,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: Platform.isWindows ? 'Emoji' : null,
-                    ),
                   ),
                 ),
                 Icon(Icons.keyboard_arrow_right, size: iconSize),
@@ -274,20 +261,10 @@ class _ProxyScreenProxiesNodeWidget
                       },
                     ),
                     SizedBox(width: 5),
-                    Text(
-                      node.name,
-                      style: TextStyle(
-                        fontFamily: Platform.isWindows ? 'Emoji' : null,
-                      ),
-                    ),
+                    EmojiText(node.name),
                   ],
                 )
-              : Text(
-                  "${i + 1} ${node.name}",
-                  style: TextStyle(
-                    fontFamily: Platform.isWindows ? 'Emoji' : null,
-                  ),
-                ),
+              : EmojiText("${i + 1} ${node.name}"),
           subtitle: subtitle.isEmpty
               ? Text(node.type)
               : Row(

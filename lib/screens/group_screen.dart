@@ -22,7 +22,8 @@ class GroupScreen extends LasyRenderingStatefulWidget {
   )
   getOptions;
   final bool hasReturn;
-  final Future<bool> Function(BuildContext context)? onDone;
+  final Future<bool> Function(BuildContext context, SetStateCallback? setstate)?
+  onDone;
   final String? tipsIfNoOnDone;
   final IconData? onDoneIcon;
   final Future<void> Function(BuildContext context)? onFirstLayout;
@@ -101,10 +102,11 @@ class GroupScreenState extends LasyRenderingState<GroupScreen>
                     widget.onDone != null
                         ? InkWell(
                             onTap: () async {
-                              if (await widget.onDone!(context)) {
+                              if (await widget.onDone!(context, () {
+                                setState(() {});
+                              })) {
                                 Navigator.pop(context, true);
                               }
-                              setState(() {});
                             },
                             child: SizedBox(
                               width: 50,

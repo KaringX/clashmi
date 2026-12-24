@@ -1,7 +1,6 @@
 // ignore_for_file: unused_catch_stack
 
 import 'dart:async';
-import 'dart:io';
 
 import 'package:after_layout/after_layout.dart';
 import 'package:clashmi/app/clash/clash_http_api.dart';
@@ -10,6 +9,7 @@ import 'package:clashmi/screens/dialog_utils.dart';
 import 'package:clashmi/screens/theme_config.dart';
 import 'package:clashmi/screens/theme_define.dart';
 import 'package:clashmi/screens/widgets/framework.dart';
+import 'package:clashmi/screens/widgets/text.dart';
 import 'package:clashmi/screens/widgets/text_field.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -247,11 +247,10 @@ class _ProxyGroupScreenScreenState
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          EmojiText(
                             current.name,
                             style: TextStyle(
                               fontSize: ThemeConfig.kFontSizeGroupItem,
-                              fontFamily: Platform.isWindows ? 'Emoji' : null,
                             ),
                           ),
                           Row(

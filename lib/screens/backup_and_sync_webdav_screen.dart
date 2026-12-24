@@ -501,7 +501,7 @@ class _BackupAndSyncWebdavScreenState
         builder: (context) => GroupScreen(
           title: tcontext.meta.webdav,
           getOptions: getOptions,
-          onDone: (BuildContext context) async {
+          onDone: (BuildContext context, SetStateCallback? setstate) async {
             if (!mounted) {
               return false;
             }

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:clashmi/app/clash/clash_http_api.dart';
 import 'package:clashmi/app/local_services/vpn_service.dart';
 import 'package:clashmi/app/modules/diversion_template_manager.dart';
@@ -12,6 +10,7 @@ import 'package:clashmi/screens/proxygroup_select_screen.dart';
 import 'package:clashmi/screens/theme_config.dart';
 import 'package:clashmi/screens/theme_define.dart';
 import 'package:clashmi/screens/widgets/framework.dart';
+import 'package:clashmi/screens/widgets/text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tuple/tuple.dart';
 
@@ -163,12 +162,11 @@ class _ProxyGroupsScreenState extends LasyRenderingState<ProxyGroupsScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          EmojiText(
                             current.name,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: ThemeConfig.kFontSizeGroupItem,
-                              fontFamily: Platform.isWindows ? 'Emoji' : null,
                             ),
                           ),
                           Text(

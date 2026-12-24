@@ -91,6 +91,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.13.1"
+  board_datetime_picker:
+    dependency: "direct main"
+    description:
+      name: board_datetime_picker
+      sha256: "8295058d7f09ee70adac3e6af1095ec5a320cd8655c491ff56fc3286b948c456"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "3.0.0"
   board_service:
     dependency: "direct main"
     description:
@@ -674,6 +682,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_typeahead:
+    dependency: "direct main"
+    description:
+      name: flutter_typeahead
+      sha256: "7b3f84e0bff51c544f4d1382c00413c36c1714328a6a89600865e497437d29d2"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "6.0.0"
   flutter_web_plugins:
     dependency: transitive
     description: flutter

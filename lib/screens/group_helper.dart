@@ -1972,7 +1972,7 @@ class GroupHelper {
         builder: (context) => GroupScreen(
           title: tcontext.meta.settingCore,
           getOptions: getOptions,
-          onDone: (context) async {
+          onDone: (context, SetStateCallback? setstate) async {
             final profile = ProfileManager.getCurrent();
             final currentPatch = ProfilePatchManager.getCurrent();
             final appendProxyGroup = profile?.appendApplePushRules == true

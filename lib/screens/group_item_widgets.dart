@@ -1,10 +1,12 @@
 // ignore_for_file: constant_identifier_names
 
+import 'package:board_datetime_picker/board_datetime_picker.dart';
 import 'package:clashmi/i18n/strings.g.dart';
 import 'package:clashmi/screens/dialog_utils.dart';
 import 'package:clashmi/screens/group_item_options.dart';
 import 'package:clashmi/screens/theme_define.dart';
 import 'package:clashmi/screens/widgets/sheet.dart';
+import 'package:clashmi/screens/widgets/text.dart';
 import 'package:clashmi/screens/widgets/text_field.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -39,7 +41,7 @@ class GroupItemText extends StatelessWidget {
             flex: ((1 - options.textWidthPercent) * 10).toInt(),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: Text(
+              child: EmojiText(
                 options.name,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
@@ -50,7 +52,7 @@ class GroupItemText extends StatelessWidget {
             flex: ((options.textWidthPercent) * 10).toInt(),
             child: Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: Text(
+              child: EmojiText(
                 options.text ?? "",
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
@@ -93,7 +95,7 @@ class GroupItemTextField extends StatelessWidget {
           flex: ((1 - options.textWidthPercent) * 10).toInt(),
           child: Align(
             alignment: AlignmentDirectional.centerStart,
-            child: Text(
+            child: EmojiText(
               options.name,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
@@ -127,6 +129,7 @@ class GroupItemTextField extends StatelessWidget {
               enabled: options.enabled,
               onSubmitted: options.onSubmitted,
               title: options.name,
+              autocompleteCandidates: options.autocompleteCandidates,
             ),
           ),
         ),
@@ -170,7 +173,7 @@ class GroupItemSwitch extends StatelessWidget {
         Expanded(
           child: Align(
             alignment: AlignmentDirectional.centerStart,
-            child: Text(
+            child: EmojiText(
               options.name,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
@@ -183,7 +186,73 @@ class GroupItemSwitch extends StatelessWidget {
             value: options.switchValue ?? false,
             activeThumbColor: Colors.white,
             activeTrackColor: ThemeDefine.kColorGreenBright,
-            onChanged: options.onSwitch,
+            onChanged: options.onSwitch == null
+                ? null
+                : (value) {
+                    options.onSwitch!(value);
+                  },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class GroupItemRemove extends StatelessWidget {
+  const GroupItemRemove({super.key, required this.options});
+
+  final GroupItemRemoveOptions options;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        if ((options.tips != null) && options.tips!.isNotEmpty) ...[
+          InkWell(
+            onTap: () {
+              DialogUtils.showAlertDialog(context, options.tips!);
+            },
+            child: Tooltip(
+              message: options.tips,
+              child: const Icon(Icons.info_outlined, size: 26),
+            ),
+          ),
+          const SizedBox(width: 5),
+        ],
+        if (options.reddot == true) ...[
+          Container(
+            width: 8,
+            height: 8,
+            decoration: const BoxDecoration(
+              color: Colors.red,
+              shape: BoxShape.circle,
+            ),
+          ),
+        ],
+        Expanded(
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: EmojiText(
+              options.name,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ),
+        SizedBox(
+          width: 60,
+          child: IconButton(
+            icon: const Icon(
+              Icons.remove_circle_outlined,
+              size: 26,
+              color: Colors.red,
+            ),
+            onPressed: options.onRemove == null
+                ? null
+                : () async {
+                    await options.onRemove!();
+                  },
           ),
         ),
       ],
@@ -234,7 +303,7 @@ class GroupItemPush extends StatelessWidget {
             flex: ((1 - options.textWidthPercent) * 10).toInt(),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: Text(
+              child: EmojiText(
                 options.name,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
@@ -245,7 +314,7 @@ class GroupItemPush extends StatelessWidget {
             flex: (options.textWidthPercent * 10).toInt(),
             child: Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: Text(
+              child: EmojiText(
                 options.text ?? "",
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
@@ -280,6 +349,7 @@ class GroupItemTimerIntervalPicker extends StatelessWidget {
                     showHours: options.showHours,
                     showMinutes: options.showMinutes,
                     showSeconds: options.showSeconds,
+                    showMilliSeconds: options.showMilliSeconds,
                     showDisable: options.showDisable,
                   );
               if (result != null) {
@@ -317,7 +387,7 @@ class GroupItemTimerIntervalPicker extends StatelessWidget {
             flex: 8,
             child: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: Text(
+              child: EmojiText(
                 options.name,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
@@ -328,8 +398,8 @@ class GroupItemTimerIntervalPicker extends StatelessWidget {
             flex: 2,
             child: Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: Text(
-                _duratingToString(options.duration, tcontext.meta.disable),
+              child: EmojiText(
+                _duratingToString(options, tcontext.meta.disable),
                 style: TextStyle(decoration: TextDecoration.underline),
               ),
             ),
@@ -340,23 +410,220 @@ class GroupItemTimerIntervalPicker extends StatelessWidget {
     );
   }
 
-  String _duratingToString(Duration? duration, String disable) {
+  String _duratingToString(
+    GroupItemTimerIntervalPickerOptions options,
+    String disable,
+  ) {
     String ret = "";
-    if (duration != null) {
-      if (duration.inDays > 0) {
-        ret = "${duration.inDays} d";
-      } else if (duration.inHours > 0) {
-        ret = "${duration.inHours} h";
-      } else if (duration.inMinutes > 0) {
-        ret = "${duration.inMinutes} m";
-      } else if (duration.inSeconds > 0) {
-        ret = "${duration.inSeconds} s";
+    if (options.duration != null) {
+      if (options.duration!.inDays > 0) {
+        ret = "${options.duration!.inDays} d";
+      } else if (options.duration!.inHours > 0) {
+        ret = "${options.duration!.inHours} h";
+      } else if (options.duration!.inMinutes > 0) {
+        ret = "${options.duration!.inMinutes} m";
+      } else if (options.duration!.inSeconds > 0) {
+        ret = "${options.duration!.inSeconds} s";
+      } else if (options.duration!.inMilliseconds > 0) {
+        ret = "${options.duration!.inMilliseconds} ms";
+      } else if (options.duration!.inMilliseconds == 0) {
+        if (options.showDays) {
+          ret = "0 d";
+        } else if (options.showHours) {
+          ret = "0 h";
+        } else if (options.showMinutes) {
+          ret = "0 m";
+        } else if (options.showSeconds) {
+          ret = "0 s";
+        } else if (options.showMilliSeconds) {
+          ret = "0 ms";
+        }
       }
     } else {
       ret = disable;
     }
 
     return ret;
+  }
+}
+
+// ignore: must_be_immutable
+class GroupItemDateTimeDurationPicker extends StatelessWidget {
+  GroupItemDateTimeDurationPicker({super.key, required this.options}) {
+    final nstart = options.start;
+    var nend = options.end;
+    if (nstart != null && nend != null) {
+      if (nend.isBefore(nstart)) {
+        nend = nstart;
+      }
+    }
+
+    start = ValueNotifier(nstart ?? DateTime.now());
+    end = ValueNotifier(nend ?? DateTime.now());
+  }
+
+  final GroupItemDateTimePeriodPickerOptions options;
+  final BoardMultiDateTimeController controller =
+      BoardMultiDateTimeController();
+  late ValueNotifier<DateTime> start;
+  late ValueNotifier<DateTime> end;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: options.onPicker == null
+          ? null
+          : () async {
+              final result = await showBoardDateTimeMultiPicker(
+                context: context,
+                controller: controller,
+                pickerType: options.pickerType,
+                minimumDate: options.minimumDate,
+                maximumDate: options.maximumDate,
+                startDate: start.value,
+                endDate: end.value,
+                options: BoardDateTimeOptions(
+                  activeColor: Theme.of(context).colorScheme.primary,
+                  languages: BoardPickerLanguages.en(),
+                  startDayOfWeek: DateTime.sunday,
+                  pickerFormat: PickerFormat.ymd,
+                  useAmpm: false,
+                ),
+                customCloseButtonBuilder: null,
+              );
+              if (result != null) {
+                start.value = result.start;
+                end.value = result.end;
+
+                options.onPicker?.call(result.start, result.end);
+              }
+            },
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          if ((options.tips != null) && options.tips!.isNotEmpty) ...[
+            InkWell(
+              onTap: () {
+                DialogUtils.showAlertDialog(context, options.tips!);
+              },
+              child: Tooltip(
+                message: options.tips,
+                child: const Icon(Icons.info_outlined, size: 26),
+              ),
+            ),
+            const SizedBox(width: 5),
+          ],
+          if (options.reddot == true) ...[
+            Container(
+              width: 8,
+              height: 8,
+              decoration: const BoxDecoration(
+                color: Colors.red,
+                shape: BoxShape.circle,
+              ),
+            ),
+          ],
+          Expanded(
+            flex: 4,
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: EmojiText(
+                options.name,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 5,
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  ValueListenableBuilder(
+                    valueListenable: start,
+                    builder: (context, data, _) {
+                      return EmojiText(
+                        BoardDateFormat(options.pickerType.format).format(data),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 4),
+                  ValueListenableBuilder(
+                    valueListenable: end,
+                    builder: (context, data, _) {
+                      return EmojiText(
+                        '~ ${BoardDateFormat(options.pickerType.format).format(data)}',
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SizedBox(width: 5),
+        ],
+      ),
+    );
+  }
+}
+
+extension DateTimePickerTypeExtension on DateTimePickerType {
+  String get title {
+    switch (this) {
+      case DateTimePickerType.date:
+        return 'Date';
+      case DateTimePickerType.datetime:
+        return 'DateTime';
+      case DateTimePickerType.time:
+        return 'Time';
+    }
+  }
+
+  IconData get icon {
+    switch (this) {
+      case DateTimePickerType.date:
+        return Icons.date_range_rounded;
+      case DateTimePickerType.datetime:
+        return Icons.date_range_rounded;
+      case DateTimePickerType.time:
+        return Icons.schedule_rounded;
+    }
+  }
+
+  Color get color {
+    switch (this) {
+      case DateTimePickerType.date:
+        return Colors.blue;
+      case DateTimePickerType.datetime:
+        return Colors.orange;
+      case DateTimePickerType.time:
+        return Colors.pink;
+    }
+  }
+
+  String get format {
+    switch (this) {
+      case DateTimePickerType.date:
+        return 'yyyy/MM/dd';
+      case DateTimePickerType.datetime:
+        return 'yyyy/MM/dd HH:mm';
+      case DateTimePickerType.time:
+        return 'HH:mm';
+    }
+  }
+
+  String formatter({bool withSecond = false}) {
+    switch (this) {
+      case DateTimePickerType.date:
+        return 'yyyy/MM/dd';
+      case DateTimePickerType.datetime:
+        return 'yyyy/MM/dd HH:mm';
+      case DateTimePickerType.time:
+        return withSecond ? 'HH:mm:ss' : 'HH:mm';
+    }
   }
 }
 
@@ -376,7 +643,7 @@ class GroupItemStringPicker extends StatelessWidget {
         }
         widgets.add(
           ListTile(
-            title: Text(
+            title: EmojiText(
               key.item2,
               style: TextStyle(
                 color: options.selected == key.item1
@@ -396,7 +663,7 @@ class GroupItemStringPicker extends StatelessWidget {
       for (var key in options.strings!) {
         widgets.add(
           ListTile(
-            title: Text(
+            title: EmojiText(
               key ?? "",
               style: TextStyle(
                 color: options.selected == key ? ThemeDefine.kColorBlue : null,
@@ -465,7 +732,7 @@ class GroupItemStringPicker extends StatelessWidget {
             flex: ((1 - options.textWidthPercent) * 10).toInt(),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: Text(
+              child: EmojiText(
                 options.name,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
@@ -476,7 +743,7 @@ class GroupItemStringPicker extends StatelessWidget {
             flex: (options.textWidthPercent * 10).toInt(),
             child: Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: Text(
+              child: EmojiText(
                 selectedText,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,

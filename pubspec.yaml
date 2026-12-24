@@ -50,12 +50,14 @@ dependencies:
   yaml_writer: 2.1.0
   scrollview_observer: 1.27.3
   after_layout: 1.2.0
+  flutter_typeahead: 6.0.0
   flutter_install_referrer: 3.0.1
   flutter_single_instance: 2.0.0
   flutter_plugin_android_lifecycle: 2.0.35 #file_picker image_picker
   file_selector: 1.1.0
   file_picker: 13.6.3
   image_picker: 1.2.4
+  board_datetime_picker: 3.0.0
   hotkey_manager: 0.4.1
   #accessibility_tools: 2.2.2
   logger: 2.8.0

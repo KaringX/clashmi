@@ -65,11 +65,17 @@ class GroupItemCreator {
         widget = GroupItemTextField(options: option.textFormFieldOptions!);
       } else if (option.switchOptions != null) {
         widget = GroupItemSwitch(options: option.switchOptions!);
+      } else if (option.removeOptions != null) {
+        widget = GroupItemRemove(options: option.removeOptions!);
       } else if (option.pushOptions != null) {
         widget = GroupItemPush(options: option.pushOptions!);
       } else if (option.timerIntervalPickerOptions != null) {
         widget = GroupItemTimerIntervalPicker(
           options: option.timerIntervalPickerOptions!,
+        );
+      } else if (option.dateTimePeriodPickerOptions != null) {
+        widget = GroupItemDateTimeDurationPicker(
+          options: option.dateTimePeriodPickerOptions!,
         );
       } else if (option.stringPickerOptions != null) {
         widget = GroupItemStringPicker(options: option.stringPickerOptions!);
