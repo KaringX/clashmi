@@ -1147,14 +1147,17 @@ class ProfileManager {
         subscriptionEncryption.first.trim() != "true") {
       return null;
     }
-    if (passwordAES.isEmpty) {
-      return ReturnResultError(t.meta.profileEncryptedNoPassword);
-    }
     final file = File(filePath);
     if (!await file.exists()) {
       return null;
     }
     final content = await file.readAsString();
+    if (content.startsWith(kArmorHeader) && content.contains(kArmorFooter)) {
+      return null;
+    }
+    if (passwordAES.isEmpty) {
+      return ReturnResultError(t.meta.profileEncryptedNoPassword);
+    }
     final decodedContent = ProfileDecryptUtils.aesDecrypt(passwordAES, content);
     if (decodedContent == null) {
       return ReturnResultError(t.meta.profileDecryptFailed);
