@@ -42,6 +42,7 @@ class TranslationsRu with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$LaunchFailedScreen$ru LaunchFailedScreen = _Translations$LaunchFailedScreen$ru._(_root);
 	@override late final _Translations$PerAppAndroidScreen$ru PerAppAndroidScreen = _Translations$PerAppAndroidScreen$ru._(_root);
 	@override late final _Translations$UserAgreementScreen$ru UserAgreementScreen = _Translations$UserAgreementScreen$ru._(_root);
+	@override late final _Translations$MacosPermissionGuideScreen$ru MacosPermissionGuideScreen = _Translations$MacosPermissionGuideScreen$ru._(_root);
 	@override late final _Translations$NetCheckScreen$ru NetCheckScreen = _Translations$NetCheckScreen$ru._(_root);
 	@override late final _Translations$VersionUpdateScreen$ru VersionUpdateScreen = _Translations$VersionUpdateScreen$ru._(_root);
 	@override late final _Translations$InAppWebViewScreen$ru InAppWebViewScreen = _Translations$InAppWebViewScreen$ru._(_root);
@@ -123,6 +124,26 @@ class _Translations$UserAgreementScreen$ru implements Translations$UserAgreement
 	// Translations
 	@override String get privacyFirst => 'Ваша конфиденциальность превыше всего';
 	@override String get agreeAndContinue => 'Принять и продолжить';
+}
+
+// Path: MacosPermissionGuideScreen
+class _Translations$MacosPermissionGuideScreen$ru implements Translations$MacosPermissionGuideScreen$en {
+	_Translations$MacosPermissionGuideScreen$ru._(this._root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Разрешения macOS';
+	@override String get firstLaunchNote => 'При первом подключении macOS попросит разрешить два пункта ниже. До этого clashmiServiceSE не отображается в Системных настройках. Если чего-то не хватает, эта страница откроется снова.';
+	@override String get reconnectNote => 'Clash Mi пока не может подключиться. Выполните шаги ниже и переподключитесь.';
+	@override String get extensionTitle => 'Разрешите сетевое расширение';
+	@override String get extensionInLoginItems => 'Включите [clashmiServiceSE] в [Системные настройки]-[Основные]-[Объекты входа и расширения]-[Сетевые расширения]';
+	@override String get extensionInPrivacy => 'Откройте [Системные настройки]-[Конфиденциальность и безопасность], прокрутите до раздела [Безопасность] и нажмите [Разрешить] для Clash Mi';
+	@override String get fullDiskAccessTitle => 'Полный доступ к диску';
+	@override String get fullDiskAccessDesc => 'Включите [clashmiServiceSE] в [Системные настройки]-[Конфиденциальность и безопасность]-[Полный доступ к диску]';
+	@override String get fullDiskAccessNotListed => 'Нет в списке? Нажмите [Показать в Finder] и перетащите [com.nebula.clashmi.clashmiServiceSE.systemextension] в список.';
+	@override String get openSettings => 'Открыть Системные настройки';
+	@override String get showInFinder => 'Показать в Finder';
 }
 
 // Path: NetCheckScreen
@@ -402,8 +423,6 @@ class _Translations$meta$ru implements Translations$meta$en {
 	@override String get runtimeProfile => 'Конфигурация времени выполнения';
 	@override String get willCompleteAfterRebootInstall => 'Пожалуйста, перезагрузите устройство, чтобы завершить установку расширения системы.';
 	@override String get willCompleteAfterRebootUninstall => 'Пожалуйста, перезагрузите устройство, чтобы завершить удаление системного расширения.';
-	@override String get requestNeedsUserApproval => '1. Пожалуйста, [разрешите] Clash Mi устанавливать системные расширения в [Системные настройки]-[Конфиденциальность и безопасность]\n2. В [Системные настройки]-[Основные]-[Объекты входа и расширения]-[Сетевые расширения] включите [clashmiServiceSE]\nПосле завершения переподключитесь';
-	@override String get FullDiskAccessPermissionRequired => 'Включите разрешение clashmiServiceSE в [Системные настройки]-[Конфиденциальность и безопасность]-[Полный доступ к диску] и переподключитесь.';
 	@override String get proxy => 'Прокси';
 	@override String get homeScreen => 'Оформление главного экрана';
 	@override String get theme => 'Тема';
@@ -641,6 +660,17 @@ extension on TranslationsRu {
 			'PerAppAndroidScreen.whiteListModeTip' => 'Если включено: перенаправляются через прокси-сервер только те приложения, которые были отмечены. Если выключено: перенаправляются через прокси-сервер только те приложения, которые не были отмечены.',
 			'UserAgreementScreen.privacyFirst' => 'Ваша конфиденциальность превыше всего',
 			'UserAgreementScreen.agreeAndContinue' => 'Принять и продолжить',
+			'MacosPermissionGuideScreen.title' => 'Разрешения macOS',
+			'MacosPermissionGuideScreen.firstLaunchNote' => 'При первом подключении macOS попросит разрешить два пункта ниже. До этого clashmiServiceSE не отображается в Системных настройках. Если чего-то не хватает, эта страница откроется снова.',
+			'MacosPermissionGuideScreen.reconnectNote' => 'Clash Mi пока не может подключиться. Выполните шаги ниже и переподключитесь.',
+			'MacosPermissionGuideScreen.extensionTitle' => 'Разрешите сетевое расширение',
+			'MacosPermissionGuideScreen.extensionInLoginItems' => 'Включите [clashmiServiceSE] в [Системные настройки]-[Основные]-[Объекты входа и расширения]-[Сетевые расширения]',
+			'MacosPermissionGuideScreen.extensionInPrivacy' => 'Откройте [Системные настройки]-[Конфиденциальность и безопасность], прокрутите до раздела [Безопасность] и нажмите [Разрешить] для Clash Mi',
+			'MacosPermissionGuideScreen.fullDiskAccessTitle' => 'Полный доступ к диску',
+			'MacosPermissionGuideScreen.fullDiskAccessDesc' => 'Включите [clashmiServiceSE] в [Системные настройки]-[Конфиденциальность и безопасность]-[Полный доступ к диску]',
+			'MacosPermissionGuideScreen.fullDiskAccessNotListed' => 'Нет в списке? Нажмите [Показать в Finder] и перетащите [com.nebula.clashmi.clashmiServiceSE.systemextension] в список.',
+			'MacosPermissionGuideScreen.openSettings' => 'Открыть Системные настройки',
+			'MacosPermissionGuideScreen.showInFinder' => 'Показать в Finder',
 			'NetCheckScreen.enterDomain' => 'Введите доменное имя',
 			'NetCheckScreen.checking' => 'Проверка...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'Ошибка запроса A: ${p}',
@@ -867,8 +897,6 @@ extension on TranslationsRu {
 			'meta.runtimeProfile' => 'Конфигурация времени выполнения',
 			'meta.willCompleteAfterRebootInstall' => 'Пожалуйста, перезагрузите устройство, чтобы завершить установку расширения системы.',
 			'meta.willCompleteAfterRebootUninstall' => 'Пожалуйста, перезагрузите устройство, чтобы завершить удаление системного расширения.',
-			'meta.requestNeedsUserApproval' => '1. Пожалуйста, [разрешите] Clash Mi устанавливать системные расширения в [Системные настройки]-[Конфиденциальность и безопасность]\n2. В [Системные настройки]-[Основные]-[Объекты входа и расширения]-[Сетевые расширения] включите [clashmiServiceSE]\nПосле завершения переподключитесь',
-			'meta.FullDiskAccessPermissionRequired' => 'Включите разрешение clashmiServiceSE в [Системные настройки]-[Конфиденциальность и безопасность]-[Полный доступ к диску] и переподключитесь.',
 			'meta.proxy' => 'Прокси',
 			'meta.homeScreen' => 'Оформление главного экрана',
 			'meta.theme' => 'Тема',

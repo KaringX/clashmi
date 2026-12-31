@@ -42,6 +42,7 @@ class TranslationsFa with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$LaunchFailedScreen$fa LaunchFailedScreen = _Translations$LaunchFailedScreen$fa._(_root);
 	@override late final _Translations$PerAppAndroidScreen$fa PerAppAndroidScreen = _Translations$PerAppAndroidScreen$fa._(_root);
 	@override late final _Translations$UserAgreementScreen$fa UserAgreementScreen = _Translations$UserAgreementScreen$fa._(_root);
+	@override late final _Translations$MacosPermissionGuideScreen$fa MacosPermissionGuideScreen = _Translations$MacosPermissionGuideScreen$fa._(_root);
 	@override late final _Translations$NetCheckScreen$fa NetCheckScreen = _Translations$NetCheckScreen$fa._(_root);
 	@override late final _Translations$VersionUpdateScreen$fa VersionUpdateScreen = _Translations$VersionUpdateScreen$fa._(_root);
 	@override late final _Translations$InAppWebViewScreen$fa InAppWebViewScreen = _Translations$InAppWebViewScreen$fa._(_root);
@@ -123,6 +124,26 @@ class _Translations$UserAgreementScreen$fa implements Translations$UserAgreement
 	// Translations
 	@override String get privacyFirst => 'حریم‌خصوصی شما اولویت دارد';
 	@override String get agreeAndContinue => 'پذیرفتن و ادامه';
+}
+
+// Path: MacosPermissionGuideScreen
+class _Translations$MacosPermissionGuideScreen$fa implements Translations$MacosPermissionGuideScreen$en {
+	_Translations$MacosPermissionGuideScreen$fa._(this._root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'مجوزهای macOS';
+	@override String get firstLaunchNote => 'هنگام اولین اتصال، macOS از شما می‌خواهد دو مورد زیر را مجاز کنید. پیش از آن، clashmiServiceSE در تنظیمات سیستم دیده نمی‌شود. اگر مجوزی کم باشد، این صفحه دوباره باز می‌شود.';
+	@override String get reconnectNote => 'Clash Mi هنوز نمی‌تواند متصل شود. مراحل زیر را کامل کنید و دوباره متصل شوید.';
+	@override String get extensionTitle => 'اجازه به افزونه شبکه';
+	@override String get extensionInLoginItems => 'گزینه [clashmiServiceSE] را در [تنظیمات سیستم]-[عمومی]-[موارد ورود و افزونه‌ها]-[افزونه‌های شبکه] فعال کنید';
+	@override String get extensionInPrivacy => '[تنظیمات سیستم]-[حریم خصوصی و امنیت] را باز کنید، تا بخش [امنیت] پایین بروید و برای Clash Mi روی [اجازه دادن] کلیک کنید';
+	@override String get fullDiskAccessTitle => 'دسترسی کامل به دیسک';
+	@override String get fullDiskAccessDesc => 'گزینه [clashmiServiceSE] را در [تنظیمات سیستم]-[حریم خصوصی و امنیت]-[دسترسی کامل به دیسک] فعال کنید';
+	@override String get fullDiskAccessNotListed => 'در فهرست نیست؟ روی [نمایش در Finder] کلیک کنید و [com.nebula.clashmi.clashmiServiceSE.systemextension] را به فهرست بکشید.';
+	@override String get openSettings => 'باز کردن تنظیمات سیستم';
+	@override String get showInFinder => 'نمایش در Finder';
 }
 
 // Path: NetCheckScreen
@@ -402,8 +423,6 @@ class _Translations$meta$fa implements Translations$meta$en {
 	@override String get runtimeProfile => 'پیکربندی زمان اجرا';
 	@override String get willCompleteAfterRebootInstall => 'لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا نصب افزونه سیستم تکمیل شود';
 	@override String get willCompleteAfterRebootUninstall => 'لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا حذف نصب افزونه سیستم تکمیل شود';
-	@override String get requestNeedsUserApproval => '۱. لطفاً در [تنظیمات سیستم]-[حریم خصوصی و امنیت] به Clash Mi اجازه دهید افزونه‌های سیستمی را نصب کند\n۲. در [تنظیمات سیستم]-[عمومی]-[موارد ورود و افزونه‌ها]-[افزونه‌های شبکه] گزینه [clashmiServiceSE] را فعال کنید\nپس از اتمام، دوباره متصل شوید';
-	@override String get FullDiskAccessPermissionRequired => 'لطفاً مجوز clashmiServiceSE را در [تنظیمات سیستم]-[حریم خصوصی و امنیت]-[دسترسی کامل به دیسک] فعال کنید و دوباره متصل شوید.';
 	@override String get proxy => 'پروکسی';
 	@override String get homeScreen => 'صفحه‌ خانه';
 	@override String get theme => 'پوسته';
@@ -641,6 +660,17 @@ extension on TranslationsFa {
 			'PerAppAndroidScreen.whiteListModeTip' => 'وقتی فعال باشد: فقط برنامه‌هایی که انتخاب شده‌اند پروکسی می‌شوند؛ وقتی فعال نباشد: فقط برنامه‌هایی که انتخاب نشده‌اند پروکسی می‌شوند',
 			'UserAgreementScreen.privacyFirst' => 'حریم‌خصوصی شما اولویت دارد',
 			'UserAgreementScreen.agreeAndContinue' => 'پذیرفتن و ادامه',
+			'MacosPermissionGuideScreen.title' => 'مجوزهای macOS',
+			'MacosPermissionGuideScreen.firstLaunchNote' => 'هنگام اولین اتصال، macOS از شما می‌خواهد دو مورد زیر را مجاز کنید. پیش از آن، clashmiServiceSE در تنظیمات سیستم دیده نمی‌شود. اگر مجوزی کم باشد، این صفحه دوباره باز می‌شود.',
+			'MacosPermissionGuideScreen.reconnectNote' => 'Clash Mi هنوز نمی‌تواند متصل شود. مراحل زیر را کامل کنید و دوباره متصل شوید.',
+			'MacosPermissionGuideScreen.extensionTitle' => 'اجازه به افزونه شبکه',
+			'MacosPermissionGuideScreen.extensionInLoginItems' => 'گزینه [clashmiServiceSE] را در [تنظیمات سیستم]-[عمومی]-[موارد ورود و افزونه‌ها]-[افزونه‌های شبکه] فعال کنید',
+			'MacosPermissionGuideScreen.extensionInPrivacy' => '[تنظیمات سیستم]-[حریم خصوصی و امنیت] را باز کنید، تا بخش [امنیت] پایین بروید و برای Clash Mi روی [اجازه دادن] کلیک کنید',
+			'MacosPermissionGuideScreen.fullDiskAccessTitle' => 'دسترسی کامل به دیسک',
+			'MacosPermissionGuideScreen.fullDiskAccessDesc' => 'گزینه [clashmiServiceSE] را در [تنظیمات سیستم]-[حریم خصوصی و امنیت]-[دسترسی کامل به دیسک] فعال کنید',
+			'MacosPermissionGuideScreen.fullDiskAccessNotListed' => 'در فهرست نیست؟ روی [نمایش در Finder] کلیک کنید و [com.nebula.clashmi.clashmiServiceSE.systemextension] را به فهرست بکشید.',
+			'MacosPermissionGuideScreen.openSettings' => 'باز کردن تنظیمات سیستم',
+			'MacosPermissionGuideScreen.showInFinder' => 'نمایش در Finder',
 			'NetCheckScreen.enterDomain' => 'لطفاً نام دامنه را وارد کنید',
 			'NetCheckScreen.checking' => 'در حال بررسی...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'خطا در پرس‌وجوی A: ${p}',
@@ -867,8 +897,6 @@ extension on TranslationsFa {
 			'meta.runtimeProfile' => 'پیکربندی زمان اجرا',
 			'meta.willCompleteAfterRebootInstall' => 'لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا نصب افزونه سیستم تکمیل شود',
 			'meta.willCompleteAfterRebootUninstall' => 'لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا حذف نصب افزونه سیستم تکمیل شود',
-			'meta.requestNeedsUserApproval' => '۱. لطفاً در [تنظیمات سیستم]-[حریم خصوصی و امنیت] به Clash Mi اجازه دهید افزونه‌های سیستمی را نصب کند\n۲. در [تنظیمات سیستم]-[عمومی]-[موارد ورود و افزونه‌ها]-[افزونه‌های شبکه] گزینه [clashmiServiceSE] را فعال کنید\nپس از اتمام، دوباره متصل شوید',
-			'meta.FullDiskAccessPermissionRequired' => 'لطفاً مجوز clashmiServiceSE را در [تنظیمات سیستم]-[حریم خصوصی و امنیت]-[دسترسی کامل به دیسک] فعال کنید و دوباره متصل شوید.',
 			'meta.proxy' => 'پروکسی',
 			'meta.homeScreen' => 'صفحه‌ خانه',
 			'meta.theme' => 'پوسته',

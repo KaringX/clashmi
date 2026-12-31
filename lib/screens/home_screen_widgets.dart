@@ -29,6 +29,7 @@ import 'package:clashmi/screens/about_screen.dart';
 import 'package:clashmi/screens/dialog_utils.dart';
 import 'package:clashmi/screens/file_view_screen.dart';
 import 'package:clashmi/screens/group_helper.dart';
+import 'package:clashmi/screens/macos_permission_guide_screen.dart';
 import 'package:clashmi/screens/net_check_screen.dart';
 import 'package:clashmi/screens/profiles_board_screen.dart';
 import 'package:clashmi/screens/proxy_board_screen.dart';
@@ -785,12 +786,22 @@ class _HomeScreenWidgetPart1 extends State<HomeScreenWidgetPart1> {
     }
     setState(() {});
     if (err != null) {
+      if (err.message == "requestNeedsUserApproval") {
+        await MacosPermissionGuideScreen.show(
+          context,
+          MacosPermissionGuideReason.extensionApproval,
+        );
+        return false;
+      }
+      if (err.message.contains("FullDiskAccessPermissionRequired")) {
+        await MacosPermissionGuideScreen.show(
+          context,
+          MacosPermissionGuideReason.fullDiskAccess,
+        );
+        return false;
+      }
       if (err.message == "willCompleteAfterRebootInstall") {
         err.message = t.meta.willCompleteAfterRebootInstall;
-      } else if (err.message == "requestNeedsUserApproval") {
-        err.message = t.meta.requestNeedsUserApproval;
-      } else if (err.message.contains("FullDiskAccessPermissionRequired")) {
-        err.message = t.meta.FullDiskAccessPermissionRequired;
       } else if (err.message.contains(
         "configure tun interface: Access is denied",
       )) {

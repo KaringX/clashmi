@@ -23,6 +23,19 @@
         "privacyFirst": "您的隐私很重要",
         "agreeAndContinue": "接受并继续"
     },
+    "MacosPermissionGuideScreen": {
+        "title": "macOS 权限设置",
+        "firstLaunchNote": "首次连接时,macOS 会要求你允许下面两项权限。在此之前,系统设置里还看不到 clashmiServiceSE。如果还缺权限,本页会再次打开。",
+        "reconnectNote": "Clash Mi 暂时无法连接,请完成以下步骤后重新连接。",
+        "extensionTitle": "允许网络扩展",
+        "extensionInLoginItems": "在[系统设置]-[通用]-[登录项与扩展]-[网络扩展]里开启[clashmiServiceSE]",
+        "extensionInPrivacy": "打开[系统设置]-[隐私与安全性],向下滚动到[安全性],点击 Clash Mi 对应的[允许]",
+        "fullDiskAccessTitle": "完全磁盘访问权限",
+        "fullDiskAccessDesc": "在[系统设置]-[隐私与安全性]-[完全磁盘访问权限]里开启[clashmiServiceSE]",
+        "fullDiskAccessNotListed": "列表里没有？点击[在访达中显示],把[com.nebula.clashmi.clashmiServiceSE.systemextension]拖进列表。",
+        "openSettings": "打开系统设置",
+        "showInFinder": "在访达中显示"
+    },
     "NetCheckScreen": {
         "enterDomain": "请输入域名",
         "checking": "检测中...",
@@ -262,8 +275,6 @@
         "runtimeProfile": "运行时配置",
         "willCompleteAfterRebootInstall": "请重启设备,以便完成系统扩展安装",
         "willCompleteAfterRebootUninstall": "请重启设备,以便完成系统扩展卸载",
-        "requestNeedsUserApproval": "1. 请在[系统设置]-[隐私与安全性]里[允许] Clash Mi安装系统扩展\n2. 在[系统设置]-[通用]-[登录项与扩展]-[网络扩展]启用[clashmiServiceSE]\n完成后重新连接",
-        "FullDiskAccessPermissionRequired": "请在[系统设置]-[隐私与安全性]-[完全磁盘访问权限]里开启clashmiServiceSE权限后,重新连接",
         "proxy": "代理",
         "homeScreen": "主屏",
         "theme": "主题",

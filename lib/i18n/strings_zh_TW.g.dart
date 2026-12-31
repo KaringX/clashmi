@@ -42,6 +42,7 @@ class TranslationsZhTw with BaseTranslations<AppLocale, Translations> implements
 	@override late final Translations$LaunchFailedScreen$zh_TW LaunchFailedScreen = Translations$LaunchFailedScreen$zh_TW.internal(_root);
 	@override late final Translations$PerAppAndroidScreen$zh_TW PerAppAndroidScreen = Translations$PerAppAndroidScreen$zh_TW.internal(_root);
 	@override late final Translations$UserAgreementScreen$zh_TW UserAgreementScreen = Translations$UserAgreementScreen$zh_TW.internal(_root);
+	@override late final Translations$MacosPermissionGuideScreen$zh_TW MacosPermissionGuideScreen = Translations$MacosPermissionGuideScreen$zh_TW.internal(_root);
 	@override late final Translations$NetCheckScreen$zh_TW NetCheckScreen = Translations$NetCheckScreen$zh_TW.internal(_root);
 	@override late final Translations$VersionUpdateScreen$zh_TW VersionUpdateScreen = Translations$VersionUpdateScreen$zh_TW.internal(_root);
 	@override late final Translations$InAppWebViewScreen$zh_TW InAppWebViewScreen = Translations$InAppWebViewScreen$zh_TW.internal(_root);
@@ -123,6 +124,26 @@ class Translations$UserAgreementScreen$zh_TW implements Translations$UserAgreeme
 	// Translations
 	@override String get privacyFirst => '您的隱私很重要';
 	@override String get agreeAndContinue => '接受並繼續';
+}
+
+// Path: MacosPermissionGuideScreen
+class Translations$MacosPermissionGuideScreen$zh_TW implements Translations$MacosPermissionGuideScreen$en {
+	Translations$MacosPermissionGuideScreen$zh_TW.internal(this._root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'macOS 權限設定';
+	@override String get firstLaunchNote => '首次連線時，macOS 會要求你允許以下兩項權限。在此之前，系統設定裡還看不到 clashmiServiceSE。如果仍缺少權限，本頁會再次開啟。';
+	@override String get reconnectNote => 'Clash Mi 暫時無法連線，請完成以下步驟後重新連線。';
+	@override String get extensionTitle => '允許網路延伸功能';
+	@override String get extensionInLoginItems => '在[系統設定]-[一般]-[登入項目與延伸功能]-[網路延伸功能]裡開啟[clashmiServiceSE]';
+	@override String get extensionInPrivacy => '打開[系統設定]-[隱私權與安全性]，向下捲動到[安全性]，點按 Clash Mi 對應的[允許]';
+	@override String get fullDiskAccessTitle => '完全取用磁碟';
+	@override String get fullDiskAccessDesc => '在[系統設定]-[隱私權與安全性]-[完全取用磁碟]裡開啟[clashmiServiceSE]';
+	@override String get fullDiskAccessNotListed => '列表裡沒有？點按[在 Finder 中顯示]，把[com.nebula.clashmi.clashmiServiceSE.systemextension]拖進列表。';
+	@override String get openSettings => '打開系統設定';
+	@override String get showInFinder => '在 Finder 中顯示';
 }
 
 // Path: NetCheckScreen
@@ -402,8 +423,6 @@ class Translations$meta$zh_TW implements Translations$meta$en {
 	@override String get runtimeProfile => '執行階段設定';
 	@override String get willCompleteAfterRebootInstall => '請重新啟動裝置，以便完成系統延伸功能安裝';
 	@override String get willCompleteAfterRebootUninstall => '請重新啟動裝置，以便完成系統延伸功能解除安裝';
-	@override String get requestNeedsUserApproval => '1. 請在[系統設定]-[隱私權與安全性]裡[允許] Clash Mi 安裝系統延伸功能\n2. 在[系統設定]-[一般]-[登入項目與延伸功能]-[網路延伸功能]啟用[clashmiServiceSE]\n完成後重新連線';
-	@override String get FullDiskAccessPermissionRequired => '請在[系統設定]-[隱私權與安全性]-[完全取用磁碟]裡開啟 clashmiServiceSE 權限後，重新連線';
 	@override String get proxy => '代理';
 	@override String get homeScreen => '主螢幕';
 	@override String get theme => '主題';
@@ -641,6 +660,17 @@ extension on TranslationsZhTw {
 			'PerAppAndroidScreen.whiteListModeTip' => '啟用後:僅代理已勾選的App;未啟用:僅代理未勾選的App',
 			'UserAgreementScreen.privacyFirst' => '您的隱私很重要',
 			'UserAgreementScreen.agreeAndContinue' => '接受並繼續',
+			'MacosPermissionGuideScreen.title' => 'macOS 權限設定',
+			'MacosPermissionGuideScreen.firstLaunchNote' => '首次連線時，macOS 會要求你允許以下兩項權限。在此之前，系統設定裡還看不到 clashmiServiceSE。如果仍缺少權限，本頁會再次開啟。',
+			'MacosPermissionGuideScreen.reconnectNote' => 'Clash Mi 暫時無法連線，請完成以下步驟後重新連線。',
+			'MacosPermissionGuideScreen.extensionTitle' => '允許網路延伸功能',
+			'MacosPermissionGuideScreen.extensionInLoginItems' => '在[系統設定]-[一般]-[登入項目與延伸功能]-[網路延伸功能]裡開啟[clashmiServiceSE]',
+			'MacosPermissionGuideScreen.extensionInPrivacy' => '打開[系統設定]-[隱私權與安全性]，向下捲動到[安全性]，點按 Clash Mi 對應的[允許]',
+			'MacosPermissionGuideScreen.fullDiskAccessTitle' => '完全取用磁碟',
+			'MacosPermissionGuideScreen.fullDiskAccessDesc' => '在[系統設定]-[隱私權與安全性]-[完全取用磁碟]裡開啟[clashmiServiceSE]',
+			'MacosPermissionGuideScreen.fullDiskAccessNotListed' => '列表裡沒有？點按[在 Finder 中顯示]，把[com.nebula.clashmi.clashmiServiceSE.systemextension]拖進列表。',
+			'MacosPermissionGuideScreen.openSettings' => '打開系統設定',
+			'MacosPermissionGuideScreen.showInFinder' => '在 Finder 中顯示',
 			'NetCheckScreen.enterDomain' => '請輸入網域名稱',
 			'NetCheckScreen.checking' => '檢測中...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'A 查詢失敗: ${p}',
@@ -867,8 +897,6 @@ extension on TranslationsZhTw {
 			'meta.runtimeProfile' => '執行階段設定',
 			'meta.willCompleteAfterRebootInstall' => '請重新啟動裝置，以便完成系統延伸功能安裝',
 			'meta.willCompleteAfterRebootUninstall' => '請重新啟動裝置，以便完成系統延伸功能解除安裝',
-			'meta.requestNeedsUserApproval' => '1. 請在[系統設定]-[隱私權與安全性]裡[允許] Clash Mi 安裝系統延伸功能\n2. 在[系統設定]-[一般]-[登入項目與延伸功能]-[網路延伸功能]啟用[clashmiServiceSE]\n完成後重新連線',
-			'meta.FullDiskAccessPermissionRequired' => '請在[系統設定]-[隱私權與安全性]-[完全取用磁碟]裡開啟 clashmiServiceSE 權限後，重新連線',
 			'meta.proxy' => '代理',
 			'meta.homeScreen' => '主螢幕',
 			'meta.theme' => '主題',

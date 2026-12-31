@@ -23,6 +23,19 @@
         "privacyFirst": "Su Privacidad es lo Primero",
         "agreeAndContinue": "Aceptar y Continuar"
     },
+    "MacosPermissionGuideScreen": {
+        "title": "Permisos de macOS",
+        "firstLaunchNote": "La primera vez que se conecte, macOS le pedirá que permita los dos elementos siguientes. Hasta entonces, clashmiServiceSE no aparece en Ajustes del Sistema. Esta página se abrirá de nuevo si falta algún permiso.",
+        "reconnectNote": "Clash Mi aún no puede conectarse. Complete los pasos siguientes y vuelva a conectar.",
+        "extensionTitle": "Permitir la extensión de red",
+        "extensionInLoginItems": "Active [clashmiServiceSE] en [Ajustes del Sistema]-[General]-[Ítems de inicio y extensiones]-[Extensiones de red]",
+        "extensionInPrivacy": "Abra [Ajustes del Sistema]-[Privacidad y Seguridad], baje hasta [Seguridad] y haga clic en [Permitir] para Clash Mi",
+        "fullDiskAccessTitle": "Acceso total al disco",
+        "fullDiskAccessDesc": "Active [clashmiServiceSE] en [Ajustes del Sistema]-[Privacidad y Seguridad]-[Acceso Total al Disco]",
+        "fullDiskAccessNotListed": "¿No está en la lista? Haga clic en [Mostrar en el Finder] y arrastre [com.nebula.clashmi.clashmiServiceSE.systemextension] a la lista.",
+        "openSettings": "Abrir Ajustes del Sistema",
+        "showInFinder": "Mostrar en el Finder"
+    },
     "VersionUpdateScreen": {
         "versionReady": "La nueva versión [$p] está lista",
         "update": "Reiniciar para Actualizar",
@@ -262,8 +275,6 @@
         "runtimeProfile": "Perfil de Tiempo de Ejecución",
         "willCompleteAfterRebootInstall": "Por favor, reinicie su dispositivo para completar la instalación de la extensión del sistema",
         "willCompleteAfterRebootUninstall": "Por favor, reinicie su dispositivo para completar la desinstalación de la extensión del sistema",
-        "requestNeedsUserApproval": "1. Por favor [Permitir] que Clash Mi instale extensiones del sistema en [Ajustes del Sistema]-[Privacidad y Seguridad]\n2. En [Ajustes del Sistema]-[General]-[Ítems de inicio y extensiones]-[Extensión de Red] habilite [clashmiServiceSE]\nReconecte después de completar",
-        "FullDiskAccessPermissionRequired": "Por favor, habilite el permiso clashmiServiceSE en [Ajustes del Sistema]-[Privacidad y Seguridad]-[Acceso Total al Disco] y vuelva a conectar.",
         "proxy": "Proxy",
         "homeScreen": "Pantalla de inicio",
         "theme": "Tema",

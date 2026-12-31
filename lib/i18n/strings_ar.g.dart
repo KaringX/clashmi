@@ -42,6 +42,7 @@ class TranslationsAr with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$LaunchFailedScreen$ar LaunchFailedScreen = _Translations$LaunchFailedScreen$ar._(_root);
 	@override late final _Translations$PerAppAndroidScreen$ar PerAppAndroidScreen = _Translations$PerAppAndroidScreen$ar._(_root);
 	@override late final _Translations$UserAgreementScreen$ar UserAgreementScreen = _Translations$UserAgreementScreen$ar._(_root);
+	@override late final _Translations$MacosPermissionGuideScreen$ar MacosPermissionGuideScreen = _Translations$MacosPermissionGuideScreen$ar._(_root);
 	@override late final _Translations$NetCheckScreen$ar NetCheckScreen = _Translations$NetCheckScreen$ar._(_root);
 	@override late final _Translations$VersionUpdateScreen$ar VersionUpdateScreen = _Translations$VersionUpdateScreen$ar._(_root);
 	@override late final _Translations$InAppWebViewScreen$ar InAppWebViewScreen = _Translations$InAppWebViewScreen$ar._(_root);
@@ -123,6 +124,26 @@ class _Translations$UserAgreementScreen$ar implements Translations$UserAgreement
 	// Translations
 	@override String get privacyFirst => 'خصوصيتك تأتي أولا';
 	@override String get agreeAndContinue => 'قبول ومتابعة';
+}
+
+// Path: MacosPermissionGuideScreen
+class _Translations$MacosPermissionGuideScreen$ar implements Translations$MacosPermissionGuideScreen$en {
+	_Translations$MacosPermissionGuideScreen$ar._(this._root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'أذونات macOS';
+	@override String get firstLaunchNote => 'عند الاتصال لأول مرة، سيطلب macOS السماح بالعنصرين أدناه. قبل ذلك لا يظهر clashmiServiceSE في إعدادات النظام. ستُفتح هذه الصفحة مرة أخرى إذا كان هناك إذن ناقص.';
+	@override String get reconnectNote => 'لا يمكن لـ Clash Mi الاتصال بعد. أكمل الخطوات أدناه ثم أعد الاتصال.';
+	@override String get extensionTitle => 'السماح بملحق الشبكة';
+	@override String get extensionInLoginItems => 'فعّل [clashmiServiceSE] في [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[ملحقات الشبكة]';
+	@override String get extensionInPrivacy => 'افتح [إعدادات النظام]-[الخصوصية والأمان]، ثم مرّر إلى [الأمان] وانقر على [السماح] لـ Clash Mi';
+	@override String get fullDiskAccessTitle => 'الوصول الكامل للقرص';
+	@override String get fullDiskAccessDesc => 'فعّل [clashmiServiceSE] في [إعدادات النظام]-[الخصوصية والأمان]-[الوصول الكامل للقرص]';
+	@override String get fullDiskAccessNotListed => 'غير موجود في القائمة؟ انقر على [إظهار في Finder] واسحب [com.nebula.clashmi.clashmiServiceSE.systemextension] إلى القائمة.';
+	@override String get openSettings => 'فتح إعدادات النظام';
+	@override String get showInFinder => 'إظهار في Finder';
 }
 
 // Path: NetCheckScreen
@@ -402,8 +423,6 @@ class _Translations$meta$ar implements Translations$meta$en {
 	@override String get runtimeProfile => 'ملف تعريف وقت التشغيل';
 	@override String get willCompleteAfterRebootInstall => 'يرجى إعادة تشغيل جهازك لإكمال تثبيت ملحق النظام';
 	@override String get willCompleteAfterRebootUninstall => 'يرجى إعادة تشغيل جهازك لإكمال إلغاء تثبيت ملحق النظام';
-	@override String get requestNeedsUserApproval => '1. يُرجى [السماح] لـ Clash Mi بتثبيت ملحقات النظام في [إعدادات النظام]-[الخصوصية والأمان]\n2. في [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[ملحقات الشبكة] فعّل [clashmiServiceSE]\nأعد الاتصال بعد الانتهاء';
-	@override String get FullDiskAccessPermissionRequired => 'يرجى تمكين إذن clashmiServiceSE في [إعدادات النظام]-[الخصوصية والأمان]-[الوصول الكامل للقرص] وإعادة الاتصال.';
 	@override String get proxy => 'وكيل';
 	@override String get homeScreen => 'الشاشة الرئيسية';
 	@override String get theme => 'سمة';
@@ -641,6 +660,17 @@ extension on TranslationsAr {
 			'PerAppAndroidScreen.whiteListModeTip' => 'عند التفعيل: تمر فقط التطبيقات المحددة عبر الوكيل؛ وعند التعطيل: تمر فقط التطبيقات غير المحددة عبر الوكيل',
 			'UserAgreementScreen.privacyFirst' => 'خصوصيتك تأتي أولا',
 			'UserAgreementScreen.agreeAndContinue' => 'قبول ومتابعة',
+			'MacosPermissionGuideScreen.title' => 'أذونات macOS',
+			'MacosPermissionGuideScreen.firstLaunchNote' => 'عند الاتصال لأول مرة، سيطلب macOS السماح بالعنصرين أدناه. قبل ذلك لا يظهر clashmiServiceSE في إعدادات النظام. ستُفتح هذه الصفحة مرة أخرى إذا كان هناك إذن ناقص.',
+			'MacosPermissionGuideScreen.reconnectNote' => 'لا يمكن لـ Clash Mi الاتصال بعد. أكمل الخطوات أدناه ثم أعد الاتصال.',
+			'MacosPermissionGuideScreen.extensionTitle' => 'السماح بملحق الشبكة',
+			'MacosPermissionGuideScreen.extensionInLoginItems' => 'فعّل [clashmiServiceSE] في [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[ملحقات الشبكة]',
+			'MacosPermissionGuideScreen.extensionInPrivacy' => 'افتح [إعدادات النظام]-[الخصوصية والأمان]، ثم مرّر إلى [الأمان] وانقر على [السماح] لـ Clash Mi',
+			'MacosPermissionGuideScreen.fullDiskAccessTitle' => 'الوصول الكامل للقرص',
+			'MacosPermissionGuideScreen.fullDiskAccessDesc' => 'فعّل [clashmiServiceSE] في [إعدادات النظام]-[الخصوصية والأمان]-[الوصول الكامل للقرص]',
+			'MacosPermissionGuideScreen.fullDiskAccessNotListed' => 'غير موجود في القائمة؟ انقر على [إظهار في Finder] واسحب [com.nebula.clashmi.clashmiServiceSE.systemextension] إلى القائمة.',
+			'MacosPermissionGuideScreen.openSettings' => 'فتح إعدادات النظام',
+			'MacosPermissionGuideScreen.showInFinder' => 'إظهار في Finder',
 			'NetCheckScreen.enterDomain' => 'أدخل اسم النطاق',
 			'NetCheckScreen.checking' => 'جارٍ الفحص...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'فشل استعلام A: ${p}',
@@ -867,8 +897,6 @@ extension on TranslationsAr {
 			'meta.runtimeProfile' => 'ملف تعريف وقت التشغيل',
 			'meta.willCompleteAfterRebootInstall' => 'يرجى إعادة تشغيل جهازك لإكمال تثبيت ملحق النظام',
 			'meta.willCompleteAfterRebootUninstall' => 'يرجى إعادة تشغيل جهازك لإكمال إلغاء تثبيت ملحق النظام',
-			'meta.requestNeedsUserApproval' => '1. يُرجى [السماح] لـ Clash Mi بتثبيت ملحقات النظام في [إعدادات النظام]-[الخصوصية والأمان]\n2. في [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[ملحقات الشبكة] فعّل [clashmiServiceSE]\nأعد الاتصال بعد الانتهاء',
-			'meta.FullDiskAccessPermissionRequired' => 'يرجى تمكين إذن clashmiServiceSE في [إعدادات النظام]-[الخصوصية والأمان]-[الوصول الكامل للقرص] وإعادة الاتصال.',
 			'meta.proxy' => 'وكيل',
 			'meta.homeScreen' => 'الشاشة الرئيسية',
 			'meta.theme' => 'سمة',

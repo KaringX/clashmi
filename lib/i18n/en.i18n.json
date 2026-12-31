@@ -23,6 +23,19 @@
         "privacyFirst": "Your Privacy Comes First",
         "agreeAndContinue": "Accept & Continue"
     },
+    "MacosPermissionGuideScreen": {
+        "title": "macOS Permissions",
+        "firstLaunchNote": "The first time you connect, macOS asks you to allow the two items below. clashmiServiceSE is not listed in System Settings before that. This page opens again if something is still missing.",
+        "reconnectNote": "Clash Mi cannot connect yet. Finish the steps below, then connect again.",
+        "extensionTitle": "Allow the network extension",
+        "extensionInLoginItems": "Turn on [clashmiServiceSE] in [System Settings]-[General]-[Login Items & Extensions]-[Network Extensions]",
+        "extensionInPrivacy": "Open [System Settings]-[Privacy & Security], scroll down to [Security] and click [Allow] for Clash Mi",
+        "fullDiskAccessTitle": "Full Disk Access",
+        "fullDiskAccessDesc": "Turn on [clashmiServiceSE] in [System Settings]-[Privacy & Security]-[Full Disk Access]",
+        "fullDiskAccessNotListed": "Not in the list? Click [Show in Finder] and drag [com.nebula.clashmi.clashmiServiceSE.systemextension] into the list.",
+        "openSettings": "Open System Settings",
+        "showInFinder": "Show in Finder"
+    },
     "VersionUpdateScreen": {
         "versionReady": "The new version[$p] is ready",
         "update": "Restart To Update",
@@ -262,8 +275,6 @@
         "runtimeProfile": "Runtime Profile",
         "willCompleteAfterRebootInstall": "Please restart your device to complete the system extension installation",
         "willCompleteAfterRebootUninstall": "Please restart your device to complete the system extension uninstallation",
-        "requestNeedsUserApproval": "1. Please [Allow] Clash Mi to install system extensions in [System Settings]-[Privacy and Security]\n2. [System Settings]-[General]-[Login Items & Extensions]-[Network Extension] enable [clashmiServiceSE]\nReconnect after completion",
-        "FullDiskAccessPermissionRequired": "Please enable clashmiServiceSE permission in [System Settings]-[Privacy and Security]-[Full Disk Access] and reconnect.",
         "proxy": "Proxy",
         "homeScreen": "Home Screen",
         "theme": "Theme",

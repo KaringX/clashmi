@@ -42,6 +42,7 @@ class TranslationsEs with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$LaunchFailedScreen$es LaunchFailedScreen = _Translations$LaunchFailedScreen$es._(_root);
 	@override late final _Translations$PerAppAndroidScreen$es PerAppAndroidScreen = _Translations$PerAppAndroidScreen$es._(_root);
 	@override late final _Translations$UserAgreementScreen$es UserAgreementScreen = _Translations$UserAgreementScreen$es._(_root);
+	@override late final _Translations$MacosPermissionGuideScreen$es MacosPermissionGuideScreen = _Translations$MacosPermissionGuideScreen$es._(_root);
 	@override late final _Translations$VersionUpdateScreen$es VersionUpdateScreen = _Translations$VersionUpdateScreen$es._(_root);
 	@override late final _Translations$NetCheckScreen$es NetCheckScreen = _Translations$NetCheckScreen$es._(_root);
 	@override late final _Translations$InAppWebViewScreen$es InAppWebViewScreen = _Translations$InAppWebViewScreen$es._(_root);
@@ -123,6 +124,26 @@ class _Translations$UserAgreementScreen$es implements Translations$UserAgreement
 	// Translations
 	@override String get privacyFirst => 'Su Privacidad es lo Primero';
 	@override String get agreeAndContinue => 'Aceptar y Continuar';
+}
+
+// Path: MacosPermissionGuideScreen
+class _Translations$MacosPermissionGuideScreen$es implements Translations$MacosPermissionGuideScreen$en {
+	_Translations$MacosPermissionGuideScreen$es._(this._root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Permisos de macOS';
+	@override String get firstLaunchNote => 'La primera vez que se conecte, macOS le pedirá que permita los dos elementos siguientes. Hasta entonces, clashmiServiceSE no aparece en Ajustes del Sistema. Esta página se abrirá de nuevo si falta algún permiso.';
+	@override String get reconnectNote => 'Clash Mi aún no puede conectarse. Complete los pasos siguientes y vuelva a conectar.';
+	@override String get extensionTitle => 'Permitir la extensión de red';
+	@override String get extensionInLoginItems => 'Active [clashmiServiceSE] en [Ajustes del Sistema]-[General]-[Ítems de inicio y extensiones]-[Extensiones de red]';
+	@override String get extensionInPrivacy => 'Abra [Ajustes del Sistema]-[Privacidad y Seguridad], baje hasta [Seguridad] y haga clic en [Permitir] para Clash Mi';
+	@override String get fullDiskAccessTitle => 'Acceso total al disco';
+	@override String get fullDiskAccessDesc => 'Active [clashmiServiceSE] en [Ajustes del Sistema]-[Privacidad y Seguridad]-[Acceso Total al Disco]';
+	@override String get fullDiskAccessNotListed => '¿No está en la lista? Haga clic en [Mostrar en el Finder] y arrastre [com.nebula.clashmi.clashmiServiceSE.systemextension] a la lista.';
+	@override String get openSettings => 'Abrir Ajustes del Sistema';
+	@override String get showInFinder => 'Mostrar en el Finder';
 }
 
 // Path: VersionUpdateScreen
@@ -402,8 +423,6 @@ class _Translations$meta$es implements Translations$meta$en {
 	@override String get runtimeProfile => 'Perfil de Tiempo de Ejecución';
 	@override String get willCompleteAfterRebootInstall => 'Por favor, reinicie su dispositivo para completar la instalación de la extensión del sistema';
 	@override String get willCompleteAfterRebootUninstall => 'Por favor, reinicie su dispositivo para completar la desinstalación de la extensión del sistema';
-	@override String get requestNeedsUserApproval => '1. Por favor [Permitir] que Clash Mi instale extensiones del sistema en [Ajustes del Sistema]-[Privacidad y Seguridad]\n2. En [Ajustes del Sistema]-[General]-[Ítems de inicio y extensiones]-[Extensión de Red] habilite [clashmiServiceSE]\nReconecte después de completar';
-	@override String get FullDiskAccessPermissionRequired => 'Por favor, habilite el permiso clashmiServiceSE en [Ajustes del Sistema]-[Privacidad y Seguridad]-[Acceso Total al Disco] y vuelva a conectar.';
 	@override String get proxy => 'Proxy';
 	@override String get homeScreen => 'Pantalla de inicio';
 	@override String get theme => 'Tema';
@@ -641,6 +660,17 @@ extension on TranslationsEs {
 			'PerAppAndroidScreen.whiteListModeTip' => 'Cuando está habilitado: solo las aplicaciones marcadas pasan por el proxy; cuando no está habilitado: solo las aplicaciones no marcadas pasan por el proxy',
 			'UserAgreementScreen.privacyFirst' => 'Su Privacidad es lo Primero',
 			'UserAgreementScreen.agreeAndContinue' => 'Aceptar y Continuar',
+			'MacosPermissionGuideScreen.title' => 'Permisos de macOS',
+			'MacosPermissionGuideScreen.firstLaunchNote' => 'La primera vez que se conecte, macOS le pedirá que permita los dos elementos siguientes. Hasta entonces, clashmiServiceSE no aparece en Ajustes del Sistema. Esta página se abrirá de nuevo si falta algún permiso.',
+			'MacosPermissionGuideScreen.reconnectNote' => 'Clash Mi aún no puede conectarse. Complete los pasos siguientes y vuelva a conectar.',
+			'MacosPermissionGuideScreen.extensionTitle' => 'Permitir la extensión de red',
+			'MacosPermissionGuideScreen.extensionInLoginItems' => 'Active [clashmiServiceSE] en [Ajustes del Sistema]-[General]-[Ítems de inicio y extensiones]-[Extensiones de red]',
+			'MacosPermissionGuideScreen.extensionInPrivacy' => 'Abra [Ajustes del Sistema]-[Privacidad y Seguridad], baje hasta [Seguridad] y haga clic en [Permitir] para Clash Mi',
+			'MacosPermissionGuideScreen.fullDiskAccessTitle' => 'Acceso total al disco',
+			'MacosPermissionGuideScreen.fullDiskAccessDesc' => 'Active [clashmiServiceSE] en [Ajustes del Sistema]-[Privacidad y Seguridad]-[Acceso Total al Disco]',
+			'MacosPermissionGuideScreen.fullDiskAccessNotListed' => '¿No está en la lista? Haga clic en [Mostrar en el Finder] y arrastre [com.nebula.clashmi.clashmiServiceSE.systemextension] a la lista.',
+			'MacosPermissionGuideScreen.openSettings' => 'Abrir Ajustes del Sistema',
+			'MacosPermissionGuideScreen.showInFinder' => 'Mostrar en el Finder',
 			'VersionUpdateScreen.versionReady' => ({required Object p}) => 'La nueva versión [${p}] está lista',
 			'VersionUpdateScreen.update' => 'Reiniciar para Actualizar',
 			'VersionUpdateScreen.cancel' => 'Ahora no',
@@ -867,8 +897,6 @@ extension on TranslationsEs {
 			'meta.runtimeProfile' => 'Perfil de Tiempo de Ejecución',
 			'meta.willCompleteAfterRebootInstall' => 'Por favor, reinicie su dispositivo para completar la instalación de la extensión del sistema',
 			'meta.willCompleteAfterRebootUninstall' => 'Por favor, reinicie su dispositivo para completar la desinstalación de la extensión del sistema',
-			'meta.requestNeedsUserApproval' => '1. Por favor [Permitir] que Clash Mi instale extensiones del sistema en [Ajustes del Sistema]-[Privacidad y Seguridad]\n2. En [Ajustes del Sistema]-[General]-[Ítems de inicio y extensiones]-[Extensión de Red] habilite [clashmiServiceSE]\nReconecte después de completar',
-			'meta.FullDiskAccessPermissionRequired' => 'Por favor, habilite el permiso clashmiServiceSE en [Ajustes del Sistema]-[Privacidad y Seguridad]-[Acceso Total al Disco] y vuelva a conectar.',
 			'meta.proxy' => 'Proxy',
 			'meta.homeScreen' => 'Pantalla de inicio',
 			'meta.theme' => 'Tema',

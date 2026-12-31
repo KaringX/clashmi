@@ -23,6 +23,19 @@
         "privacyFirst": "حریم‌خصوصی شما اولویت دارد",
         "agreeAndContinue": "پذیرفتن و ادامه"
     },
+    "MacosPermissionGuideScreen": {
+        "title": "مجوزهای macOS",
+        "firstLaunchNote": "هنگام اولین اتصال، macOS از شما می‌خواهد دو مورد زیر را مجاز کنید. پیش از آن، clashmiServiceSE در تنظیمات سیستم دیده نمی‌شود. اگر مجوزی کم باشد، این صفحه دوباره باز می‌شود.",
+        "reconnectNote": "Clash Mi هنوز نمی‌تواند متصل شود. مراحل زیر را کامل کنید و دوباره متصل شوید.",
+        "extensionTitle": "اجازه به افزونه شبکه",
+        "extensionInLoginItems": "گزینه [clashmiServiceSE] را در [تنظیمات سیستم]-[عمومی]-[موارد ورود و افزونه‌ها]-[افزونه‌های شبکه] فعال کنید",
+        "extensionInPrivacy": "[تنظیمات سیستم]-[حریم خصوصی و امنیت] را باز کنید، تا بخش [امنیت] پایین بروید و برای Clash Mi روی [اجازه دادن] کلیک کنید",
+        "fullDiskAccessTitle": "دسترسی کامل به دیسک",
+        "fullDiskAccessDesc": "گزینه [clashmiServiceSE] را در [تنظیمات سیستم]-[حریم خصوصی و امنیت]-[دسترسی کامل به دیسک] فعال کنید",
+        "fullDiskAccessNotListed": "در فهرست نیست؟ روی [نمایش در Finder] کلیک کنید و [com.nebula.clashmi.clashmiServiceSE.systemextension] را به فهرست بکشید.",
+        "openSettings": "باز کردن تنظیمات سیستم",
+        "showInFinder": "نمایش در Finder"
+    },
     "NetCheckScreen": {
         "enterDomain": "لطفاً نام دامنه را وارد کنید",
         "checking": "در حال بررسی...",
@@ -262,8 +275,6 @@
         "runtimeProfile": "پیکربندی زمان اجرا",
         "willCompleteAfterRebootInstall": "لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا نصب افزونه سیستم تکمیل شود",
         "willCompleteAfterRebootUninstall": "لطفاً دستگاه خود را مجدداً راه‌اندازی کنید تا حذف نصب افزونه سیستم تکمیل شود",
-        "requestNeedsUserApproval": "۱. لطفاً در [تنظیمات سیستم]-[حریم خصوصی و امنیت] به Clash Mi اجازه دهید افزونه‌های سیستمی را نصب کند\n۲. در [تنظیمات سیستم]-[عمومی]-[موارد ورود و افزونه‌ها]-[افزونه‌های شبکه] گزینه [clashmiServiceSE] را فعال کنید\nپس از اتمام، دوباره متصل شوید",
-        "FullDiskAccessPermissionRequired": "لطفاً مجوز clashmiServiceSE را در [تنظیمات سیستم]-[حریم خصوصی و امنیت]-[دسترسی کامل به دیسک] فعال کنید و دوباره متصل شوید.",
         "proxy": "پروکسی",
         "homeScreen": "صفحه‌ خانه",
         "theme": "پوسته",
