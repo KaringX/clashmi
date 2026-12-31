@@ -42,6 +42,7 @@ class TranslationsKo with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$LaunchFailedScreen$ko LaunchFailedScreen = _Translations$LaunchFailedScreen$ko._(_root);
 	@override late final _Translations$PerAppAndroidScreen$ko PerAppAndroidScreen = _Translations$PerAppAndroidScreen$ko._(_root);
 	@override late final _Translations$UserAgreementScreen$ko UserAgreementScreen = _Translations$UserAgreementScreen$ko._(_root);
+	@override late final _Translations$MacosPermissionGuideScreen$ko MacosPermissionGuideScreen = _Translations$MacosPermissionGuideScreen$ko._(_root);
 	@override late final _Translations$NetCheckScreen$ko NetCheckScreen = _Translations$NetCheckScreen$ko._(_root);
 	@override late final _Translations$VersionUpdateScreen$ko VersionUpdateScreen = _Translations$VersionUpdateScreen$ko._(_root);
 	@override late final _Translations$InAppWebViewScreen$ko InAppWebViewScreen = _Translations$InAppWebViewScreen$ko._(_root);
@@ -123,6 +124,26 @@ class _Translations$UserAgreementScreen$ko implements Translations$UserAgreement
 	// Translations
 	@override String get privacyFirst => '개인 정보 보호 우선';
 	@override String get agreeAndContinue => '동의 및 계속';
+}
+
+// Path: MacosPermissionGuideScreen
+class _Translations$MacosPermissionGuideScreen$ko implements Translations$MacosPermissionGuideScreen$en {
+	_Translations$MacosPermissionGuideScreen$ko._(this._root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'macOS 권한 설정';
+	@override String get firstLaunchNote => '처음 연결할 때 macOS가 아래 두 항목의 허용을 요청합니다. 그 전에는 시스템 설정에 clashmiServiceSE가 표시되지 않습니다. 권한이 부족하면 이 화면이 다시 열립니다.';
+	@override String get reconnectNote => 'Clash Mi가 아직 연결할 수 없습니다. 아래 단계를 완료한 후 다시 연결하세요.';
+	@override String get extensionTitle => '네트워크 확장 프로그램 허용';
+	@override String get extensionInLoginItems => '[시스템 설정]-[일반]-[로그인 항목 및 확장 프로그램]-[네트워크 확장 프로그램]에서 [clashmiServiceSE]를 켜세요';
+	@override String get extensionInPrivacy => '[시스템 설정]-[개인정보 보호 및 보안]을 열고 [보안]까지 스크롤한 다음 Clash Mi의 [허용]을 클릭하세요';
+	@override String get fullDiskAccessTitle => '전체 디스크 액세스';
+	@override String get fullDiskAccessDesc => '[시스템 설정]-[개인정보 보호 및 보안]-[전체 디스크 액세스]에서 [clashmiServiceSE]를 켜세요';
+	@override String get fullDiskAccessNotListed => '목록에 없나요? [Finder에서 보기]를 클릭하고 [com.nebula.clashmi.clashmiServiceSE.systemextension]을 목록으로 드래그하세요.';
+	@override String get openSettings => '시스템 설정 열기';
+	@override String get showInFinder => 'Finder에서 보기';
 }
 
 // Path: NetCheckScreen
@@ -402,8 +423,6 @@ class _Translations$meta$ko implements Translations$meta$en {
 	@override String get runtimeProfile => '런타임 프로필';
 	@override String get willCompleteAfterRebootInstall => '시스템 확장 설치를 완료하려면 장치를 재시작하세요';
 	@override String get willCompleteAfterRebootUninstall => '시스템 확장 제거를 완료하려면 장치를 재시작하세요';
-	@override String get requestNeedsUserApproval => '1. [시스템 설정]-[개인정보 보호 및 보안]에서 Clash Mi의 시스템 확장 설치를 [허용]하세요\n2. [시스템 설정]-[일반]-[로그인 항목 및 확장 프로그램]-[네트워크 확장 프로그램]에서 [clashmiServiceSE]를 활성화하세요\n완료 후 다시 연결하세요';
-	@override String get FullDiskAccessPermissionRequired => '[시스템 설정]-[개인정보 보호 및 보안]-[전체 디스크 액세스]에서 clashmiServiceSE 권한을 활성화하고 다시 연결하세요.';
 	@override String get proxy => '프록시';
 	@override String get homeScreen => '홈 화면';
 	@override String get theme => '테마';
@@ -641,6 +660,17 @@ extension on TranslationsKo {
 			'PerAppAndroidScreen.whiteListModeTip' => '활성화 시: 체크된 앱만 프록시됩니다. 비활성화 시: 체크되지 않은 앱만 프록시됩니다',
 			'UserAgreementScreen.privacyFirst' => '개인 정보 보호 우선',
 			'UserAgreementScreen.agreeAndContinue' => '동의 및 계속',
+			'MacosPermissionGuideScreen.title' => 'macOS 권한 설정',
+			'MacosPermissionGuideScreen.firstLaunchNote' => '처음 연결할 때 macOS가 아래 두 항목의 허용을 요청합니다. 그 전에는 시스템 설정에 clashmiServiceSE가 표시되지 않습니다. 권한이 부족하면 이 화면이 다시 열립니다.',
+			'MacosPermissionGuideScreen.reconnectNote' => 'Clash Mi가 아직 연결할 수 없습니다. 아래 단계를 완료한 후 다시 연결하세요.',
+			'MacosPermissionGuideScreen.extensionTitle' => '네트워크 확장 프로그램 허용',
+			'MacosPermissionGuideScreen.extensionInLoginItems' => '[시스템 설정]-[일반]-[로그인 항목 및 확장 프로그램]-[네트워크 확장 프로그램]에서 [clashmiServiceSE]를 켜세요',
+			'MacosPermissionGuideScreen.extensionInPrivacy' => '[시스템 설정]-[개인정보 보호 및 보안]을 열고 [보안]까지 스크롤한 다음 Clash Mi의 [허용]을 클릭하세요',
+			'MacosPermissionGuideScreen.fullDiskAccessTitle' => '전체 디스크 액세스',
+			'MacosPermissionGuideScreen.fullDiskAccessDesc' => '[시스템 설정]-[개인정보 보호 및 보안]-[전체 디스크 액세스]에서 [clashmiServiceSE]를 켜세요',
+			'MacosPermissionGuideScreen.fullDiskAccessNotListed' => '목록에 없나요? [Finder에서 보기]를 클릭하고 [com.nebula.clashmi.clashmiServiceSE.systemextension]을 목록으로 드래그하세요.',
+			'MacosPermissionGuideScreen.openSettings' => '시스템 설정 열기',
+			'MacosPermissionGuideScreen.showInFinder' => 'Finder에서 보기',
 			'NetCheckScreen.enterDomain' => '도메인 이름을 입력하세요',
 			'NetCheckScreen.checking' => '점검 중...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'A 쿼리 실패: ${p}',
@@ -867,8 +897,6 @@ extension on TranslationsKo {
 			'meta.runtimeProfile' => '런타임 프로필',
 			'meta.willCompleteAfterRebootInstall' => '시스템 확장 설치를 완료하려면 장치를 재시작하세요',
 			'meta.willCompleteAfterRebootUninstall' => '시스템 확장 제거를 완료하려면 장치를 재시작하세요',
-			'meta.requestNeedsUserApproval' => '1. [시스템 설정]-[개인정보 보호 및 보안]에서 Clash Mi의 시스템 확장 설치를 [허용]하세요\n2. [시스템 설정]-[일반]-[로그인 항목 및 확장 프로그램]-[네트워크 확장 프로그램]에서 [clashmiServiceSE]를 활성화하세요\n완료 후 다시 연결하세요',
-			'meta.FullDiskAccessPermissionRequired' => '[시스템 설정]-[개인정보 보호 및 보안]-[전체 디스크 액세스]에서 clashmiServiceSE 권한을 활성화하고 다시 연결하세요.',
 			'meta.proxy' => '프록시',
 			'meta.homeScreen' => '홈 화면',
 			'meta.theme' => '테마',

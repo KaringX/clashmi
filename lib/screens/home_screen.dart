@@ -21,6 +21,7 @@ import 'package:clashmi/screens/dialog_utils.dart';
 import 'package:clashmi/screens/home_screen_widgets.dart';
 import 'package:clashmi/screens/language_settings_screen.dart';
 import 'package:clashmi/screens/local_image_provider.dart';
+import 'package:clashmi/screens/macos_permission_guide_screen.dart';
 import 'package:clashmi/screens/scheme_handler.dart';
 import 'package:clashmi/screens/theme_config.dart';
 import 'package:clashmi/screens/themes.dart';
@@ -170,6 +171,12 @@ class _HomeScreenState extends LasyRenderingState<HomeScreen>
         ),
       ),
     );
+    if (Platform.isMacOS) {
+      await MacosPermissionGuideScreen.show(
+        context,
+        MacosPermissionGuideReason.firstLaunch,
+      );
+    }
     if (Platform.isAndroid) {
       String version = await FlutterVpnService.getSystemVersion();
       int? v = int.tryParse(version);

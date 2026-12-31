@@ -42,6 +42,7 @@ class TranslationsJa with BaseTranslations<AppLocale, Translations> implements T
 	@override late final _Translations$LaunchFailedScreen$ja LaunchFailedScreen = _Translations$LaunchFailedScreen$ja._(_root);
 	@override late final _Translations$PerAppAndroidScreen$ja PerAppAndroidScreen = _Translations$PerAppAndroidScreen$ja._(_root);
 	@override late final _Translations$UserAgreementScreen$ja UserAgreementScreen = _Translations$UserAgreementScreen$ja._(_root);
+	@override late final _Translations$MacosPermissionGuideScreen$ja MacosPermissionGuideScreen = _Translations$MacosPermissionGuideScreen$ja._(_root);
 	@override late final _Translations$NetCheckScreen$ja NetCheckScreen = _Translations$NetCheckScreen$ja._(_root);
 	@override late final _Translations$VersionUpdateScreen$ja VersionUpdateScreen = _Translations$VersionUpdateScreen$ja._(_root);
 	@override late final _Translations$InAppWebViewScreen$ja InAppWebViewScreen = _Translations$InAppWebViewScreen$ja._(_root);
@@ -123,6 +124,26 @@ class _Translations$UserAgreementScreen$ja implements Translations$UserAgreement
 	// Translations
 	@override String get privacyFirst => 'プライバシーを第一に';
 	@override String get agreeAndContinue => '同意して続行';
+}
+
+// Path: MacosPermissionGuideScreen
+class _Translations$MacosPermissionGuideScreen$ja implements Translations$MacosPermissionGuideScreen$en {
+	_Translations$MacosPermissionGuideScreen$ja._(this._root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'macOS の権限設定';
+	@override String get firstLaunchNote => '初回接続時に、macOS が以下の2つの許可を求めます。それまで clashmiServiceSE はシステム設定に表示されません。不足している権限がある場合は、この画面が再び表示されます。';
+	@override String get reconnectNote => 'Clash Mi はまだ接続できません。以下の手順を完了してから、再接続してください。';
+	@override String get extensionTitle => 'ネットワーク拡張機能を許可';
+	@override String get extensionInLoginItems => '[システム設定]-[一般]-[ログイン項目と拡張機能]-[ネットワーク拡張機能]で[clashmiServiceSE]をオンにしてください';
+	@override String get extensionInPrivacy => '[システム設定]-[プライバシーとセキュリティ]を開き、[セキュリティ]までスクロールして、Clash Mi の[許可]をクリックしてください';
+	@override String get fullDiskAccessTitle => 'フルディスクアクセス';
+	@override String get fullDiskAccessDesc => '[システム設定]-[プライバシーとセキュリティ]-[フルディスクアクセス]で[clashmiServiceSE]をオンにしてください';
+	@override String get fullDiskAccessNotListed => 'リストにない場合は、[Finder に表示]をクリックし、[com.nebula.clashmi.clashmiServiceSE.systemextension]をリストにドラッグしてください。';
+	@override String get openSettings => 'システム設定を開く';
+	@override String get showInFinder => 'Finder に表示';
 }
 
 // Path: NetCheckScreen
@@ -402,8 +423,6 @@ class _Translations$meta$ja implements Translations$meta$en {
 	@override String get runtimeProfile => '実行時プロファイル';
 	@override String get willCompleteAfterRebootInstall => 'システム拡張機能のインストールを完了するには、デバイスを再起動してください';
 	@override String get willCompleteAfterRebootUninstall => 'システム拡張機能のアンインストールを完了するには、デバイスを再起動してください';
-	@override String get requestNeedsUserApproval => '1. [システム設定]-[プライバシーとセキュリティ]でClash Miによるシステム拡張機能のインストールを[許可]してください\n2. [システム設定]-[一般]-[ログイン項目と拡張機能]-[ネットワーク拡張機能]で[clashmiServiceSE]を有効にしてください\n完了後に再接続してください';
-	@override String get FullDiskAccessPermissionRequired => '[システム設定]-[プライバシーとセキュリティ]-[フルディスクアクセス]でclashmiServiceSEの権限を有効にし、再接続してください。';
 	@override String get proxy => 'プロキシ';
 	@override String get homeScreen => 'ホーム画面';
 	@override String get theme => 'テーマ';
@@ -641,6 +660,17 @@ extension on TranslationsJa {
 			'PerAppAndroidScreen.whiteListModeTip' => '有効な場合：チェックされたアプリのみがプロキシされます。無効な場合：チェックされていないアプリのみがプロキシされます',
 			'UserAgreementScreen.privacyFirst' => 'プライバシーを第一に',
 			'UserAgreementScreen.agreeAndContinue' => '同意して続行',
+			'MacosPermissionGuideScreen.title' => 'macOS の権限設定',
+			'MacosPermissionGuideScreen.firstLaunchNote' => '初回接続時に、macOS が以下の2つの許可を求めます。それまで clashmiServiceSE はシステム設定に表示されません。不足している権限がある場合は、この画面が再び表示されます。',
+			'MacosPermissionGuideScreen.reconnectNote' => 'Clash Mi はまだ接続できません。以下の手順を完了してから、再接続してください。',
+			'MacosPermissionGuideScreen.extensionTitle' => 'ネットワーク拡張機能を許可',
+			'MacosPermissionGuideScreen.extensionInLoginItems' => '[システム設定]-[一般]-[ログイン項目と拡張機能]-[ネットワーク拡張機能]で[clashmiServiceSE]をオンにしてください',
+			'MacosPermissionGuideScreen.extensionInPrivacy' => '[システム設定]-[プライバシーとセキュリティ]を開き、[セキュリティ]までスクロールして、Clash Mi の[許可]をクリックしてください',
+			'MacosPermissionGuideScreen.fullDiskAccessTitle' => 'フルディスクアクセス',
+			'MacosPermissionGuideScreen.fullDiskAccessDesc' => '[システム設定]-[プライバシーとセキュリティ]-[フルディスクアクセス]で[clashmiServiceSE]をオンにしてください',
+			'MacosPermissionGuideScreen.fullDiskAccessNotListed' => 'リストにない場合は、[Finder に表示]をクリックし、[com.nebula.clashmi.clashmiServiceSE.systemextension]をリストにドラッグしてください。',
+			'MacosPermissionGuideScreen.openSettings' => 'システム設定を開く',
+			'MacosPermissionGuideScreen.showInFinder' => 'Finder に表示',
 			'NetCheckScreen.enterDomain' => 'ドメイン名を入力してください',
 			'NetCheckScreen.checking' => '確認中...',
 			'NetCheckScreen.aQueryFailed' => ({required Object p}) => 'Aレコード照会失敗: ${p}',
@@ -867,8 +897,6 @@ extension on TranslationsJa {
 			'meta.runtimeProfile' => '実行時プロファイル',
 			'meta.willCompleteAfterRebootInstall' => 'システム拡張機能のインストールを完了するには、デバイスを再起動してください',
 			'meta.willCompleteAfterRebootUninstall' => 'システム拡張機能のアンインストールを完了するには、デバイスを再起動してください',
-			'meta.requestNeedsUserApproval' => '1. [システム設定]-[プライバシーとセキュリティ]でClash Miによるシステム拡張機能のインストールを[許可]してください\n2. [システム設定]-[一般]-[ログイン項目と拡張機能]-[ネットワーク拡張機能]で[clashmiServiceSE]を有効にしてください\n完了後に再接続してください',
-			'meta.FullDiskAccessPermissionRequired' => '[システム設定]-[プライバシーとセキュリティ]-[フルディスクアクセス]でclashmiServiceSEの権限を有効にし、再接続してください。',
 			'meta.proxy' => 'プロキシ',
 			'meta.homeScreen' => 'ホーム画面',
 			'meta.theme' => 'テーマ',

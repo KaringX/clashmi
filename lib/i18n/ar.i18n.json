@@ -23,6 +23,19 @@
         "privacyFirst": "خصوصيتك تأتي أولا",
         "agreeAndContinue": "قبول ومتابعة"
     },
+    "MacosPermissionGuideScreen": {
+        "title": "أذونات macOS",
+        "firstLaunchNote": "عند الاتصال لأول مرة، سيطلب macOS السماح بالعنصرين أدناه. قبل ذلك لا يظهر clashmiServiceSE في إعدادات النظام. ستُفتح هذه الصفحة مرة أخرى إذا كان هناك إذن ناقص.",
+        "reconnectNote": "لا يمكن لـ Clash Mi الاتصال بعد. أكمل الخطوات أدناه ثم أعد الاتصال.",
+        "extensionTitle": "السماح بملحق الشبكة",
+        "extensionInLoginItems": "فعّل [clashmiServiceSE] في [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[ملحقات الشبكة]",
+        "extensionInPrivacy": "افتح [إعدادات النظام]-[الخصوصية والأمان]، ثم مرّر إلى [الأمان] وانقر على [السماح] لـ Clash Mi",
+        "fullDiskAccessTitle": "الوصول الكامل للقرص",
+        "fullDiskAccessDesc": "فعّل [clashmiServiceSE] في [إعدادات النظام]-[الخصوصية والأمان]-[الوصول الكامل للقرص]",
+        "fullDiskAccessNotListed": "غير موجود في القائمة؟ انقر على [إظهار في Finder] واسحب [com.nebula.clashmi.clashmiServiceSE.systemextension] إلى القائمة.",
+        "openSettings": "فتح إعدادات النظام",
+        "showInFinder": "إظهار في Finder"
+    },
     "NetCheckScreen": {
         "enterDomain": "أدخل اسم النطاق",
         "checking": "جارٍ الفحص...",
@@ -262,8 +275,6 @@
         "runtimeProfile": "ملف تعريف وقت التشغيل",
         "willCompleteAfterRebootInstall": "يرجى إعادة تشغيل جهازك لإكمال تثبيت ملحق النظام",
         "willCompleteAfterRebootUninstall": "يرجى إعادة تشغيل جهازك لإكمال إلغاء تثبيت ملحق النظام",
-        "requestNeedsUserApproval": "1. يُرجى [السماح] لـ Clash Mi بتثبيت ملحقات النظام في [إعدادات النظام]-[الخصوصية والأمان]\n2. في [إعدادات النظام]-[عام]-[عناصر تسجيل الدخول والملحقات]-[ملحقات الشبكة] فعّل [clashmiServiceSE]\nأعد الاتصال بعد الانتهاء",
-        "FullDiskAccessPermissionRequired": "يرجى تمكين إذن clashmiServiceSE في [إعدادات النظام]-[الخصوصية والأمان]-[الوصول الكامل للقرص] وإعادة الاتصال.",
         "proxy": "وكيل",
         "homeScreen": "الشاشة الرئيسية",
         "theme": "سمة",

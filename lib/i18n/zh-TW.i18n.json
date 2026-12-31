@@ -23,6 +23,19 @@
         "privacyFirst": "您的隱私很重要",
         "agreeAndContinue": "接受並繼續"
     },
+    "MacosPermissionGuideScreen": {
+        "title": "macOS 權限設定",
+        "firstLaunchNote": "首次連線時，macOS 會要求你允許以下兩項權限。在此之前，系統設定裡還看不到 clashmiServiceSE。如果仍缺少權限，本頁會再次開啟。",
+        "reconnectNote": "Clash Mi 暫時無法連線，請完成以下步驟後重新連線。",
+        "extensionTitle": "允許網路延伸功能",
+        "extensionInLoginItems": "在[系統設定]-[一般]-[登入項目與延伸功能]-[網路延伸功能]裡開啟[clashmiServiceSE]",
+        "extensionInPrivacy": "打開[系統設定]-[隱私權與安全性]，向下捲動到[安全性]，點按 Clash Mi 對應的[允許]",
+        "fullDiskAccessTitle": "完全取用磁碟",
+        "fullDiskAccessDesc": "在[系統設定]-[隱私權與安全性]-[完全取用磁碟]裡開啟[clashmiServiceSE]",
+        "fullDiskAccessNotListed": "列表裡沒有？點按[在 Finder 中顯示]，把[com.nebula.clashmi.clashmiServiceSE.systemextension]拖進列表。",
+        "openSettings": "打開系統設定",
+        "showInFinder": "在 Finder 中顯示"
+    },
     "NetCheckScreen": {
         "enterDomain": "請輸入網域名稱",
         "checking": "檢測中...",
@@ -262,8 +275,6 @@
         "runtimeProfile": "執行階段設定",
         "willCompleteAfterRebootInstall": "請重新啟動裝置，以便完成系統延伸功能安裝",
         "willCompleteAfterRebootUninstall": "請重新啟動裝置，以便完成系統延伸功能解除安裝",
-        "requestNeedsUserApproval": "1. 請在[系統設定]-[隱私權與安全性]裡[允許] Clash Mi 安裝系統延伸功能\n2. 在[系統設定]-[一般]-[登入項目與延伸功能]-[網路延伸功能]啟用[clashmiServiceSE]\n完成後重新連線",
-        "FullDiskAccessPermissionRequired": "請在[系統設定]-[隱私權與安全性]-[完全取用磁碟]裡開啟 clashmiServiceSE 權限後，重新連線",
         "proxy": "代理",
         "homeScreen": "主螢幕",
         "theme": "主題",

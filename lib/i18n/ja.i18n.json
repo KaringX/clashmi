@@ -23,6 +23,19 @@
         "privacyFirst": "プライバシーを第一に",
         "agreeAndContinue": "同意して続行"
     },
+    "MacosPermissionGuideScreen": {
+        "title": "macOS の権限設定",
+        "firstLaunchNote": "初回接続時に、macOS が以下の2つの許可を求めます。それまで clashmiServiceSE はシステム設定に表示されません。不足している権限がある場合は、この画面が再び表示されます。",
+        "reconnectNote": "Clash Mi はまだ接続できません。以下の手順を完了してから、再接続してください。",
+        "extensionTitle": "ネットワーク拡張機能を許可",
+        "extensionInLoginItems": "[システム設定]-[一般]-[ログイン項目と拡張機能]-[ネットワーク拡張機能]で[clashmiServiceSE]をオンにしてください",
+        "extensionInPrivacy": "[システム設定]-[プライバシーとセキュリティ]を開き、[セキュリティ]までスクロールして、Clash Mi の[許可]をクリックしてください",
+        "fullDiskAccessTitle": "フルディスクアクセス",
+        "fullDiskAccessDesc": "[システム設定]-[プライバシーとセキュリティ]-[フルディスクアクセス]で[clashmiServiceSE]をオンにしてください",
+        "fullDiskAccessNotListed": "リストにない場合は、[Finder に表示]をクリックし、[com.nebula.clashmi.clashmiServiceSE.systemextension]をリストにドラッグしてください。",
+        "openSettings": "システム設定を開く",
+        "showInFinder": "Finder に表示"
+    },
     "NetCheckScreen": {
         "enterDomain": "ドメイン名を入力してください",
         "checking": "確認中...",
@@ -262,8 +275,6 @@
         "runtimeProfile": "実行時プロファイル",
         "willCompleteAfterRebootInstall": "システム拡張機能のインストールを完了するには、デバイスを再起動してください",
         "willCompleteAfterRebootUninstall": "システム拡張機能のアンインストールを完了するには、デバイスを再起動してください",
-        "requestNeedsUserApproval": "1. [システム設定]-[プライバシーとセキュリティ]でClash Miによるシステム拡張機能のインストールを[許可]してください\n2. [システム設定]-[一般]-[ログイン項目と拡張機能]-[ネットワーク拡張機能]で[clashmiServiceSE]を有効にしてください\n完了後に再接続してください",
-        "FullDiskAccessPermissionRequired": "[システム設定]-[プライバシーとセキュリティ]-[フルディスクアクセス]でclashmiServiceSEの権限を有効にし、再接続してください。",
         "proxy": "プロキシ",
         "homeScreen": "ホーム画面",
         "theme": "テーマ",
